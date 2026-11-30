@@ -1,26 +1,17 @@
-
-/* =========================================
-   AUTOCYBER — MAIN JAVASCRIPT
-   Version: Initial Prototype
-   ========================================= */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-  if (window.lucide) window.lucide.createIcons();
-
-  /* -----------------------------------------
-     1. RESPONSIVE SIDEBAR NAVIGATION
-     ----------------------------------------- */
-
+(() => {
+  "use strict";
+  const routeNames = new Set(["home","web","cloud","security","marketing","about"]);
+  const titles = {home:"Home",web:"Web",cloud:"Cloud",security:"Security",marketing:"Marketing",about:"About"};
+  const views = [...document.querySelectorAll(".page-view")];
+  const links = [...document.querySelectorAll("#primary-navigation a[data-route]")];
   const menu = document.querySelector(".mobile-topbar .menu");
   const sidebar = document.querySelector("#site-sidebar");
   const overlay = document.querySelector(".nav-overlay");
-  const collapseButton = document.querySelector(".sidebar-collapse");
-  const navLinks = document.querySelectorAll("#primary-navigation a");
+  const collapse = document.querySelector(".sidebar-collapse");
+  document.querySelector("#year").textContent = new Date().getFullYear();
 
-  function setMobileNav(open) {
+  function mobileNav(open) {
     if (!menu || !sidebar || !overlay) return;
-
     sidebar.classList.toggle("mobile-open", open);
     document.body.classList.toggle("nav-open", open);
     menu.setAttribute("aria-expanded", String(open));
@@ -28,155 +19,102 @@ document.addEventListener("DOMContentLoaded", () => {
     menu.innerHTML = `<i data-lucide="${open ? "x" : "menu"}" aria-hidden="true"></i>`;
     if (window.lucide) window.lucide.createIcons();
   }
-
-  if (menu && sidebar && overlay) {
-    menu.addEventListener("click", () => {
-      setMobileNav(!sidebar.classList.contains("mobile-open"));
-    });
-
-    overlay.addEventListener("click", () => setMobileNav(false));
-
-    navLinks.forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.forEach((item) => item.classList.remove("active"));
-        link.classList.add("active");
-        setMobileNav(false);
-      });
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") setMobileNav(false);
-    });
-
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 900) setMobileNav(false);
-    });
+  function parseRoute() {
+    const raw = decodeURIComponent(location.hash.slice(1) || "home");
+    const parts = raw.split("/");
+    let route = parts[0].toLowerCase(), anchor = parts.slice(1).join("/");
+    if (!routeNames.has(route)) {
+      if (route === "analyzer-form") return {route:"web",anchor:"analyzer-form"};
+      return {route:"home",anchor:raw};
+    }
+    return {route,anchor};
   }
-
-  if (collapseButton) {
-    collapseButton.addEventListener("click", () => {
-      const collapsed = document.body.classList.toggle("sidebar-collapsed");
-      collapseButton.setAttribute("aria-expanded", String(!collapsed));
-      collapseButton.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
-      collapseButton.setAttribute("title", collapsed ? "Expand sidebar" : "Collapse sidebar");
-      collapseButton.innerHTML = `<i data-lucide="${collapsed ? "panel-left-open" : "panel-left-close"}" aria-hidden="true"></i>`;
-      if (window.lucide) window.lucide.createIcons();
+  function render({scroll=true}={}) {
+    const {route,anchor} = parseRoute();
+    views.forEach(v => v.hidden = v.dataset.page !== route);
+    links.forEach(a => {
+      const active = a.dataset.route === route;
+      a.classList.toggle("active",active);
+      if (active) a.setAttribute("aria-current","page");
+      else a.removeAttribute("aria-current");
+    });
+    document.title = `${titles[route]} | AutoCyber — Intelligent. Secure. Optimized.`;
+    mobileNav(false);
+    if (window.lucide) window.lucide.createIcons();
+    if (scroll) requestAnimationFrame(() => {
+      const target = anchor && document.getElementById(anchor);
+      if (target) target.scrollIntoView({behavior:"smooth",block:"start"});
+      else window.scrollTo({top:0,behavior:"smooth"});
     });
   }
 
-
-  /* -----------------------------------------
-     2. AUTOMATIC FOOTER YEAR
-     ----------------------------------------- */
-
-  const yearElement = document.querySelector("#year");
-
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
-
-
-  /* -----------------------------------------
-     3. WEBSITE ANALYZER — FORM ELEMENTS
-     ----------------------------------------- */
-
-  const analyzerForm = document.querySelector("#analyzerForm");
-  const websiteInput = document.querySelector("#websiteUrl");
-  const formNote = document.querySelector("#formNote");
-
-  if (!analyzerForm || !websiteInput || !formNote) {
-    return;
-  }
-
-
-  /* -----------------------------------------
-     4. WEBSITE URL VALIDATION
-     ----------------------------------------- */
-
-  function validateWebsiteUrl(value) {
-
-    const trimmedValue = value.trim();
-
-    if (!trimmedValue) {
-      throw new Error("Please enter a website address.");
-    }
-
-    // Add HTTPS when the user does not specify a protocol.
-    const normalizedValue = /^https?:\/\//i.test(trimmedValue)
-      ? trimmedValue
-      : `https://${trimmedValue}`;
-
-    const url = new URL(normalizedValue);
-
-    // Only allow HTTP and HTTPS addresses.
-    if (!["http:", "https:"].includes(url.protocol)) {
-      throw new Error("Only HTTP and HTTPS website addresses are supported.");
-    }
-
-    // Require a hostname containing a valid domain structure.
-    if (
-      !url.hostname ||
-      !url.hostname.includes(".") ||
-      url.hostname.startsWith(".") ||
-      url.hostname.endsWith(".")
-    ) {
-      throw new Error("Please enter a valid website domain.");
-    }
-
-    // Reject URLs containing embedded usernames or passwords.
-    if (url.username || url.password) {
-      throw new Error("Website addresses must not contain login credentials.");
-    }
-
-    return url;
-
-  }
-
-
-  /* -----------------------------------------
-     5. DISPLAY FORM FEEDBACK
-     ----------------------------------------- */
-
-  function showMessage(message, color) {
-
-    formNote.textContent = message;
-    formNote.style.color = color;
-
-  }
-
-
-  /* -----------------------------------------
-     6. ANALYZER FORM SUBMISSION
-     ----------------------------------------- */
-
-  analyzerForm.addEventListener("submit", (event) => {
-
-    event.preventDefault();
-
-    try {
-
-      const websiteUrl = validateWebsiteUrl(websiteInput.value);
-
-      // Display the normalized URL in the input.
-      websiteInput.value = websiteUrl.href;
-
-      // Prototype feedback — actual scanning is not connected yet.
-      showMessage(
-        `Thanks — ${websiteUrl.hostname} is ready for a future AutoCyber analysis. Website scanning is not connected yet.`,
-        "#8ee5df"
-      );
-
-    } catch (error) {
-
-      showMessage(
-        error.message || "Please enter a valid website address, such as example.com.",
-        "#ff9baf"
-      );
-
-      websiteInput.focus();
-
-    }
-
+  // Retarget original cross-page links to the new hash routes.
+  document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(a => {
+    const m = (a.getAttribute("href") || "").match(/^(index|web|cloud|security|marketing|about)\.html(?:#(.*))?$/i);
+    if (!m) return;
+    const route = m[1].toLowerCase() === "index" ? "home" : m[1].toLowerCase();
+    a.setAttribute("href", `#${route}${m[2] ? "/" + m[2] : ""}`);
   });
 
-});
+  menu?.addEventListener("click",() => mobileNav(!sidebar.classList.contains("mobile-open")));
+  overlay?.addEventListener("click",() => mobileNav(false));
+  links.forEach(a => a.addEventListener("click",() => mobileNav(false)));
+  document.addEventListener("keydown",e => {if(e.key==="Escape") mobileNav(false);});
+  window.addEventListener("resize",() => {if(window.innerWidth>900) mobileNav(false);});
+  collapse?.addEventListener("click",() => {
+    const isCollapsed = document.body.classList.toggle("sidebar-collapsed");
+    collapse.setAttribute("aria-expanded",String(!isCollapsed));
+    collapse.setAttribute("aria-label",isCollapsed?"Expand sidebar":"Collapse sidebar");
+    collapse.title = isCollapsed?"Expand sidebar":"Collapse sidebar";
+    collapse.innerHTML = `<i data-lucide="${isCollapsed?"panel-left-open":"panel-left-close"}" aria-hidden="true"></i>`;
+    if(window.lucide) window.lucide.createIcons();
+  });
+  window.addEventListener("hashchange",() => render());
+  render({scroll:false});
+
+  // The browser-only analyzer validates URL syntax; it does not scan remote sites.
+  const form = document.querySelector("#analyzerForm");
+  const input = document.querySelector("#websiteUrl");
+  const note = document.querySelector("#formNote");
+  const results = document.querySelector("#analysisResults");
+  const pdf = document.querySelector("#downloadReport");
+  function validate(value) {
+    const raw = value.trim();
+    if(!raw) throw new Error("Please enter a website address.");
+    const normalized = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+    let url;
+    try { url = new URL(normalized); } catch { throw new Error("Please enter a valid website address, such as example.com."); }
+    if(!["http:","https:"].includes(url.protocol)) throw new Error("Only HTTP and HTTPS addresses are supported.");
+    if(!url.hostname || !url.hostname.includes(".") || url.hostname.startsWith(".") || url.hostname.endsWith(".")) throw new Error("Please enter a valid website domain.");
+    if(url.username || url.password) throw new Error("Website addresses must not contain login credentials.");
+    return url;
+  }
+  form?.addEventListener("submit",e => {
+    e.preventDefault();
+    try {
+      const url = validate(input.value);
+      input.value = url.href;
+      note.textContent = `URL validated: ${url.hostname}. Live website scanning is not connected yet.`;
+      note.style.color = "#8ee5df";
+      const put = (id,value) => {const el=document.getElementById(id);if(el)el.textContent=value;};
+      put("analyzedWebsite",url.href);
+      put("analysisStatus","Validation only");
+      put("seoScore","Not scanned"); put("seoSummary","SEO checks require a scanning service.");
+      put("performanceScore","Not scanned"); put("performanceSummary","Performance metrics require a measurement service.");
+      put("securityScore","Not scanned"); put("securitySummary","Security checks require server-side inspection.");
+      put("availabilityStatus","Not checked"); put("availabilitySummary","Availability checks require a remote request service.");
+      const findings = document.getElementById("analysisFindings");
+      if(findings) findings.innerHTML = "<ul><li>The URL format is valid and uses HTTP or HTTPS.</li><li>No live request or website scan was performed by this browser-only prototype.</li><li>SEO, performance, security and uptime results require a backend/API service.</li></ul>";
+      if(results) results.hidden = false;
+      if(pdf) pdf.disabled = false;
+    } catch(err) {
+      note.textContent = err.message || "Please enter a valid website address.";
+      note.style.color = "#ff9baf";
+      input.focus();
+    }
+  });
+  pdf?.addEventListener("click",() => window.print());
+  input?.addEventListener("input",() => {
+    if(note) {note.textContent="Preview only. Live website scanning is not connected yet.";note.style.color="";}
+  });
+})();

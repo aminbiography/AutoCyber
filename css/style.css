@@ -1,4 +1,3 @@
-
 /* =========================================
    AUTOCYBER
    Main Stylesheet
@@ -1540,4 +1539,23 @@ body.sidebar-collapsed .nav a { justify-content: center; padding-inline: 0; }
 @media (max-width: 560px) {
   .service-section .cards { grid-template-columns: 1fr; }
   .service-section .card { min-height: auto; }
+}
+
+
+/* Single-file SPA additions */
+.page-view[hidden] { display:none !important; }
+.page-view { min-height:1px; }
+.page-view > section[id] { scroll-margin-top:24px; }
+.nav a[aria-current="page"] { color:#fff; background:#bd9cff16; border-color:#bd9cff25; }
+.nav a[aria-current="page"] svg { color:var(--lav); }
+@media print {
+  body { background:#fff !important; color:#111 !important; }
+  .header,.mobile-topbar,.nav-overlay,.footer,#page-home,#page-cloud,#page-security,#page-marketing,#page-about,
+  .analyzer form,.analyzer > div:first-child,.report-actions { display:none !important; }
+  body,main,.page-view,.analyzer,.analysis-results { margin:0 !important; width:100% !important; }
+  .analysis-results { display:block !important; color:#111 !important; }
+  .analysis-results *,.analysis-results h2,.analysis-results p { color:#111 !important; }
+  .results-grid { grid-template-columns:repeat(2,1fr) !important; }
+  .result-card,.findings-panel { border:1px solid #bbb !important; background:#fff !important; break-inside:avoid; }
+  .results-disclaimer { color:#444 !important; }
 }
