@@ -228,10 +228,7 @@
           <br/>
 <span>view of your website.</span>
 </h2>
-<p>
-          Web Analyzer is the first tool planned for this platform.
-          Enter a website address to validate it and preview the analysis workflow.
-        </p>
+<p>Run a browser-based review of the website signals your browser is allowed to read. Some checks may be unavailable when the target website blocks cross-origin access.</p>
 </div>
 <form id="analyzerForm">
 <label for="websiteUrl">Your website URL</label>
@@ -242,12 +239,10 @@
             →
           </button>
 </div>
-<p id="formNote">
-          Preview only. Live website scanning is not connected yet.
-        </p>
+<p aria-live="polite" id="formNote" role="status">Enter a public website URL to begin a browser-accessible analysis.</p>
 </form>
 <!-- WEBSITE ANALYSIS RESULTS -->
-<div class="analysis-results" hidden="" id="analysisResults">
+<div aria-live="polite" class="analysis-results" hidden="" id="analysisResults">
 <div class="results-header">
 <div>
 <div class="eyebrow">WEBSITE INTELLIGENCE REPORT</div>
@@ -300,9 +295,7 @@
 <!-- ANALYSIS FINDINGS -->
 <div class="findings-panel">
 <h3>Analysis findings</h3>
-<div id="analysisFindings">
-            Your website findings will appear here.
-          </div>
+<div id="analysisFindings">Your verified checks, limitations and recommendations will appear here.</div>
 </div>
 <!-- PDF REPORT -->
 <div class="report-actions">
@@ -310,10 +303,7 @@
             Download PDF Report ↓
           </button>
 </div>
-<p class="results-disclaimer">
-          Preliminary website analysis. Results depend on available
-          data and do not constitute a comprehensive security audit.
-        </p>
+<p class="results-disclaimer">Browser-only assessment. Cross-origin restrictions can prevent access to page content and headers. This is not a full SEO, performance, availability or security audit.</p>
 </div>
 </section>
 </div>

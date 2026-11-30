@@ -1559,3 +1559,28 @@ body.sidebar-collapsed .nav a { justify-content: center; padding-inline: 0; }
   .result-card,.findings-panel { border:1px solid #bbb !important; background:#fff !important; break-inside:avoid; }
   .results-disclaimer { color:#444 !important; }
 }
+
+
+/* Browser-based analyzer findings — uses the existing AutoCyber visual system. */
+#formNote[role="status"] { min-height: 1.5em; }
+#analyzerForm button:disabled { opacity: .65; cursor: wait; }
+#analysisResults[hidden] { display: none !important; }
+#analysisFindings { display: grid; gap: 18px; }
+.findings-intro { margin: 0 0 2px; color: var(--muted, #aaa2b8); line-height: 1.7; }
+.finding-section { display: grid; gap: 10px; }
+.finding-section h4 { margin: 0; color: #d9ccf5; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.finding-list { display: grid; gap: 8px; }
+.finding-item { padding: 12px 14px; border: 1px solid var(--line, #ffffff18); border-radius: 9px; background: #ffffff04; }
+.finding-item strong { display: block; color: #eee9f8; font-size: 13px; }
+.finding-item p { margin: 5px 0 0; color: #a9a1b8; font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; }
+.finding-good { border-left: 3px solid #61c8a5; }
+.finding-warn { border-left: 3px solid #e6b65f; }
+.finding-info { border-left: 3px solid #9c86d9; }
+.finding-unavailable { border-left: 3px solid #8b8499; }
+@media (max-width: 760px) {
+  .analysis-results { padding: 20px !important; }
+  .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 430px) {
+  .results-grid { grid-template-columns: 1fr !important; }
+}
