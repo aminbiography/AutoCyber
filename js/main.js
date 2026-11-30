@@ -454,8 +454,9 @@
     }
 
     input.value = url.href;
-    note.textContent = `Checking ${url.hostname}. Browser access may be limited by the target site's CORS policy…`;
-    note.style.color = "#c9b7ff";
+    // Keep the scanner input area clean; detailed status and limitations appear in the report.
+    note.textContent = "";
+    note.style.color = "";
     if (submitButton) {
       submitButton.disabled = true;
       submitButton.setAttribute("aria-label", "Analysis in progress");
@@ -467,11 +468,11 @@
     if (pdf) pdf.disabled = true;
 
     try {
-      const report = await analyzeWebsite(url);
-      note.textContent = report.seo
-        ? `Browser analysis finished for ${url.hostname}. Review verified checks and limitations below.`
-        : `URL validated for ${url.hostname}, but page inspection was blocked or unavailable.`;
-      note.style.color = report.seo ? "#8ee5df" : "#f0c77a";
+      await analyzeWebsite(url);
+      // Do not show a completion/CORS notice beneath the input. The report itself
+      // already explains which checks were available and which were blocked.
+      note.textContent = "";
+      note.style.color = "";
     } finally {
       if (submitButton) {
         submitButton.disabled = false;
@@ -488,7 +489,7 @@
 
   input?.addEventListener("input", () => {
     if (note) {
-      note.textContent = "Ready to analyze. Only browser-accessible website signals can be inspected.";
+      note.textContent = "";
       note.style.color = "";
     }
   });
