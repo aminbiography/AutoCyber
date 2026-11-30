@@ -62,7 +62,7 @@ The structure may evolve as development progresses and new requirements emerge.
 ### Planned Directory Structure
 
 ```text
-autocyber/
+AutoCyber/
 │
 ├── apps/
 │   ├── web/                         # Next.js frontend
