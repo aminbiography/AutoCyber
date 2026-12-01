@@ -1,5 +1,13 @@
+/*
+ * AUTOCYBER | Main JavaScript
+ * Author: Mohammad Aminul Islam (Amein) | @aminbiography
+ * Purpose: Controls page routing, responsive navigation, website URL validation,
+ * browser-based website inspection, report rendering and print/PDF output.
+ */
+
 (() => {
   "use strict";
+  // 1. APPLICATION ROUTING & SHARED DOM REFERENCES
   const routeNames = new Set(["home","web","cloud","security","marketing","about"]);
   const titles = {home:"Home",web:"Web",cloud:"Cloud",security:"Security",marketing:"Marketing",about:"About"};
   const views = [...document.querySelectorAll(".page-view")];
@@ -10,15 +18,16 @@
   const collapse = document.querySelector(".sidebar-collapse");
   document.querySelector("#year").textContent = new Date().getFullYear();
 
+  // 2. RESPONSIVE NAVIGATION: OPEN/CLOSE THE MOBILE DRAWER
   function mobileNav(open) {
     if (!menu || !sidebar || !overlay) return;
     sidebar.classList.toggle("mobile-open", open);
     document.body.classList.toggle("nav-open", open);
     menu.setAttribute("aria-expanded", String(open));
     menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-    menu.innerHTML = `<i data-lucide="${open ? "x" : "menu"}" aria-hidden="true"></i>`;
-    if (window.lucide) window.lucide.createIcons();
+    menu.innerHTML = `<i class="fa-solid ${open ? "fa-xmark" : "fa-bars"}" aria-hidden="true"></i>`;
   }
+  // 3. ROUTE PARSING: RESOLVE THE CURRENT HASH INTO A PAGE VIEW
   function parseRoute() {
     const raw = decodeURIComponent(location.hash.slice(1) || "home");
     const parts = raw.split("/");
@@ -61,14 +70,24 @@
   links.forEach(a => a.addEventListener("click",() => mobileNav(false)));
   document.addEventListener("keydown",e => {if(e.key==="Escape") mobileNav(false);});
   window.addEventListener("resize",() => {if(window.innerWidth>900) mobileNav(false);});
-  collapse?.addEventListener("click",() => {
-    const isCollapsed = document.body.classList.toggle("sidebar-collapsed");
-    collapse.setAttribute("aria-expanded",String(!isCollapsed));
-    collapse.setAttribute("aria-label",isCollapsed?"Expand sidebar":"Collapse sidebar");
-    collapse.title = isCollapsed?"Expand sidebar":"Collapse sidebar";
-    collapse.innerHTML = `<i data-lucide="${isCollapsed?"panel-left-open":"panel-left-close"}" aria-hidden="true"></i>`;
-    if(window.lucide) window.lucide.createIcons();
-  });
+  // DESKTOP SIDEBAR TOGGLE: Collapse to icon-only mode or restore the full sidebar.
+  if (collapse && sidebar) {
+    collapse.addEventListener("click", () => {
+      const isCollapsed = document.body.classList.toggle("sidebar-collapsed");
+
+      collapse.setAttribute("aria-expanded", String(!isCollapsed));
+      collapse.setAttribute(
+        "aria-label",
+        isCollapsed ? "Expand sidebar" : "Collapse sidebar"
+      );
+      collapse.setAttribute(
+        "title",
+        isCollapsed ? "Expand sidebar" : "Collapse sidebar"
+      );
+
+      // Keep the same sidebar-layout symbol in both states, matching the supplied reference icon.
+    });
+  }
   window.addEventListener("hashchange",() => render());
   render({scroll:false});
 
@@ -79,6 +98,7 @@
   const results = document.querySelector("#analysisResults");
   const pdf = document.querySelector("#downloadReport");
   const submitButton = form?.querySelector('button[type="submit"]');
+  // 5. WEBSITE ANALYZER STATE & DOM UTILITIES
   let latestReport = null;
   let activeController = null;
 
@@ -87,6 +107,7 @@
     if (node) node.textContent = value;
   };
 
+  // 6. INPUT VALIDATION: NORMALIZE URLS AND BLOCK LOCAL/PRIVATE NETWORK TARGETS
   function validateWebsiteUrl(value) {
     const raw = value.trim();
     if (!raw) throw new Error("Please enter a website address.");
@@ -117,6 +138,7 @@
     return url;
   }
 
+  // 7. REPORT COMPONENT BUILDERS: CREATE SAFE, TEXT-ONLY FINDING ELEMENTS
   function addFinding(container, kind, title, detail) {
     const item = document.createElement("div");
     item.className = `finding-item finding-${kind}`;
@@ -140,6 +162,7 @@
     container.append(section);
   }
 
+  // 8. RESPONSE READER: STREAM HTML WITH A FIXED INSPECTION SIZE LIMIT
   async function readResponseText(response, maxBytes = 1800000) {
     if (!response.body || !response.body.getReader) {
       const text = await response.text();
@@ -175,6 +198,7 @@
     return { text, truncated };
   }
 
+  // 9. HTML INSPECTION: EXTRACT BASIC SEO AND DOCUMENT-STRUCTURE SIGNALS
   function inspectHtml(html, finalUrl, truncated) {
     const doc = new DOMParser().parseFromString(html, "text/html");
     const checks = [];
@@ -248,11 +272,13 @@
     };
   }
 
+  // 10. RESPONSE HEADER ACCESS: RESPECT BROWSER CORS EXPOSURE RULES
   function exposedHeader(response, name) {
     // Non-safelisted response headers are readable only when exposed by the target's CORS policy.
     try { return response.headers.get(name); } catch (_) { return null; }
   }
 
+  // 11. REPORT RENDERING: POPULATE METRICS, FINDINGS AND RECOMMENDATIONS
   function renderReport(report) {
     setText("analyzedWebsite", report.finalUrl || report.requestedUrl);
     setText("analysisStatus", report.statusLabel);
@@ -337,6 +363,7 @@
     addSection(findings, "Recommendations", recommendationEntries);
   }
 
+  // 12. ANALYSIS ENGINE: FETCH THE TARGET AND ASSESS AVAILABLE BROWSER SIGNALS
   async function analyzeWebsite(url) {
     if (activeController) activeController.abort();
     const controller = new AbortController();
@@ -441,6 +468,7 @@
     return report;
   }
 
+  // 13. FORM SUBMISSION: VALIDATE INPUT, RUN ANALYSIS AND RESTORE THE BUTTON
   form?.addEventListener("submit", async event => {
     event.preventDefault();
     let url;
@@ -482,11 +510,13 @@
     }
   });
 
+  // 14. REPORT OUTPUT: OPEN THE BROWSER PRINT DIALOG FOR PDF EXPORT
   pdf?.addEventListener("click", () => {
     if (!latestReport) return;
     window.print();
   });
 
+  // 15. INPUT FEEDBACK: CLEAR VALIDATION MESSAGES WHEN THE USER EDITS THE URL
   input?.addEventListener("input", () => {
     if (note) {
       note.textContent = "";
@@ -494,4 +524,5 @@
     }
   });
 
-})();
+}  // 16. INITIALIZATION: CLOSE THE APPLICATION SCOPE
+)();

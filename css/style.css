@@ -1,9 +1,38 @@
+/*
+ * AUTOCYBER | Main Stylesheet
+ * Author: Mohammad Aminul Islam (Amein) | @aminbiography
+ * Purpose: Defines the visual theme, layout, navigation, cards, analyzer UI
+ * and responsive behavior across desktop, tablet and mobile breakpoints.
+ */
+
 /* =========================================
    AUTOCYBER
    Main Stylesheet
    Theme: Dark Lavender / Electric Blue
 ========================================= */
 
+
+
+/* FONT AWESOME ICONS: Shared alignment and sizing for interface iconography. */
+.fa-solid,
+.fa-regular,
+.fa-brands {
+  display: inline-block;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.brand-icon .fa-solid,
+.card-icon .fa-solid,
+.result-icon .fa-solid,
+.about-symbol .fa-solid {
+  line-height: 1;
+}
+
+.nav .fa-solid {
+  width: 1.25em;
+  text-align: center;
+}
 
 /* =========================================
    1. CSS VARIABLES & RESET
@@ -1355,13 +1384,13 @@ h2 span {
 .mobile-topbar .menu {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 48px;
+  height: 48px;
   flex: 0 0 auto;
   color: var(--muted);
   border: 1px solid var(--line);
-  border-radius: 9px;
-  background: #ffffff08;
+  border-radius: 50%;
+  background: #ffffff0d;
   cursor: pointer;
 }
 
@@ -1371,7 +1400,7 @@ h2 span {
   border-color: #bd9cff66;
 }
 
-.sidebar-collapse svg,
+.sidebar-collapse svg { width: 24px; height: 24px; }
 .mobile-topbar .menu svg,
 .nav a svg { width: 18px; height: 18px; }
 
@@ -1459,7 +1488,6 @@ body.sidebar-collapsed .nav a span,
 body.sidebar-collapsed .sidebar-bottom .top-cta,
 body.sidebar-collapsed .sidebar-note { display: none; }
 body.sidebar-collapsed .sidebar-brand-row { flex-direction: column-reverse; gap: 14px; }
-body.sidebar-collapsed .sidebar-collapse { transform: rotate(180deg); }
 body.sidebar-collapsed .nav a { justify-content: center; padding-inline: 0; }
 
 @media (max-width: 900px) {
@@ -1584,3 +1612,70 @@ body.sidebar-collapsed .nav a { justify-content: center; padding-inline: 0; }
 @media (max-width: 430px) {
   .results-grid { grid-template-columns: 1fr !important; }
 }
+
+
+/* FONT AWESOME ICON SYSTEM: Consistent scale, alignment and visual weight. */
+.nav a > .fa-solid,
+.nav a > .fa-regular,
+.nav a > .fa-brands {
+  width: 22px;
+  flex: 0 0 22px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.nav a.active > .fa-solid,
+.nav a:hover > .fa-solid {
+  color: var(--lav);
+}
+
+.brand-icon > .fa-solid {
+  font-size: 17px;
+}
+
+.card-icon > .fa-solid {
+  font-size: 23px;
+  line-height: 1;
+}
+
+.result-icon > .fa-solid {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.about-symbol > .fa-solid {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.mobile-topbar .menu > .fa-solid {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.sidebar-collapse {
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.sidebar-collapse:focus-visible,
+.mobile-topbar .menu:focus-visible,
+.nav a:focus-visible {
+  outline: 2px solid var(--lav);
+  outline-offset: 3px;
+}
+
+
+/* CUSTOM SIDEBAR NAV ICONS: Thin-stroke globe and growth-chart artwork based on the supplied references. */
+.nav a > svg {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: color .2s ease, transform .2s ease;
+}
+.nav a.active > svg,
+.nav a:hover > svg { color: var(--lav); }
