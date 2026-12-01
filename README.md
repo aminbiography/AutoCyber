@@ -1,5 +1,7 @@
 # AutoCyber
-      
+
+![AutoCyber Main Banner](assets/images/autocyber-readme-main-banner.png)
+
 ### AI-Powered Technology & Digital SaaS Innovation Platform
 
 **Building an Integrated Ecosystem for AI, Cybersecurity, Cloud Technology & Digital Solutions.**
@@ -188,6 +190,8 @@ AutoCyber/
 ---
 
 ## Collaboration Opportunities
+
+![AutoCyber Collaboration Onsite Remote Banner](assets/images/autocyber-collaboration-onsite-remote.png)
 
 We welcome individuals who have relevant skills, innovative ideas and a genuine interest in collaborative development.
 
