@@ -59,16 +59,16 @@ The structure may evolve as development progresses and new requirements emerge.
 | AI Integration | AI APIs, automation and intelligent systems |
 | Version Control | Git + GitHub |
 
-### Planned Directory Structure
+## **Planned Directory Structure**
 
-```text
+```
 AutoCyber/
 │
 ├── apps/
 │   ├── web/                         # Next.js frontend
 │   │   ├── app/
 │   │   │   ├── (public)/
-│   │   │   │   ├── page.js          # Landing page
+│   │   │   │   ├── page.js
 │   │   │   │   ├── pricing/
 │   │   │   │   └── about/
 │   │   │   ├── (dashboard)/
@@ -83,7 +83,7 @@ AutoCyber/
 │   │   │   └── globals.css
 │   │   │
 │   │   ├── components/
-│   │   │   ├── ui/                  # shadcn/ui components
+│   │   │   ├── ui/
 │   │   │   ├── layout/
 │   │   │   ├── dashboard/
 │   │   │   ├── charts/
@@ -138,7 +138,7 @@ AutoCyber/
 │       └── Dockerfile
 │
 ├── packages/
-│   └── api-contracts/               # API documentation and schemas
+│   └── api-contracts/
 │
 ├── infrastructure/
 │   ├── docker/
@@ -165,6 +165,22 @@ AutoCyber/
 ├── README.md
 ├── CONTRIBUTING.md
 └── LICENSE
+```
+
+## **Present Directory Structure**
+
+```
+AutoCyber/
+│
+├── css/                            # Stylesheets
+│
+├── js/                             # JavaScript functionality
+│
+├── .gitignore                      # Git ignore configuration
+│
+├── README.md                       # Project documentation
+│
+└── index.html                      # Main HTML entry point
 ```
 
 **Architecture Note:** This is a proposed development structure, not a representation of fully implemented modules. Actual implementation and architectural decisions will evolve with the project.
