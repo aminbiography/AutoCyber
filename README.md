@@ -1,6 +1,6 @@
 # AutoCyber
 
-![AutoCyber Main Banner](assets/images/autocyber-readme-main-banner.png)
+[![AutoCyber Main Banner](assets/images/autocyber-readme-main-banner.png)](https://aminbiography.github.io/AutoCyber/)
 
 ### AI-Powered Technology & Digital SaaS Innovation Platform
 
