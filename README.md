@@ -191,7 +191,14 @@ AutoCyber/
 
 ## Collaboration Opportunities
 
-[![AutoCyber Collaboration – Onsite and Remote Teams](assets/images/autocyber-collaboration-onsite-remote.png)](https://aminbiography.com/)
+<!-- Clickable Collaboration Banner: Opens in a new tab -->
+<a href="https://aminbiography.com/" target="_blank" rel="noopener noreferrer">
+  <img
+    src="assets/images/autocyber-collaboration-onsite-remote.png"
+    alt="AutoCyber Global Collaboration – Collaborate With Us"
+    width="100%"
+  />
+</a>
 
 We welcome individuals who have relevant skills, innovative ideas and a genuine interest in collaborative development.
 
@@ -289,7 +296,8 @@ The project's future direction, including potential features, services, and deve
 
 ---
 
-**Explore:** [Mohammad Aminul Islam](https://aminbiography.com/)
+<!-- Explore Profile: Opens in a new tab -->
+**Explore:** <a href="https://aminbiography.com/" target="_blank" rel="noopener noreferrer">Mohammad Aminul Islam</a>
 
 ---
 
