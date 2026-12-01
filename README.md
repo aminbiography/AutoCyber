@@ -174,15 +174,18 @@ AutoCyber/
 ```
 AutoCyber/
 │
-├── css/                            # Stylesheets
+├── assets/
+│   └── images/                    # Project images and README banners
 │
-├── js/                             # JavaScript functionality
+├── css/                           # Stylesheets
 │
-├── .gitignore                      # Git ignore configuration
+├── js/                            # JavaScript functionality
 │
-├── README.md                       # Project documentation
+├── .gitignore                     # Git ignore configuration
 │
-└── index.html                      # Main HTML entry point
+├── README.md                      # Project documentation
+│
+└── index.html                     # Main HTML entry point
 ```
 
 **Architecture Note:** This is a proposed development structure, not a representation of fully implemented modules. Actual implementation and architectural decisions will evolve with the project.
