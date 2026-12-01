@@ -191,7 +191,7 @@ AutoCyber/
 
 ## Collaboration Opportunities
 
-![AutoCyber Collaboration Onsite Remote Banner](assets/images/autocyber-collaboration-onsite-remote.png)
+[![AutoCyber Collaboration – Onsite and Remote Teams](assets/images/autocyber-collaboration-onsite-remote.png)](https://aminbiography.com/)
 
 We welcome individuals who have relevant skills, innovative ideas and a genuine interest in collaborative development.
 
