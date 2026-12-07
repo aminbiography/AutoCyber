@@ -22,6 +22,13 @@
     .brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#766cff,#5145d7);color:white;display:grid;place-items:center;font-weight:800;font-size:18px;box-shadow:0 7px 16px #6257e83b}
     .brand-name{font-weight:750;letter-spacing:-.4px;font-size:16px}
     .brand-sub{font-size:11px;color:var(--muted);margin-top:1px}
+    /* 3A. PARENT NAVIGATION — return path to AutoCyber's Web section. */
+    .parent-nav{margin-top:-13px}
+    .parent-nav-link{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid #494064;border-radius:11px;background:#292538;color:#d1c5ff;text-decoration:none;font-size:13px;font-weight:700;transition:.15s}
+    .parent-nav-link:hover{background:#393052;border-color:#62547f;color:#fff}
+    .parent-nav-link .nav-icon{width:20px;text-align:center;font-size:16px}
+    .parent-nav-external{margin-left:auto;font-size:10px;color:#9388b6}
+    .mobile-parent-link{display:none}
     .nav-label{font-size:10px;font-weight:800;letter-spacing:1.1px;color:#817995;padding:0 12px;margin-bottom:8px}
     .nav{display:grid;gap:5px}
     .nav-btn{border:0;background:transparent;color:#c0b9d5;width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;text-align:left;font-weight:600;font-size:13px;transition:.15s}
@@ -95,6 +102,7 @@
     /* 8. Mobile layout and bottom navigation. */
     /* 8. MOBILE BREAKPOINT — compact header and bottom navigation. */
     @media(max-width:650px){
+      .mobile-parent-link{display:inline-flex;align-items:center;gap:8px;margin-bottom:17px;padding:8px 11px;border:1px solid #494064;border-radius:10px;background:#292538;color:#d1c5ff;text-decoration:none;font-size:12px;font-weight:700}
       .app{display:block}.sidebar{display:none}main{padding:23px 15px 90px}.topbar{align-items:flex-start}.local-pill{font-size:0;padding:9px}.local-pill .dot{width:8px;height:8px}
       .mobile-nav{display:flex;position:fixed;z-index:5;bottom:0;left:0;right:0;background:#211e30ed;backdrop-filter:blur(12px);border-top:1px solid var(--line);overflow-x:auto;padding:8px 7px calc(8px + env(safe-area-inset-bottom));gap:4px}
       .mobile-nav .nav-btn{width:auto;min-width:66px;display:grid;justify-items:center;gap:2px;padding:7px 9px;font-size:9px;white-space:nowrap}
