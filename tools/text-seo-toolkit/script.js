@@ -18,6 +18,16 @@
   // Build matching navigation links for desktop and mobile layouts.
   function navMarkup(){return tools.map(t=>`<button class="nav-btn${t.id==='characters'?' active':''}" data-tool="${t.id}"><i class="${t.icon} nav-icon" aria-hidden="true"></i><span>${t.name}</span></button>`).join('');}
   $('sideNav').innerHTML = navMarkup(); $('mobileNav').innerHTML = navMarkup();
+
+  // SIDEBAR COLLAPSE: switch between the full navigation and compact icon rail.
+  const sidebarToggle = $('sidebarToggle');
+  sidebarToggle.addEventListener('click', () => {
+    const collapsed = $('app').classList.toggle('sidebar-collapsed');
+    sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+    sidebarToggle.setAttribute('aria-label', collapsed ? 'Expand navigation' : 'Collapse navigation');
+    sidebarToggle.title = collapsed ? 'Expand navigation' : 'Collapse navigation';
+    
+  });
   // Activate one tool panel and synchronize the navigation state.
   function showTool(id){
     document.querySelectorAll('.tool-panel').forEach(p=>p.classList.toggle('active',p.id===id));

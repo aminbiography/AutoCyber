@@ -16,8 +16,8 @@
     button{cursor:pointer}
     /* 3. Main application layout and desktop sidebar. */
     /* 3. APP SHELL — desktop columns and sidebar layout. */
-    .app{min-height:100vh;display:grid;grid-template-columns:260px minmax(0,1fr)}
-    .sidebar{background:var(--surface);border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;gap:28px}
+    .app{min-height:100vh;display:grid;grid-template-columns:260px minmax(0,1fr);transition:grid-template-columns 220ms ease}
+    .sidebar{background:var(--surface);border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;gap:28px;transition:padding 220ms ease}
     .brand{display:flex;align-items:center;gap:11px;padding:0 9px}
     .brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#766cff,#5145d7);color:white;display:grid;place-items:center;font-weight:800;font-size:18px;box-shadow:0 7px 16px #6257e83b}
     .brand-name{font-weight:750;letter-spacing:-.4px;font-size:16px}
@@ -31,6 +31,30 @@
     .mobile-parent-link{display:none}
     .nav-label{font-size:10px;font-weight:800;letter-spacing:1.1px;color:#817995;padding:0 12px;margin-bottom:8px}
     .nav{display:grid;gap:5px}
+    /* 3B. COLLAPSIBLE SIDEBAR — compact icon rail for desktop navigation. */
+    .sidebar-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .sidebar-header .brand{min-width:0;padding-right:0}
+    .brand-copy{min-width:0}
+    .sidebar-toggle{flex:0 0 58px;width:58px;height:58px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--surface-2);color:#c9c0e5;transition:color 160ms ease,border-color 160ms ease,background 160ms ease,transform 220ms ease}
+    .sidebar-toggle:hover{background:var(--primary-soft);color:var(--primary);border-color:#62547f}
+    .app.sidebar-collapsed{grid-template-columns:82px minmax(0,1fr)}
+    .sidebar-collapsed .sidebar{padding-left:12px;padding-right:12px;gap:25px}
+    .sidebar-collapsed .sidebar-header{flex-direction:column-reverse;gap:13px}
+    .sidebar-collapsed .brand{padding:0;justify-content:center}
+    .sidebar-collapsed .brand-copy,
+    .sidebar-collapsed .nav-label,
+    .sidebar-collapsed .nav-btn span,
+    .sidebar-collapsed .parent-nav-link>span:not(.nav-icon),
+    .sidebar-collapsed .parent-nav-external,
+    .sidebar-collapsed .sidebar-note{display:none}
+    .sidebar-collapsed .parent-nav-link{justify-content:center;padding:11px 8px}
+    .sidebar-collapsed .nav-btn{justify-content:center;padding:12px 8px}
+    .sidebar-collapsed .nav-icon{margin:0}
+    .sidebar-collapsed .sidebar-toggle{transform:rotate(180deg)}
+    @media(max-width:900px) and (min-width:651px){
+      .app.sidebar-collapsed{grid-template-columns:76px minmax(0,1fr)}
+    }
+
     .nav-btn{border:0;background:transparent;color:#c0b9d5;width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;text-align:left;font-weight:600;font-size:13px;transition:.15s}
     /* 9. Dark-theme component refinements and interactive states. */
 /* 9. INTERACTIVE STATES — dark-theme hover, active and button treatments. */
@@ -126,3 +150,26 @@ textarea:focus,input:focus{background:#211e30}
 .local-pill{background:#211e30;color:#b2abc9}
 .result-box{background:#191725}
 .footer{color:#817995}
+
+/* SIDEBAR TOGGLE REFINEMENT — circular control matching the AutoCyber shell. */
+.sidebar-toggle:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.sidebar-collapsed .sidebar-toggle{width:58px;height:58px;flex-basis:58px}
+@media(max-width:900px) and (min-width:651px){
+  .sidebar-toggle{width:48px;height:48px;flex-basis:48px}
+  .sidebar-collapsed .sidebar-toggle{width:48px;height:48px;flex-basis:48px}
+}
+
+
+/* SIDEBAR MOTION — match AutoCyber's smooth 220ms ease transition. */
+@media (prefers-reduced-motion: reduce) {
+  .app,
+  .sidebar,
+  .sidebar-toggle {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* SIDEBAR TOGGLE ICON — match AutoCyber's thin outlined panel symbol. */
+.sidebar-toggle svg{display:block;width:25px;height:25px}
+.sidebar-toggle:hover{color:#e2d9ff;border-color:#62547f;background:#302a43}
+.sidebar-toggle:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
