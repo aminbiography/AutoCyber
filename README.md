@@ -175,17 +175,25 @@ AutoCyber/
 AutoCyber/
 │
 ├── assets/
-│   └── images/                    # Project images and README banners
+│   └── images/
+│       ├── autocyber-collaboration-onsite-remote.png
+│       └── autocyber-readme-main-banner.png
 │
-├── css/                           # Stylesheets
+├── css/
+│   └── style.css
 │
-├── js/                            # JavaScript functionality
+├── js/
+│   └── main.js
 │
-├── .gitignore                     # Git ignore configuration
+├── tools/
+│   └── text-seo-toolkit/
+│       ├── index.html
+│       ├── script.js
+│       └── styles.css
 │
-├── README.md                      # Project documentation
-│
-└── index.html                     # Main HTML entry point
+├── .gitignore
+├── README.md
+└── index.html
 ```
 
 **Architecture Note:** This is a proposed development structure, not a representation of fully implemented modules. Actual implementation and architectural decisions will evolve with the project.
