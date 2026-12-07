@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Document metadata, responsive viewport and external asset references. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171522">
+  <meta name="description" content="A free all-in-one text and SEO toolkit for content creators, marketers and developers.">
+  <title>Text & SEO Toolkit</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+<!-- Application shell: desktop sidebar, main workspace and mobile navigation. -->
+<div class="app">
+  <!-- Desktop sidebar: branding, tool navigation and workspace note. -->
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></div><div><div class="brand-name">Text & SEO Toolkit</div><div class="brand-sub">Your everyday content workspace</div></div></div>
+    <div><div class="nav-label">WORKSPACE</div><nav class="nav" id="sideNav"></nav></div>
+    <div class="sidebar-note"><strong>Built for focused work</strong>Seven practical utilities in one lightweight workspace. Your text stays in your browser.</div>
+  </aside>
+  <!-- Main workspace: page heading and the seven utility panels. -->
+  <main>
+    <header class="topbar">
+      <div><div class="eyebrow">Content productivity suite</div><h1 id="pageTitle">Character Counter</h1><p class="subtitle" id="pageSubtitle">Measure your text instantly, down to every space and line break.</p></div>
+      <div class="local-pill"><span class="dot"></span> Runs locally in your browser</div>
+    </header>
+
+    <!-- TOOL 1 — Character Counter: live character and whitespace statistics. -->
+    <section class="tool-panel active" id="characters">
+      <div class="workspace">
+        <div class="card">
+          <div class="card-head"><div><h2>Text input</h2><p class="hint">Type or paste your content to see live results.</p></div><span class="tag">LIVE COUNT</span></div>
+          <textarea id="charText" placeholder="Start typing or paste your text here..."></textarea>
+          <div class="actions"><button class="btn" data-copy="charText">Copy text</button><button class="btn" data-clear="charText">Clear</button></div>
+        </div>
+        <div class="card"><div class="card-head"><div><h2>Character statistics</h2><p class="hint">Updates as you type.</p></div></div>
+          <div class="stats-grid">
+            <div class="stat primary-stat"><div class="stat-value" id="charAll">0</div><div class="stat-label">Total characters</div></div>
+            <div class="stat"><div class="stat-value" id="charNoSpace">0</div><div class="stat-label">Without whitespace</div></div>
+            <div class="stat"><div class="stat-value" id="charLetters">0</div><div class="stat-label">Letters & numbers</div></div>
+            <div class="stat"><div class="stat-value" id="charSpaces">0</div><div class="stat-label">Whitespace</div></div>
+          </div>
+          <div class="notice">Counts Unicode characters, including emoji, as individual code points.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 2 — Word Counter: words, sentences, paragraphs and reading time. -->
+    <section class="tool-panel" id="words">
+      <div class="workspace">
+        <div class="card"><div class="card-head"><div><h2>Word counter</h2><p class="hint">Analyze words, sentences and paragraphs.</p></div></div>
+          <textarea id="wordText" placeholder="Paste an article, caption or draft here..."></textarea>
+          <div class="actions"><button class="btn" data-copy="wordText">Copy text</button><button class="btn" data-clear="wordText">Clear</button></div>
+        </div>
+        <div class="card"><h2>Writing statistics</h2><p class="hint" style="margin-bottom:16px">Live content breakdown.</p>
+          <div class="stats-grid">
+            <div class="stat primary-stat"><div class="stat-value" id="wordCount">0</div><div class="stat-label">Words</div></div>
+            <div class="stat"><div class="stat-value" id="sentenceCount">0</div><div class="stat-label">Sentences</div></div>
+            <div class="stat"><div class="stat-value" id="paragraphCount">0</div><div class="stat-label">Paragraphs</div></div>
+            <div class="stat"><div class="stat-value" id="readingTime">0 min</div><div class="stat-label">Estimated reading time</div></div>
+          </div>
+          <div class="mini-row section-gap"><span>Characters (with spaces)</span><strong id="wordChars">0</strong></div>
+          <div class="mini-row"><span>Characters (without spaces)</span><strong id="wordCharsNo">0</strong></div>
+          <div class="notice">Reading time is estimated at 200 words per minute.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 3 — Text Case Converter: common capitalization formats. -->
+    <section class="tool-panel" id="case">
+      <div class="tool-stack">
+        <div class="card"><div class="card-head"><div><h2>Text case converter</h2><p class="hint">Convert your text with one click.</p></div></div>
+          <textarea id="caseText" placeholder="Enter text to convert..."></textarea>
+          <div class="actions case-buttons">
+            <button class="btn soft" data-case="upper">UPPERCASE</button><button class="btn soft" data-case="lower">lowercase</button><button class="btn soft" data-case="title">Title Case</button><button class="btn soft" data-case="sentence">Sentence case</button><button class="btn soft" data-case="capitalize">Capitalize Words</button><button class="btn" data-copy="caseText">Copy result</button>
+          </div>
+          <div class="notice" id="caseNotice">Choose a conversion to update the text above.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 4 — URL Encoder/Decoder: URL component conversion. -->
+    <section class="tool-panel" id="url">
+      <div class="tool-stack">
+        <div class="card"><div class="card-head"><div><h2>URL encoder / decoder</h2><p class="hint">Safely encode or decode URL components.</p></div></div>
+          <div class="field"><label class="field-label" for="urlInput">Input</label><textarea id="urlInput" style="min-height:145px" placeholder="Enter a URL or text..."></textarea></div>
+          <div class="actions"><button class="btn primary" id="encodeBtn">Encode</button><button class="btn primary" id="decodeBtn">Decode</button><button class="btn" id="urlClear">Clear</button></div>
+          <div class="field section-gap"><label class="field-label" for="urlOutput">Result</label><div class="result-box" id="urlOutput" aria-live="polite">Your result will appear here.</div></div>
+          <div class="actions"><button class="btn" id="urlCopy">Copy result</button></div><div class="notice" id="urlNotice">Uses encodeURIComponent / decodeURIComponent for URL components.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 5 — Meta Tag Checker: title and description length guidance. -->
+    <section class="tool-panel" id="meta">
+      <div class="workspace">
+        <div class="card"><div class="card-head"><div><h2>Meta tag checker</h2><p class="hint">Review SEO title and meta description lengths.</p></div></div>
+          <div class="field"><label class="field-label" for="metaTitle">SEO title</label><input id="metaTitle" type="text" placeholder="Enter your page title..."></div>
+          <div class="field"><label class="field-label" for="metaDescription">Meta description</label><textarea id="metaDescription" style="min-height:135px" placeholder="Write a concise description of your page..."></textarea></div>
+        </div>
+        <div class="card"><h2>Length analysis</h2><p class="hint" style="margin-bottom:16px">Common editorial guidance, not a Google ranking rule.</p>
+          <div class="mini-row"><span>Title length</span><strong id="titleLength">0 characters</strong></div>
+          <div class="notice" id="titleStatus">Suggested working range: 30–60 characters.</div>
+          <div class="mini-row section-gap"><span>Description length</span><strong id="descriptionLength">0 characters</strong></div>
+          <div class="notice" id="descriptionStatus">Suggested working range: 120–160 characters.</div>
+          <div class="notice">Search snippets may be rewritten or truncated depending on device, query and available display space.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 6 — Hashtag Counter: hashtag extraction and unique-tag summary. -->
+    <section class="tool-panel" id="hashtags">
+      <div class="workspace">
+        <div class="card"><div class="card-head"><div><h2>Hashtag counter</h2><p class="hint">Find and count hashtags in social copy.</p></div></div>
+          <textarea id="hashtagText" placeholder="Paste your social media caption here..."></textarea>
+          <div class="actions"><button class="btn" data-copy="hashtagText">Copy text</button><button class="btn" data-clear="hashtagText">Clear</button></div>
+        </div>
+        <div class="card"><h2>Hashtag analysis</h2><p class="hint" style="margin-bottom:16px">Detected hashtags are shown below.</p>
+          <div class="stat primary-stat" style="margin-bottom:12px"><div class="stat-value" id="hashtagCount">0</div><div class="stat-label">Hashtags found (unique)</div></div>
+          <div class="mini-row"><span>Total occurrences</span><strong id="hashtagOccurrences">0</strong></div>
+          <div class="mini-row"><span>Unique hashtags</span><strong id="hashtagUnique">0</strong></div>
+          <div class="tag-list" id="hashtagList"><span class="hint">No hashtags detected yet.</span></div>
+          <div class="actions"><button class="btn" id="copyHashtags">Copy hashtags</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 7 — Text Formatter: whitespace and line-break cleanup. -->
+    <section class="tool-panel" id="formatter">
+      <div class="tool-stack">
+        <div class="card"><div class="card-head"><div><h2>Text formatter</h2><p class="hint">Clean spacing and line breaks without changing your meaning.</p></div></div>
+          <textarea id="formatText" placeholder="Paste text you want to clean up..." style="min-height:250px"></textarea>
+          <div class="actions">
+            <button class="btn primary" id="trimLines">Trim line spaces</button><button class="btn" id="removeExtra">Remove extra spaces</button><button class="btn" id="singleLines">Normalize line breaks</button><button class="btn" id="removeBlank">Remove blank lines</button><button class="btn" id="formatCopy">Copy result</button><button class="btn" data-clear="formatText">Clear</button>
+          </div>
+          <div class="notice" id="formatNotice">Formatting runs in your browser. Your text is not uploaded.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer note beneath the active utility. -->
+    <div class="footer">
+      <h1>Text & SEO Toolkit · Free browser-based utilities · No account required</h1>
+      <h2>@2024 | Mohammad Aminul Islam</h2>
+    </div>
+  </main>
+</div>
+<!-- Mobile-only navigation for switching between utilities. -->
+<nav class="mobile-nav" id="mobileNav" aria-label="Tool navigation"></nav>
+<!-- External JavaScript controller; defer runs it after document parsing. -->
+<script src="script.js" defer></script>
+</body>
+</html>
