@@ -9,6 +9,34 @@
   <title>Text & SEO Toolkit</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style id="autocyber-access-subtitle-style">
+.access-subtitle {
+  margin: 7px 0 0;
+  color: #aaa1c5;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .025em;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.access-subtitle::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: #a995ee;
+  box-shadow: 0 0 9px rgba(169,149,238,.35);
+}
+@media (max-width: 650px) {
+  .access-subtitle { font-size: 12px; margin-top: 6px; }
+}
+</style>
+
 </head>
 <body>
 <!-- Application shell: desktop sidebar, main workspace and mobile navigation. -->
@@ -35,7 +63,8 @@
   <main>
     <header class="topbar">
       <a class="mobile-parent-link" href="../../index.html"><i class="fa-solid fa-globe" aria-hidden="true"></i> AutoCyber / Web</a>
-      <div><div class="eyebrow">Content productivity suite</div><h1 id="pageTitle">Character Counter</h1><p class="subtitle" id="pageSubtitle">Measure your text instantly, down to every space and line break.</p></div>
+      <div><div class="eyebrow">Content productivity suite</div><h1 id="pageTitle">Character Counter</h1><p class="subtitle" id="pageSubtitle">Measure your text instantly, down to every space and line break.</p>
+<p class="access-subtitle">Free browser-based tool · No account required</p></div>
       <div class="local-pill"><span class="dot"></span> Runs locally in your browser</div>
     </header>
 
@@ -151,13 +180,7 @@
         </div>
       </div>
     </section>
-
-    <!-- Footer note beneath the active utility. -->
-    <div class="footer">
-      <h1>Text & SEO Toolkit · Free browser-based utilities · No account required</h1>
-      <h2>@2024 | Mohammad Aminul Islam</h2>
-    </div>
-  </main>
+</main>
 </div>
 <!-- Mobile-only navigation for switching between utilities. -->
 <nav class="mobile-nav" id="mobileNav" aria-label="Tool navigation"></nav>

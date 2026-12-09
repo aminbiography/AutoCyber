@@ -1679,3 +1679,9 @@ body.sidebar-collapsed .nav a { justify-content: center; padding-inline: 0; }
 }
 .nav a.active > svg,
 .nav a:hover > svg { color: var(--lav); }
+
+
+/* SECURITY APPLICATION COLLECTION */
+#page-security .security-features{margin-top:-7px;color:var(--muted,#aaa2b8);font-size:11px;line-height:1.6}
+#page-security .security-disclaimer{max-width:850px;margin:28px 0 0;padding:15px 17px;border:1px solid var(--line,#ffffff18);border-radius:10px;color:var(--muted,#aaa2b8);font-size:12px;line-height:1.7;background:#ffffff04}
+#page-security .card a{display:inline-flex;align-items:center;gap:6px}

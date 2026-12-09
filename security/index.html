@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171522">
+  <meta name="description" content="AutoCyber Security — practical SOC, threat intelligence, vulnerability, domain, cloud and risk-analysis tools.">
+  <title>Security | AutoCyber</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-mark"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+        <div class="brand-copy"><div class="brand-name">AutoCyber Security</div><div class="brand-sub">Your security workspace</div></div>
+      </div>
+      <button aria-expanded="true" aria-label="Collapse sidebar" class="sidebar-toggle" id="sidebarToggle" title="Collapse sidebar" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2.8" y="3.2" width="18.4" height="17.6" rx="3.1" stroke="currentColor" stroke-width="1.7"/><path d="M8.1 3.7V20.3" stroke="currentColor" stroke-width="1.7"/></svg>
+      </button>
+    </div>
+    <nav class="parent-nav" aria-label="AutoCyber navigation">
+      <a class="parent-nav-link" href="../index.html#home">
+        <span class="nav-icon"><i class="fa-solid fa-cube" aria-hidden="true"></i></span>
+        <span>AutoCyber Home</span>
+        <i class="fa-solid fa-arrow-up-right-from-square parent-nav-external" aria-hidden="true"></i>
+      </a>
+    </nav>
+    <div>
+      <div class="nav-label">SECURITY TOOLS</div>
+      <nav class="nav" aria-label="Security applications">
+        <a class="nav-btn active" href="#overview"><span class="nav-icon"><i class="fa-solid fa-grid-2" aria-hidden="true"></i></span><span>Overview</span></a>
+        <a class="nav-btn" href="apps/cti-lite-siem/index.html"><span class="nav-icon"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i></span><span>Threat Intelligence &amp; SIEM Analysis</span></a>
+        <a class="nav-btn" href="apps/log-analysis-detection/index.html"><span class="nav-icon"><i class="fa-solid fa-wave-square" aria-hidden="true"></i></span><span>Log Analysis</span></a>
+        <a class="nav-btn" href="apps/vulnerability-assessment/index.html"><span class="nav-icon"><i class="fa-solid fa-bug" aria-hidden="true"></i></span><span>Vulnerability Assessment</span></a>
+        <a class="nav-btn" href="apps/whois-dns-intelligence/index.html"><span class="nav-icon"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></span><span>WHOIS &amp; DNS</span></a>
+        <a class="nav-btn" href="apps/cloud-devsecops-lite/index.html"><span class="nav-icon"><i class="fa-solid fa-cloud" aria-hidden="true"></i></span><span>Cloud &amp; DevSecOps</span></a>
+        <a class="nav-btn" href="apps/security-reporting/index.html"><span class="nav-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span><span>Security Reporting</span></a>
+      </nav>
+    </div>
+    <div class="sidebar-note"><strong>Built for security workflows</strong>Six practical SOC utilities for investigation, assessment and security decision support.</div>
+  </aside>
+
+  <main id="overview">
+    <header class="topbar">
+      <a class="mobile-parent-link" href="../index.html#home"><i class="fa-solid fa-cube" aria-hidden="true"></i> AutoCyber Home</a>
+      <div>
+        <div class="eyebrow">Security intelligence suite</div>
+        <h1>Cybersecurity &amp; SOC Tools</h1>
+        <p class="subtitle">A collection of practical security tools for threat intelligence, security monitoring, vulnerability assessment, infrastructure analysis, and risk management.</p>
+      </div>
+      <div class="local-pill"><span class="dot"></span> Browser-based utilities</div>
+    </header>
+
+    <section class="tool-stack" aria-labelledby="toolsHeading">
+      <div>
+        <div class="eyebrow">SOC-TOOLS COLLECTION</div>
+        <h2 id="toolsHeading" style="font-size:19px;margin:5px 0 6px">Explore Security Solutions</h2>
+        <p class="hint">Select a tool to investigate security events, assess vulnerabilities, review infrastructure configurations, and produce actionable security insights.</p>
+      </div>
+      <div class="workspace">
+        <article class="card">
+          <div class="card-head"><div><h2><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i> Threat Intelligence &amp; SIEM Analysis</h2><p class="hint">Threat intelligence &amp; event correlation</p></div><span class="tag">SOC TOOL</span></div>
+          <p class="hint">Correlate indicators of compromise with exported Windows event logs, review matched findings, and prepare structured investigation data.</p>
+          <div class="tag-list"><span class="tag">IOC matching</span><span class="tag">Windows logs</span><span class="tag">JSON report</span></div>
+          <div class="actions"><a class="btn primary" href="apps/cti-lite-siem/index.html">Open Threat Intelligence &amp; SIEM Analysis ↗</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><div><h2><i class="fa-solid fa-wave-square" aria-hidden="true"></i> Security Log Analysis &amp; Detection</h2><p class="hint">Log investigation &amp; detection engineering</p></div><span class="tag">SOC TOOL</span></div>
+          <p class="hint">Examine authentication and web access logs, identify suspicious activity patterns, and build incident timelines.</p>
+          <div class="tag-list"><span class="tag">Brute force</span><span class="tag">Web logs</span><span class="tag">Timelines</span></div>
+          <div class="actions"><a class="btn primary" href="apps/log-analysis-detection/index.html">Open Log Analysis ↗</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><div><h2><i class="fa-solid fa-bug" aria-hidden="true"></i> Vulnerability Intelligence &amp; Assessment</h2><p class="hint">Vulnerability research &amp; remediation triage</p></div><span class="tag">SOC TOOL</span></div>
+          <p class="hint">Review dependency advisories and CVEs, triage previously collected Nmap output, and evaluate HTTP security headers.</p>
+          <div class="tag-list"><span class="tag">OSV</span><span class="tag">NVD</span><span class="tag">Nmap</span><span class="tag">Headers</span></div>
+          <div class="actions"><a class="btn primary" href="apps/vulnerability-assessment/index.html">Open Vulnerability Assessment ↗</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><div><h2><i class="fa-solid fa-network-wired" aria-hidden="true"></i> Domain &amp; DNS Intelligence</h2><p class="hint">Domain intelligence &amp; infrastructure context</p></div><span class="tag">SOC TOOL</span></div>
+          <p class="hint">Collect public DNS records and RDAP registration data to support domain and infrastructure investigations.</p>
+          <div class="tag-list"><span class="tag">DNS</span><span class="tag">RDAP</span><span class="tag">JSON export</span></div>
+          <div class="actions"><a class="btn primary" href="apps/whois-dns-intelligence/index.html">Open WHOIS &amp; DNS ↗</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><div><h2><i class="fa-solid fa-cloud" aria-hidden="true"></i> Cloud Security &amp; DevSecOps Assessment</h2><p class="hint">Infrastructure configuration &amp; application security</p></div><span class="tag">SOC TOOL</span></div>
+          <p class="hint">Run static, non-invasive checks on infrastructure-as-code, secrets, CI/CD configurations and IAM policies.</p>
+          <div class="tag-list"><span class="tag">Terraform</span><span class="tag">Kubernetes</span><span class="tag">CI/CD</span><span class="tag">IAM</span></div>
+          <div class="actions"><a class="btn primary" href="apps/cloud-devsecops-lite/index.html">Open Cloud &amp; DevSecOps ↗</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><div><h2><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Security Risk &amp; Reporting</h2><p class="hint">Risk &amp; security governance</p></div><span class="tag">SOC TOOL</span></div>
+          <p class="hint">Score risks, prioritize vulnerabilities and prepare consistent security decision-support summaries.</p>
+          <div class="tag-list"><span class="tag">Risk scoring</span><span class="tag">Prioritization</span><span class="tag">Reporting</span></div>
+          <div class="actions"><a class="btn primary" href="apps/security-reporting/index.html">Open Security Reporting ↗</a></div>
+        </article>
+      </div>
+    </section>
+
+    <div class="notice warn">These utilities support security analysis and decision-making. Their findings are not a substitute for a complete security assessment or professional incident response.</div>
+    <div class="footer"><strong>AutoCyber Security</strong> · Six SOC utilities · Independent browser-based workspaces</div>
+  </main>
+</div>
+<nav class="mobile-nav" id="mobileNav" aria-label="Security tool navigation">
+  <a class="nav-btn active" href="#overview"><span class="nav-icon"><i class="fa-solid fa-grid-2" aria-hidden="true"></i></span><span>Overview</span></a>
+  <a class="nav-btn" href="apps/cti-lite-siem/index.html"><span class="nav-icon"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i></span><span>SIEM</span></a>
+  <a class="nav-btn" href="apps/log-analysis-detection/index.html"><span class="nav-icon"><i class="fa-solid fa-wave-square" aria-hidden="true"></i></span><span>Logs</span></a>
+  <a class="nav-btn" href="apps/vulnerability-assessment/index.html"><span class="nav-icon"><i class="fa-solid fa-bug" aria-hidden="true"></i></span><span>Vuln.</span></a>
+  <a class="nav-btn" href="apps/whois-dns-intelligence/index.html"><span class="nav-icon"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></span><span>WHOIS</span></a>
+  <a class="nav-btn" href="apps/cloud-devsecops-lite/index.html"><span class="nav-icon"><i class="fa-solid fa-cloud" aria-hidden="true"></i></span><span>Cloud</span></a>
+  <a class="nav-btn" href="apps/security-reporting/index.html"><span class="nav-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span><span>Reports</span></a>
+</nav>
+<script>
+(() => {
+  const app = document.getElementById('app');
+  const toggle = document.getElementById('sidebarToggle');
+  toggle.addEventListener('click', () => {
+    const collapsed = app.classList.toggle('sidebar-collapsed');
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+    toggle.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+    toggle.title = collapsed ? 'Expand sidebar' : 'Collapse sidebar';
+  });
+})();
+</script>
+</body>
+</html>

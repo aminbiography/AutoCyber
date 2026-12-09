@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WHOIS & DNS Intelligence | AutoCyber Security</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; padding: 0; }
+    header { padding: 18px 20px; border-bottom: 1px solid rgba(127,127,127,.35); }
+    main { padding: 20px; max-width: 1100px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 20px; }
+    p.muted { margin: 0; opacity: .75; font-size: 13px; }
+    .card { border: 1px solid rgba(127,127,127,.35); border-radius: 12px; padding: 14px; margin: 14px 0; }
+    .row { display: grid; grid-template-columns: 1.2fr .8fr; gap: 12px; }
+    @media (max-width: 900px) { .row { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 12px; opacity: .8; margin-bottom: 6px; }
+    input[type="text"] { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(127,127,127,.35); background: transparent; }
+    button { padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(127,127,127,.35); background: transparent; cursor: pointer; }
+    button.primary { border-color: rgba(80,140,255,.9); }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    @media (max-width: 900px) { .grid3 { grid-template-columns: 1fr; } }
+    textarea { width: 100%; min-height: 220px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(127,127,127,.35); background: transparent; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .status { font-size: 13px; opacity: .85; }
+    .pill { display: inline-block; padding: 2px 8px; border: 1px solid rgba(127,127,127,.35); border-radius: 999px; font-size: 12px; margin-right: 8px; }
+    .kvs { display: grid; grid-template-columns: 180px 1fr; gap: 8px 12px; font-size: 13px; }
+    @media (max-width: 700px) { .kvs { grid-template-columns: 1fr; } }
+    .k { opacity: .7; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    details summary { cursor: pointer; opacity: .9; }
+    footer { padding: 12px 20px; border-top: 1px solid rgba(127,127,127,.35); opacity: .75; font-size: 12px; }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style id="autocyber-security-shell">
+/* AutoCyber shared Security workspace shell — aligned with Text & SEO Toolkit. */
+:root{color-scheme:dark;--ac-bg:#171522;--ac-surface:#211e30;--ac-surface2:#2a263b;--ac-text:#f2efff;--ac-muted:#aaa3c2;--ac-line:#39334e;--ac-primary:#b5a4ff;--ac-soft:#393052}
+*{box-sizing:border-box}
+body{margin:0!important;background:var(--ac-bg)!important;color:var(--ac-text)!important;font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;min-height:100vh}
+.ac-shell{min-height:100vh;display:grid;grid-template-columns:304px minmax(0,1fr)}
+.ac-sidebar{height:100vh;position:sticky;top:0;align-self:start;background:var(--ac-surface);border-right:1px solid var(--ac-line);padding:25px 20px;display:flex;flex-direction:column;gap:25px;overflow-y:auto;z-index:20}
+.ac-brand{display:flex;align-items:center;gap:12px;padding:0 10px}
+.ac-brand-mark{width:46px;height:46px;flex:0 0 46px;border-radius:15px;background:linear-gradient(135deg,#766cff,#5145d7);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 7px 16px #6257e83b}
+.ac-brand-name{font-size:16px;font-weight:750;letter-spacing:-.4px;color:#f2efff}.ac-brand-sub{font-size:11px;color:var(--ac-muted);margin-top:2px}
+.ac-parent{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid #494064;border-radius:11px;background:#292538;color:#d1c5ff;text-decoration:none;font-size:13px;font-weight:700}
+.ac-parent:hover{background:#393052;color:#fff}.ac-parent .ac-nav-icon{font-size:16px}.ac-external{margin-left:auto;font-size:10px;color:#9388b6}
+.ac-nav-label{font-size:10px;font-weight:800;letter-spacing:1.1px;color:#817995;padding:0 12px;margin-bottom:8px}
+.ac-nav{display:grid;gap:5px}.ac-nav-link{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;color:#c0b9d5;text-decoration:none;font-size:13px;font-weight:600;transition:.15s}.ac-nav-link:hover{background:var(--ac-surface2);color:var(--ac-text)}.ac-nav-link.active{background:var(--ac-soft);color:var(--ac-primary)}.ac-nav-icon{width:20px;flex:0 0 20px;text-align:center;font-size:16px}
+.ac-note{margin-top:auto;background:#302a45;border:1px solid #494064;border-radius:14px;padding:14px;color:#c2b8ed;font-size:12px}.ac-note strong{display:block;color:#e0d7ff;margin-bottom:4px}
+.ac-main{min-width:0;padding:30px clamp(18px,4vw,54px) 48px;max-width:1600px;width:100%;margin:0 auto}
+.ac-content>header{max-width:none!important;margin:0 0 28px!important;padding:0!important}.ac-content>header h1,.ac-content .container h1{font-size:clamp(25px,3vw,34px)!important;letter-spacing:-1.1px!important;line-height:1.15!important;color:var(--ac-text)!important;margin:5px 0 7px!important}.ac-content>header p,.ac-content .subtitle{color:var(--ac-muted)!important;font-size:14px!important;line-height:1.5!important}
+.ac-content>main{max-width:none!important;width:100%!important;margin:0!important;padding:0 0 30px!important;display:grid;gap:18px}
+.ac-content .container{max-width:none!important;width:100%!important;margin:0!important;padding:0!important}.ac-content .topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:0 0 24px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.ac-content .card,.ac-content .panel,.ac-content .box{background:var(--ac-surface)!important;border:1px solid var(--ac-line)!important;border-radius:18px!important;box-shadow:0 14px 38px rgba(0,0,0,.18)!important;color:var(--ac-text)!important}
+.ac-content input,.ac-content select,.ac-content textarea{background:#191725!important;color:var(--ac-text)!important;border:1px solid #49425f!important;border-radius:12px!important}.ac-content button{font:inherit}.ac-content button.primary,.ac-content .btn.primary{background:var(--ac-primary)!important;border-color:var(--ac-primary)!important;color:#211e30!important}
+.ac-content label,.ac-content .hint,.ac-content .muted,.ac-content small,.ac-content .small{color:var(--ac-muted)!important}
+.ac-content a:not(.ac-nav-link){color:var(--ac-primary)}
+.ac-mobile-parent{display:none}
+.ac-sidebar-toggle{display:none}
+@media(max-width:900px){.ac-shell{grid-template-columns:250px minmax(0,1fr)}.ac-sidebar{padding:22px 14px}.ac-main{padding:25px 20px 40px}}
+@media(max-width:680px){.ac-shell{display:block}.ac-sidebar{height:auto;position:relative;padding:14px 16px;gap:12px;border-right:0;border-bottom:1px solid var(--ac-line)}.ac-brand{padding:0}.ac-brand-mark{width:38px;height:38px;flex-basis:38px}.ac-parent{padding:9px 11px}.ac-nav-label{margin:2px 0 5px}.ac-nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}.ac-nav-link{white-space:nowrap;padding:9px 11px}.ac-note{display:none}.ac-main{padding:22px 15px 34px}.ac-content>header{margin-bottom:20px!important}.ac-content>main{gap:14px}}
+</style>
+
+<style id="autocyber-security-navigation-polish">
+/* Consistent interaction states for every Security navigation item. */
+.ac-nav-link{
+  border:1px solid transparent;
+  border-radius:11px;
+  transition:background-color .16s ease,color .16s ease,border-color .16s ease,transform .16s ease,box-shadow .16s ease;
+}
+.ac-nav-link:hover{
+  background:#393052 !important;
+  border-color:#62547f !important;
+  color:#f2efff !important;
+  transform:translateX(2px);
+  box-shadow:inset 3px 0 0 #b5a4ff;
+}
+.ac-nav-link:hover .ac-nav-icon{color:#c6baff}
+.ac-nav-link:focus-visible{
+  outline:2px solid #b5a4ff;
+  outline-offset:2px;
+  background:#393052 !important;
+  color:#fff !important;
+}
+.ac-nav-link.active{
+  background:#393052 !important;
+  border-color:#514568 !important;
+  color:#c6baff !important;
+  box-shadow:inset 3px 0 0 #b5a4ff;
+}
+.ac-nav-link.active .ac-nav-icon{color:#c6baff}
+@media (prefers-reduced-motion:reduce){
+  .ac-nav-link{transition:none}
+  .ac-nav-link:hover{transform:none}
+}
+/* Keep the Quick Start trigger compact and aligned like the other tool pages. */
+.ac-guide-trigger{align-self:flex-start;width:auto;max-width:max-content;flex:0 0 auto}
+</style>
+
+
+<style id="autocyber-collapsible-security-sidebar">
+.ac-shell{transition:grid-template-columns .22s ease}
+.ac-sidebar-header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ac-sidebar-toggle{
+  flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;
+  border:1px solid #494064;border-radius:50%;background:#2a263b;color:#c9c0e5;
+  cursor:pointer;transition:background .16s ease,color .16s ease,border-color .16s ease,transform .22s ease;
+}
+.ac-sidebar-toggle:hover{background:#393052;color:#c6baff;border-color:#76669e}
+.ac-sidebar-toggle:focus-visible{outline:2px solid #b5a4ff;outline-offset:3px}
+.ac-sidebar-toggle svg{width:20px;height:20px}
+.ac-shell.ac-sidebar-collapsed{grid-template-columns:82px minmax(0,1fr)}
+.ac-sidebar-collapsed .ac-sidebar{padding-left:12px;padding-right:12px;gap:25px}
+.ac-sidebar-collapsed .ac-sidebar-header{flex-direction:column-reverse;gap:13px}
+.ac-sidebar-collapsed .ac-brand{justify-content:center;padding:0}
+.ac-sidebar-collapsed .ac-brand-name,.ac-sidebar-collapsed .ac-brand-sub,
+.ac-sidebar-collapsed .ac-nav-label,.ac-sidebar-collapsed .ac-nav-link>span:not(.ac-nav-icon),
+.ac-sidebar-collapsed .ac-parent>span:not(.ac-nav-icon),.ac-sidebar-collapsed .ac-external,
+.ac-sidebar-collapsed .ac-sidebar-note{display:none}
+.ac-sidebar-collapsed .ac-parent{justify-content:center;padding:11px 8px}
+.ac-sidebar-collapsed .ac-nav-link{justify-content:center;padding:12px 8px}
+.ac-sidebar-collapsed .ac-nav-icon{margin:0}
+.ac-sidebar-collapsed .ac-sidebar-toggle{transform:rotate(180deg)}
+@media(max-width:900px) and (min-width:681px){
+ .ac-shell.ac-sidebar-collapsed{grid-template-columns:76px minmax(0,1fr)}
+}
+@media(max-width:680px){
+ .ac-sidebar-header{gap:10px}
+ .ac-sidebar-toggle{width:38px;height:38px;flex-basis:38px}
+ .ac-shell.ac-sidebar-collapsed{display:block}
+ .ac-sidebar-collapsed .ac-sidebar{padding:14px 16px;gap:12px}
+ .ac-sidebar-collapsed .ac-sidebar-header{flex-direction:row}
+ .ac-sidebar-collapsed .ac-brand-name,.ac-sidebar-collapsed .ac-brand-sub{display:block}
+ .ac-sidebar-collapsed .ac-nav-label{display:block}
+ .ac-sidebar-collapsed .ac-nav-link>span:not(.ac-nav-icon){display:inline}
+ .ac-sidebar-collapsed .ac-parent>span:not(.ac-nav-icon){display:inline}
+ .ac-sidebar-collapsed .ac-external,.ac-sidebar-collapsed .ac-sidebar-note{display:block}
+ .ac-sidebar-collapsed .ac-parent{justify-content:flex-start}
+ .ac-sidebar-collapsed .ac-nav-link{justify-content:flex-start}
+ .ac-sidebar-collapsed .ac-sidebar-toggle{transform:none}
+}
+</style>
+
+<style id="autocyber-sidebar-header-structure-fix">
+.ac-sidebar-header{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.ac-sidebar-header .ac-brand{flex:1;min-width:0}
+.ac-sidebar-header .ac-sidebar-toggle{position:relative;z-index:2}
+</style>
+
+<style id="autocyber-report-export-styles">
+.ac-export-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:18px 0 22px;padding:16px 18px;border:1px solid var(--ac-line,#3c3652);border-radius:16px;background:var(--ac-surface,rgba(37,31,54,.78));box-shadow:0 8px 24px rgba(0,0,0,.10)}
+.ac-export-copy{display:flex;flex-direction:column;gap:5px;min-width:220px}
+.ac-export-copy strong{font-size:14px;color:var(--ac-text,#f4f0ff);font-weight:750}
+.ac-export-copy strong i{color:#b5a1ff;margin-right:7px}
+.ac-export-copy span,.ac-export-status{font-size:12px;color:var(--ac-muted,#aaa3bc);line-height:1.5}
+.ac-export-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ac-export-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:9px 14px;border:1px solid var(--ac-line,#49415e);border-radius:11px;background:rgba(255,255,255,.035);color:var(--ac-text,#f4f0ff);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.ac-export-btn:hover{background:rgba(160,137,255,.15);border-color:#a995ff;transform:translateY(-1px)}
+.ac-export-btn:focus-visible{outline:2px solid #b8a7ff;outline-offset:2px}
+.ac-export-primary{background:#9a83f3;border-color:#9a83f3;color:#171326}
+.ac-export-primary:hover{background:#ad9bff;border-color:#ad9bff}
+.ac-export-status{flex-basis:100%;margin:0}
+@media(max-width:700px){.ac-export-toolbar{align-items:flex-start}.ac-export-actions{width:100%}.ac-export-btn{flex:1}}
+</style>
+
+
+<style id="autocyber-glossy-action-buttons">
+/* Shared polished primary actions and quick-guide trigger across Security tools. */
+.ac-export-btn.ac-export-primary,
+.ac-guide-trigger{
+  background:linear-gradient(135deg,#b8a5ff 0%,#9b82f2 52%,#8068df 100%) !important;
+  border:1px solid rgba(211,199,255,.72) !important;
+  color:#171326 !important;
+  box-shadow:0 5px 16px rgba(133,105,235,.24),inset 0 1px 0 rgba(255,255,255,.34);
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease,filter .2s ease;
+}
+.ac-export-btn.ac-export-primary:hover,
+.ac-guide-trigger:hover{
+  background:linear-gradient(135deg,#d0c3ff 0%,#b39fff 48%,#9b84f3 100%) !important;
+  border-color:#e0d7ff !important;
+  color:#171326 !important;
+  box-shadow:0 8px 23px rgba(151,125,255,.38),inset 0 1px 0 rgba(255,255,255,.48);
+  transform:translateY(-2px);
+  filter:saturate(1.08);
+}
+.ac-export-btn.ac-export-primary:active,
+.ac-guide-trigger:active{transform:translateY(0);box-shadow:0 3px 9px rgba(133,105,235,.22)}
+.ac-export-btn.ac-export-primary:focus-visible,
+.ac-guide-trigger:focus-visible{outline:2px solid #d7ccff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.ac-export-btn.ac-export-primary,.ac-guide-trigger{transition:none}.ac-export-btn.ac-export-primary:hover,.ac-guide-trigger:hover{transform:none}}
+</style>
+
+
+
+<style id="autocyber-access-subtitle-style">
+.ac-content .access-subtitle {
+  margin: 7px 0 0;
+  color: #aaa1c5;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .025em;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ac-content .access-subtitle::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: #a995ee;
+  box-shadow: 0 0 9px rgba(169,149,238,.35);
+}
+@media (max-width: 650px) {
+  .ac-content .access-subtitle { font-size: 12px; margin-top: 6px; }
+}
+</style>
+
+</head>
+<body>
+<div class="ac-shell">
+<aside class="ac-sidebar" aria-label="Security navigation">
+ <div class="ac-sidebar-header">
+  <div class="ac-brand">
+   <div class="ac-brand-mark"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+   <div><div class="ac-brand-name">AutoCyber Security</div><div class="ac-brand-sub">Your security workspace</div></div>
+  </div>
+  <button class="ac-sidebar-toggle" id="acSidebarToggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2.8" y="3.2" width="18.4" height="17.6" rx="3.1" stroke="currentColor" stroke-width="1.7"/><path d="M8.1 3.7V20.3" stroke="currentColor" stroke-width="1.7"/></svg></button>
+ </div>
+ <a class="ac-parent" href="../../../index.html"><span class="ac-nav-icon"><i class="fa-solid fa-cube" aria-hidden="true"></i></span><span>AutoCyber Home</span><i class="fa-solid fa-arrow-up-right-from-square ac-external" aria-hidden="true"></i></a>
+ <div><div class="ac-nav-label">SECURITY TOOLS</div><nav class="ac-nav" aria-label="Security tools"><a class="ac-nav-link" href="../cti-lite-siem/index.html"><span class="ac-nav-icon"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i></span><span>CTI Lite SIEM</span></a>
+<a class="ac-nav-link" href="../log-analysis-detection/index.html"><span class="ac-nav-icon"><i class="fa-solid fa-wave-square" aria-hidden="true"></i></span><span>Log Analysis</span></a>
+<a class="ac-nav-link" href="../vulnerability-assessment/index.html"><span class="ac-nav-icon"><i class="fa-solid fa-bug" aria-hidden="true"></i></span><span>Vulnerability Assessment</span></a>
+<a class="ac-nav-link active" href="../whois-dns-intelligence/index.html"><span class="ac-nav-icon"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></span><span>WHOIS & DNS</span></a>
+<a class="ac-nav-link" href="../cloud-devsecops-lite/index.html"><span class="ac-nav-icon"><i class="fa-solid fa-cloud" aria-hidden="true"></i></span><span>Cloud & DevSecOps</span></a>
+<a class="ac-nav-link" href="../security-reporting/index.html"><span class="ac-nav-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span><span>Security Reporting</span></a></nav></div>
+ <div class="ac-note"><strong>Built for focused security work</strong>Six practical SOC utilities for threat intelligence, detection, assessment and security reporting.</div>
+</aside>
+<div class="ac-main"><div class="ac-content">
+<header>
+    <h1>WHOIS &amp; DNS Intelligence</h1>
+    <p class="muted">Collect public DNS records and domain registration data to support domain and infrastructure investigations.</p>
+    <p class="access-subtitle">Free browser-based tool · No account required</p>
+  </header>
+
+  
+<section class="ac-export-toolbar" id="acExportToolbar" aria-label="Report export">
+  <div class="ac-export-copy">
+    <strong><i class="fa-solid fa-file-shield" aria-hidden="true"></i> Export security report</strong>
+    <span>Download the current tool results for documentation and review.</span>
+  </div>
+  <div class="ac-export-actions">
+    <button type="button" class="ac-export-btn ac-export-primary" id="acExportPdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Download PDF</button>
+    <button type="button" class="ac-export-btn" id="acExportJson"><i class="fa-solid fa-file-code" aria-hidden="true"></i> Export JSON</button>
+    <button type="button" class="ac-export-btn" id="acExportCsv"><i class="fa-solid fa-file-csv" aria-hidden="true"></i> Export CSV</button>
+  </div>
+  <p class="ac-export-status" id="acExportStatus" role="status" aria-live="polite">Exports include the selected tool's current results. Sensitive source text is summarized where appropriate.</p>
+</section>
+
+  <main>
+    <div class="card">
+      <div class="row">
+        <div>
+          <label for="domain">Domain or hostname</label>
+          <input id="domain" type="text" placeholder="example.com" spellcheck="false" />
+          <div class="btns">
+            <button id="run" class="primary">Run Collection</button>
+            <button id="clear">Clear</button>
+            <button id="copy">Copy JSON</button>
+            <button id="download">Download JSON</button>
+          </div>
+          <p class="status" id="status">Idle.</p>
+        </div>
+
+        <div>
+          <label>Quick summary</label>
+          <div class="card" style="margin:0;">
+            <div id="summary" class="kvs">
+              <div class="k">Normalized</div><div class="mono" id="s_norm">—</div>
+              <div class="k">Registrable</div><div class="mono" id="s_reg">—</div>
+              <div class="k">RDAP server</div><div class="mono" id="s_rdap">—</div>
+              <div class="k">Nameservers</div><div class="mono" id="s_ns">—</div>
+              <div class="k">A / AAAA</div><div class="mono" id="s_ip">—</div>
+              <div class="k">MX</div><div class="mono" id="s_mx">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <div class="card">
+        <h3 style="margin:0 0 10px; font-size:14px;">DNS Intelligence (DoH)</h3>
+        <details open>
+          <summary>Records & resolvers</summary>
+          <p class="muted">Uses Google DNS-over-HTTPS JSON API.</p>
+        </details>
+        <textarea id="dnsOut" readonly placeholder="DNS results will appear here..."></textarea>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px; font-size:14px;">RDAP Registration Data</h3>
+        <details open>
+          <summary>WHOIS-equivalent</summary>
+          <p class="muted">RDAP is the web-friendly successor to traditional WHOIS.</p>
+        </details>
+        <textarea id="rdapOut" readonly placeholder="RDAP results will appear here..."></textarea>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px; font-size:14px;">Unified Output</h3>
+        <details open>
+          <summary>Collector JSON</summary>
+          <p class="muted">This is the JSON you can copy or download.</p>
+        </details>
+        <textarea id="allOut" readonly placeholder="Unified collector output will appear here..."></textarea>
+      </div>
+    </div>
+</main>
+
+  <footer>
+    Notes: Some TLDs may return limited RDAP data; DNS answers depend on resolver behavior and caching.
+  </footer>
+
+<script>
+  // ---------- Utilities ----------
+  function nowIso() { return new Date().toISOString(); }
+
+  function setStatus(msg, kind = "info") {
+    const el = document.getElementById("status");
+    el.textContent = msg;
+    el.dataset.kind = kind;
+  }
+
+  function pretty(obj) {
+    return JSON.stringify(obj, null, 2);
+  }
+
+  function normalizeDomain(input) {
+    // Remove scheme, path, port, fragments; keep hostname.
+    let s = (input || "").trim();
+    if (!s) return "";
+    try {
+      if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(s)) {
+        // Add scheme to leverage URL parsing when user enters raw domain.
+        s = "https://" + s;
+      }
+      const u = new URL(s);
+      return (u.hostname || "").toLowerCase().replace(/\.$/, "");
+    } catch {
+      // Fallback: crude cleanup
+      return s.toLowerCase()
+        .replace(/^https?:\/\//, "")
+        .replace(/\/.*$/, "")
+        .replace(/:.*$/, "")
+        .replace(/\.$/, "");
+    }
+  }
+
+  function isIpLiteral(host) {
+    // Basic IPv4/IPv6 literal check (not exhaustive)
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) return true;
+    if (/^[0-9a-fA-F:]+$/.test(host) && host.includes(":")) return true;
+    return false;
+  }
+
+  function registrableGuess(host) {
+    // Simple heuristic: last two labels (does not handle all public suffixes).
+    // For accurate eTLD+1, use a public suffix list on the server side.
+    const parts = host.split(".").filter(Boolean);
+    if (parts.length <= 2) return host;
+    return parts.slice(-2).join(".");
+  }
+
+  async function fetchJson(url, opts = {}) {
+    const res = await fetch(url, {
+      method: "GET",
+      mode: "cors",
+      cache: "no-store",
+      ...opts
+    });
+    const text = await res.text();
+    let data;
+    try { data = JSON.parse(text); }
+    catch { data = { _nonJson: true, text }; }
+    if (!res.ok) {
+      const err = new Error("HTTP " + res.status);
+      err.status = res.status;
+      err.body = data;
+      throw err;
+    }
+    return data;
+  }
+
+  // ---------- DNS via DNS-over-HTTPS (Google JSON API) ----------
+  // Docs: https://dns.google/resolve?name=example.com&type=A
+  async function dohQuery(name, type) {
+    const url = new URL("https://dns.google/resolve");
+    url.searchParams.set("name", name);
+    url.searchParams.set("type", type);
+    // Optional: CD=0, DO=1 for DNSSEC in some contexts; not guaranteed in JSON API.
+    return await fetchJson(url.toString());
+  }
+
+  async function collectDns(host) {
+    // Query common record types. You can add more (CAA, SOA, PTR, etc.).
+    const types = ["A", "AAAA", "NS", "MX", "TXT", "CAA", "SOA"];
+    const results = {};
+    for (const t of types) {
+      try {
+        results[t] = await dohQuery(host, t);
+      } catch (e) {
+        results[t] = { error: true, message: e.message, status: e.status || null, body: e.body || null };
+      }
+    }
+    return results;
+  }
+
+  function extractDnsSummary(dns) {
+    const out = { a: [], aaaa: [], ns: [], mx: [] };
+
+    const aAns = dns?.A?.Answer || [];
+    for (const rr of aAns) if (rr?.data) out.a.push(rr.data);
+
+    const aaaaAns = dns?.AAAA?.Answer || [];
+    for (const rr of aaaaAns) if (rr?.data) out.aaaa.push(rr.data);
+
+    const nsAns = dns?.NS?.Answer || [];
+    for (const rr of nsAns) if (rr?.data) out.ns.push(rr.data.replace(/\.$/, ""));
+
+    const mxAns = dns?.MX?.Answer || [];
+    for (const rr of mxAns) {
+      // MX "data" format is like: "10 mail.example.com."
+      if (rr?.data) out.mx.push(rr.data.replace(/\.$/, ""));
+    }
+    return out;
+  }
+
+  // ---------- RDAP (WHOIS-equivalent) ----------
+  // rdap.org provides a redirector; final server depends on TLD.
+  async function collectRdap(domain) {
+    // rdap.org supports:
+    // - https://rdap.org/domain/{domain}
+    // It returns the RDAP JSON, and typically includes links to the authoritative RDAP server.
+    const url = `https://rdap.org/domain/${encodeURIComponent(domain)}`;
+    const data = await fetchJson(url);
+    return { url, data };
+  }
+
+  function extractRdapSummary(rdapData) {
+    // RDAP responses vary by registry; extract common fields carefully.
+    const s = {
+      handle: null,
+      ld: null,
+      status: [],
+      nameservers: [],
+      registrar: null,
+      events: {}
+    };
+
+    s.handle = rdapData?.handle || null;
+    s.ld = rdapData?.ldhName || rdapData?.unicodeName || null;
+    if (Array.isArray(rdapData?.status)) s.status = rdapData.status;
+
+    if (Array.isArray(rdapData?.nameservers)) {
+      for (const ns of rdapData.nameservers) {
+        const n = ns?.ldhName || ns?.unicodeName;
+        if (n) s.nameservers.push(String(n).replace(/\.$/, ""));
+      }
+    }
+
+    // registrar: look for entity with roles including "registrar"
+    if (Array.isArray(rdapData?.entities)) {
+      const registrarEntity = rdapData.entities.find(e => Array.isArray(e.roles) && e.roles.includes("registrar"));
+      if (registrarEntity) {
+        s.registrar = registrarEntity.vcardArray?.[1]?.find(x => x?.[0] === "fn")?.[3] || registrarEntity.handle || null;
+      }
+    }
+
+    // events: registration/expiration/last changed etc.
+    if (Array.isArray(rdapData?.events)) {
+      for (const ev of rdapData.events) {
+        if (ev?.eventAction && ev?.eventDate) {
+          s.events[ev.eventAction] = ev.eventDate;
+        }
+      }
+    }
+
+    return s;
+  }
+
+  function findRdapServerHint(rdap) {
+    // Try to infer authoritative RDAP server from "links"
+    const links = rdap?.links || [];
+    for (const l of links) {
+      if (l?.rel === "related" || l?.rel === "self") {
+        if (typeof l?.href === "string" && l.href.startsWith("https://")) {
+          try {
+            const u = new URL(l.href);
+            return u.origin;
+          } catch { /* ignore */ }
+        }
+      }
+    }
+    return null;
+  }
+
+  // ---------- UI wiring ----------
+  const domainEl = document.getElementById("domain");
+  const runBtn = document.getElementById("run");
+  const clearBtn = document.getElementById("clear");
+  const copyBtn = document.getElementById("copy");
+  const downloadBtn = document.getElementById("download");
+
+  const dnsOut = document.getElementById("dnsOut");
+  const rdapOut = document.getElementById("rdapOut");
+  const allOut = document.getElementById("allOut");
+
+  function setSummary({ norm, reg, rdapServer, ns, ip, mx }) {
+    document.getElementById("s_norm").textContent = norm || "—";
+    document.getElementById("s_reg").textContent = reg || "—";
+    document.getElementById("s_rdap").textContent = rdapServer || "—";
+    document.getElementById("s_ns").textContent = ns || "—";
+    document.getElementById("s_ip").textContent = ip || "—";
+    document.getElementById("s_mx").textContent = mx || "—";
+  }
+
+  function resetOutputs() {
+    dnsOut.value = "";
+    rdapOut.value = "";
+    allOut.value = "";
+    setSummary({ norm: null, reg: null, rdapServer: null, ns: null, ip: null, mx: null });
+    setStatus("Idle.");
+  }
+
+  async function run() {
+    const raw = domainEl.value;
+    const host = normalizeDomain(raw);
+
+    if (!host) {
+      setStatus("Please enter a domain or hostname.", "warn");
+      return;
+    }
+    if (isIpLiteral(host)) {
+      setStatus("IP literals are not supported in this browser-only RDAP domain flow. Enter a domain name.", "warn");
+      return;
+    }
+
+    runBtn.disabled = true;
+    setStatus("Collecting DNS and RDAP data...", "info");
+    resetOutputs(); // clears outputs/status; we will set status again immediately
+    setStatus("Collecting DNS and RDAP data...", "info");
+
+    const started = nowIso();
+    const registrable = registrableGuess(host);
+
+    const output = {
+      collected_at: started,
+      input: raw,
+      normalized_host: host,
+      registrable_guess: registrable,
+      sources: {
+        dns_over_https: "https://dns.google/resolve",
+        rdap: "https://rdap.org/domain/{domain}"
+      },
+      dns: null,
+      rdap: null,
+      summaries: null,
+      errors: []
+    };
+
+    try {
+      const [dns, rdapWrap] = await Promise.all([
+        collectDns(host),
+        collectRdap(registrable)
+      ]);
+
+      output.dns = dns;
+      output.rdap = rdapWrap;
+
+      dnsOut.value = pretty(dns);
+      rdapOut.value = pretty(rdapWrap);
+
+      const dnsSummary = extractDnsSummary(dns);
+      const rdapSummary = extractRdapSummary(rdapWrap.data);
+      const rdapServer = findRdapServerHint(rdapWrap.data);
+
+      output.summaries = {
+        dns: dnsSummary,
+        rdap: rdapSummary,
+        rdap_server_hint: rdapServer
+      };
+
+      const nsText = (dnsSummary.ns.length ? dnsSummary.ns.join(", ") : (rdapSummary.nameservers?.length ? rdapSummary.nameservers.join(", ") : "—"));
+      const ipText = [
+        dnsSummary.a.length ? `A: ${dnsSummary.a.join(", ")}` : null,
+        dnsSummary.aaaa.length ? `AAAA: ${dnsSummary.aaaa.join(", ")}` : null
+      ].filter(Boolean).join(" | ") || "—";
+      const mxText = dnsSummary.mx.length ? dnsSummary.mx.join(", ") : "—";
+
+      setSummary({
+        norm: host,
+        reg: registrable,
+        rdapServer: rdapServer || "—",
+        ns: nsText,
+        ip: ipText,
+        mx: mxText
+      });
+
+      allOut.value = pretty(output);
+      setStatus("Done. You can copy or download the unified JSON.", "ok");
+    } catch (e) {
+      output.errors.push({ message: e.message, status: e.status || null, body: e.body || null });
+      allOut.value = pretty(output);
+      setStatus("Collection completed with errors. See unified output for details.", "warn");
+    } finally {
+      runBtn.disabled = false;
+    }
+  }
+
+  async function copyJson() {
+    const txt = allOut.value || "";
+    if (!txt) { setStatus("Nothing to copy yet.", "warn"); return; }
+    try {
+      await navigator.clipboard.writeText(txt);
+      setStatus("Unified JSON copied to clipboard.", "ok");
+    } catch {
+      // fallback
+      allOut.focus();
+      allOut.select();
+      document.execCommand("copy");
+      setStatus("Unified JSON copied (fallback).", "ok");
+    }
+  }
+
+  function downloadJson() {
+    const txt = allOut.value || "";
+    if (!txt) { setStatus("Nothing to download yet.", "warn"); return; }
+    const blob = new Blob([txt], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    const host = normalizeDomain(domainEl.value) || "output";
+    a.download = `intel_${host}_${new Date().toISOString().replace(/[:.]/g, "-")}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setStatus("Downloaded unified JSON.", "ok");
+  }
+
+  runBtn.addEventListener("click", run);
+  clearBtn.addEventListener("click", resetOutputs);
+  copyBtn.addEventListener("click", copyJson);
+  downloadBtn.addEventListener("click", downloadJson);
+
+  domainEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") run();
+  });
+
+  // Initial state
+  resetOutputs();
+</script>
+</div></div>
+</div>
+
+<style id="ac-guide-styles">
+.ac-guide-trigger{display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;padding:9px 13px;border:1px solid rgba(167,139,250,.45);border-radius:10px;background:rgba(124,92,210,.16);color:inherit;font-family:inherit;font-size:13px;font-weight:600;line-height:1.2;cursor:pointer}
+.ac-guide-trigger:hover{background:rgba(124,92,210,.28)}
+.ac-guide-backdrop{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(8,7,15,.76);backdrop-filter:blur(5px)}
+.ac-guide-backdrop.is-open{display:flex}
+.ac-guide-dialog{width:min(620px,100%);max-height:min(82vh,760px);overflow:auto;border:1px solid rgba(190,170,255,.25);border-radius:18px;background:#211d30;color:#f4f0ff;box-shadow:0 24px 80px rgba(0,0,0,.5);padding:24px;font:14px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+.ac-guide-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+.ac-guide-kicker{margin:0 0 5px;color:#b9a4ff;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.ac-guide-dialog h2{margin:0;font-size:21px;line-height:1.3;color:#fff}
+.ac-guide-close{flex:0 0 auto;border:1px solid rgba(255,255,255,.18);border-radius:9px;background:rgba(255,255,255,.06);color:#fff;padding:7px 11px;cursor:pointer}
+.ac-guide-list{margin:0;padding-left:22px;display:grid;gap:12px}
+.ac-guide-list strong{color:#fff}
+.ac-guide-note{margin:18px 0 0;padding:12px 14px;border-radius:12px;background:rgba(167,139,250,.12);color:#d7cafa;border:1px solid rgba(167,139,250,.18)}
+@media(max-width:600px){.ac-guide-dialog{padding:18px}.ac-guide-dialog h2{font-size:18px}}
+</style>
+<script id="ac-guide-data" type="application/json">{"title": "Domain &amp; DNS Intelligence — Quick Guide", "steps": [["Enter a domain", "Provide a domain or hostname such as example.com or sub.example.com. IP literals are not supported by this workflow."], ["Run collection", "Select Run Collection to request DNS-over-HTTPS records and RDAP registration information from public services."], ["Review DNS results", "Inspect available A, AAAA, NS, MX, TXT, CAA, and SOA records. Some record types may be absent."], ["Review registration data", "Check registrar, domain status, nameservers, and important dates where the registry makes them available."], ["Export the collection", "Copy or download the unified JSON output for your investigation notes."]], "note": "Results depend on public resolver and registry responses. RDAP data may be limited or redacted. Treat the registrable-domain summary as an approximation, not authoritative parsing."}</script>
+<script id="ac-guide-script">
+(function(){
+ const dataEl=document.getElementById('ac-guide-data');
+ if(!dataEl)return;
+ let guide;try{guide=JSON.parse(dataEl.textContent)}catch(e){return}
+ const heading=document.querySelector('header h1, h1');
+ if(!heading)return;
+ const trigger=document.createElement('button');
+ trigger.type='button';trigger.className='ac-guide-trigger';
+ trigger.innerHTML='<span aria-hidden="true">ⓘ</span> How to use this tool';
+ trigger.setAttribute('aria-haspopup','dialog');
+ trigger.setAttribute('aria-expanded','false');
+ heading.insertAdjacentElement('afterend',trigger);
+ const backdrop=document.createElement('div');
+ backdrop.className='ac-guide-backdrop';
+ backdrop.innerHTML='<section class="ac-guide-dialog" role="dialog" aria-modal="true" aria-labelledby="ac-guide-title"><div class="ac-guide-head"><div><p class="ac-guide-kicker">Quick start guide</p><h2 id="ac-guide-title"></h2></div><button type="button" class="ac-guide-close" aria-label="Close guide">Close ✕</button></div><ol class="ac-guide-list"></ol><p class="ac-guide-note"></p></section>';
+ document.body.appendChild(backdrop);
+ backdrop.querySelector('h2').textContent=guide.title.replace(/&amp;/g,'&');
+ const list=backdrop.querySelector('ol');
+ guide.steps.forEach(item=>{const li=document.createElement('li');const strong=document.createElement('strong');strong.textContent=item[0]+': ';li.append(strong,document.createTextNode(item[1]));list.appendChild(li)});
+ backdrop.querySelector('.ac-guide-note').textContent=guide.note;
+ const close=()=>{backdrop.classList.remove('is-open');trigger.setAttribute('aria-expanded','false');trigger.focus()};
+ const open=()=>{backdrop.classList.add('is-open');trigger.setAttribute('aria-expanded','true');backdrop.querySelector('.ac-guide-close').focus()};
+ trigger.addEventListener('click',open);
+ backdrop.querySelector('.ac-guide-close').addEventListener('click',close);
+ backdrop.addEventListener('click',e=>{if(e.target===backdrop)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&backdrop.classList.contains('is-open'))close()});
+})();
+</script>
+
+
+<script id="ac-sidebar-toggle-handler">
+(() => {
+  const shell = document.querySelector('.ac-shell');
+  const toggle = document.getElementById('acSidebarToggle');
+  if (!shell || !toggle) return;
+  toggle.addEventListener('click', () => {
+    const collapsed = shell.classList.toggle('ac-sidebar-collapsed');
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+    toggle.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+    toggle.title = collapsed ? 'Expand sidebar' : 'Collapse sidebar';
+  });
+})();
+</script>
+
+
+<script id="autocyber-report-export-script">
+(function(){
+  'use strict';
+  const toolTitle = (document.querySelector('.topbar h1, header h1, h1')?.textContent || document.title || 'AutoCyber Security Report').trim();
+  const slug = location.pathname.split('/').filter(Boolean).slice(-2,-1)[0] || 'security-tool';
+  const $ = id => document.getElementById(id);
+  const activePanel = () => document.querySelector('main [role="tabpanel"]:not([hidden]):not(.hidden), main section[id^="panel-"]:not([hidden]):not(.hidden)') || document.querySelector('main');
+  const activeToolName = () => {
+    const tab = document.querySelector('main [role="tab"][aria-selected="true"]');
+    if (tab) return tab.textContent.trim();
+    const h = document.querySelector('main h2, main h3');
+    return h ? h.textContent.trim() : toolTitle;
+  };
+  const safeText = (node) => (node?.innerText || node?.textContent || '').replace(/\u00a0/g,' ').replace(/[ \t]+\n/g,'\n').trim();
+  const isSecretWorkspace = slug === 'cloud-devsecops-lite' && activePanel()?.id === 'panel-secrets';
+  function collectReport(){
+    const panel = activePanel();
+    const panelId = panel?.id || 'main';
+    const tool = activeToolName();
+    const fields = {};
+    if (panel) {
+      panel.querySelectorAll('input:not([type="file"]):not([type="password"]),select,textarea').forEach(el=>{
+        if (!el.id) return;
+        const label = panel.querySelector('label[for="'+CSS.escape(el.id)+'"]')?.textContent?.trim() || el.id;
+        if (el.tagName === 'TEXTAREA') {
+          const raw = el.value || '';
+          fields[label] = isSecretWorkspace
+            ? '[REDACTED — source content intentionally excluded]'
+            : {characters: raw.length, preview: raw.trim().slice(0,500), truncated: raw.trim().length > 500};
+        } else {
+          fields[label] = el.value;
+        }
+      });
+    }
+    const selectors = {
+      'cti-lite-siem':['#logStatus','#feedStatus','#kpiEvents','#kpiIocs','#kpiMatches','#kpiUnique','#runStatus','#tbody'],
+      'log-analysis-detection':['[id$="-last"]','[id$="-events"]','[id$="-kpi-alerts"]','[id$="-kpi-ips"]','[id$="-kpi-users"]','[id$="-kpi-bursts"]','[id$="-kpi-top"]','[id$="-kpi-high"]','[id$="-count"]','[id$="-list"]','[id$="-lines"]','[id$="-body"]','[id$="-err"]'],
+      'vulnerability-assessment':['[id$="-status"]','[id$="-api"]','[id$="-last"]','[id$="-kpis"]','[id$="-kpi-vulns"]','[id$="-kpi-high"]','[id$="-kpi-open"]','[id$="-kpi-risk"]','[id$="-kpi-score"]','[id$="-kpi-missing"]','[id$="-kpi-issues"]','[id$="-list"]','[id$="-err"]'],
+      'whois-dns-intelligence':['#status','#summary','#dnsOut','#rdapOut','#allOut'],
+      'cloud-devsecops-lite':['[id$="-last"]','[id$="-count"]','[id$="-kpi-high"]','[id$="-kpi-med"]','[id$="-kpi-low"]','[id$="-list"]','[id$="-suggest"]','[id$="-err"]'],
+      'security-reporting':['#r-last','#r-score','#r-sev','#r-sla','#r-rec','#r-why','#r-summary','#v-last','#v-count','#v-body','#v-err','#m-last','#m-score','#m-gaps','#m-topgap','#m-list','#m-plan','#m-err','#e-last','#e-out','#e-err']
+    };
+    const output = [];
+    const chosen = selectors[slug] || [];
+    chosen.forEach(sel=>{
+      panel?.querySelectorAll(sel).forEach(node=>{
+        const text = safeText(node);
+        if (!text || text === '—' || text === '0' && /last|status/i.test(node.id)) return;
+        output.push({section:node.id || node.tagName.toLowerCase(), content:text.slice(0,12000)});
+      });
+    });
+    // Include visible summary cards and tables when a tool uses a different result layout.
+    if (!output.length && panel) {
+      panel.querySelectorAll('table tbody, pre, .results, .result, .output, .kvs').forEach(node=>{
+        const text=safeText(node); if(text) output.push({section:node.id || node.className || node.tagName.toLowerCase(),content:text.slice(0,12000)});
+      });
+    }
+    const status = slug === 'whois-dns-intelligence' ? safeText($('status')) :
+      slug === 'cti-lite-siem' ? safeText($('runStatus')) : '';
+    return {
+      product:'AutoCyber Security',
+      reportType:'Security Analysis Report',
+      tool:toolTitle,
+      workspace:tool,
+      generatedAt:new Date().toISOString(),
+      page:location.pathname,
+      status:status || 'Current workspace snapshot',
+      parameters:fields,
+      findings:output,
+      disclaimer:'This report records the output produced by the selected browser-based utility. Validate findings and context before making security decisions. This tool output is not a substitute for a complete security assessment.'
+    };
+  }
+  function meaningful(report){
+    const hasFinding = report.findings.some(x=>x.content && !/^(idle|no findings yet|—|0)$/i.test(x.content));
+    const hasSummary = report.parameters && Object.keys(report.parameters).length > 0;
+    return hasFinding;
+  }
+  function filename(ext){
+    const d=new Date().toISOString().slice(0,10);
+    const clean=(activeToolName()||'security-report').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    return 'autocyber-'+clean+'-'+d+'.'+ext;
+  }
+  function download(blob,name){
+    const url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }
+  function jsonExport(report){
+    download(new Blob([JSON.stringify(report,null,2)],{type:'application/json;charset=utf-8'}),filename('json'));
+  }
+  function csvExport(report){
+    const rows=[['Section','Field','Value']];
+    Object.entries(report.parameters).forEach(([k,v])=>rows.push(['Parameters',k,typeof v==='object'?JSON.stringify(v):String(v)]));
+    report.findings.forEach(item=>rows.push(['Results',item.section,item.content]));
+    rows.push(['Metadata','Generated',report.generatedAt],['Metadata','Disclaimer',report.disclaimer]);
+    const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+    download(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),filename('csv'));
+  }
+  function ascii(s){
+    return String(s??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7E]/g,' ').replace(/\s+/g,' ').trim();
+  }
+  function pdfEscape(s){return ascii(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');}
+  function makePdf(report){
+    const lines=[];
+    lines.push('AUTOCYBER SECURITY');
+    lines.push('SECURITY ANALYSIS REPORT');
+    lines.push('');
+    lines.push('Tool: '+report.tool);
+    lines.push('Workspace: '+report.workspace);
+    lines.push('Generated: '+new Date(report.generatedAt).toLocaleString());
+    lines.push('Status: '+report.status);
+    lines.push('');
+    lines.push('EXECUTIVE OVERVIEW');
+    lines.push('This document summarizes the current results visible in the selected AutoCyber Security workspace.');
+    lines.push('');
+    lines.push('ANALYSIS PARAMETERS');
+    if(Object.keys(report.parameters).length){
+      Object.entries(report.parameters).forEach(([k,v])=>{
+        const value=typeof v==='object'?(v.preview ? v.preview+(v.truncated?' [preview truncated]':'') : JSON.stringify(v)):String(v);
+        lines.push(k+': '+value);
+      });
+    } else lines.push('No additional parameters were captured.');
+    lines.push('');
+    lines.push('RESULTS AND FINDINGS');
+    if(report.findings.length){
+      report.findings.forEach((item,i)=>{
+        lines.push((i+1)+'. '+item.section);
+        String(item.content).split(/\r?\n/).forEach(line=>lines.push('   '+line));
+        lines.push('');
+      });
+    } else lines.push('No result output was available in the selected workspace at export time.');
+    lines.push('');
+    lines.push('IMPORTANT NOTES');
+    lines.push(report.disclaimer);
+    lines.push('Source input may be summarized or omitted from this report, particularly in secret-scanning workflows.');
+    const wrapped=[];
+    lines.forEach(line=>{
+      const clean=ascii(line);
+      if(!clean){wrapped.push('');return;}
+      let remaining=clean;
+      while(remaining.length>94){let cut=remaining.lastIndexOf(' ',94);if(cut<35)cut=94;wrapped.push(remaining.slice(0,cut));remaining=remaining.slice(cut).trim();}
+      wrapped.push(remaining);
+    });
+    const pages=[];for(let i=0;i<wrapped.length;i+=48)pages.push(wrapped.slice(i,i+48));
+    const objects=[];
+    const add=o=>(objects.push(o),objects.length);
+    const catalogId=add(''); const pagesId=add('');
+    const fontId=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
+    const pageIds=[];
+    pages.forEach((page,pi)=>{
+      let stream='BT\n/F1 10 Tf\n48 790 Td\n14 TL\n';
+      page.forEach((line,li)=>{
+        if(pi===0 && li===0) stream+='/F1 18 Tf\n';
+        if(pi===0 && li===1) stream+='/F1 11 Tf\n';
+        stream+='('+pdfEscape(line)+') Tj\nT*\n';
+        if(pi===0 && li===0) stream+='/F1 10 Tf\n';
+      });
+      stream+='ET\nBT\n/F1 8 Tf\n48 34 Td\n(AutoCyber Security | Confidentiality depends on the data supplied by the operator) Tj\n452 0 Td\n';
+      stream+='('+pdfEscape('Page '+(pi+1)+' of '+pages.length)+') Tj\nET';
+      const contentId=add('<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream');
+      const pageId=add('<< /Type /Page /Parent '+pagesId+' 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 '+fontId+' 0 R >> >> /Contents '+contentId+' 0 R >>');
+      pageIds.push(pageId);
+    });
+    objects[catalogId-1]='<< /Type /Catalog /Pages '+pagesId+' 0 R >>';
+    objects[pagesId-1]='<< /Type /Pages /Kids ['+pageIds.map(id=>id+' 0 R').join(' ')+'] /Count '+pageIds.length+' >>';
+    let pdf='%PDF-1.4\n%ACReport\n',offsets=[0];
+    objects.forEach((obj,i)=>{offsets.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+obj+'\nendobj\n';});
+    const xref=pdf.length;pdf+='xref\n0 '+(objects.length+1)+'\n0000000000 65535 f \n';
+    for(let i=1;i<offsets.length;i++)pdf+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
+    pdf+='trailer\n<< /Size '+(objects.length+1)+' /Root '+catalogId+' 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+    download(new Blob([pdf],{type:'application/pdf'}),filename('pdf'));
+  }
+  function status(message){const el=$('acExportStatus');if(el)el.textContent=message;}
+  function run(kind){
+    const report=collectReport();
+    if(!meaningful(report)){status('Run the selected analysis first. There are no reportable results yet.');return;}
+    if(kind==='pdf')makePdf(report);
+    if(kind==='json')jsonExport(report);
+    if(kind==='csv')csvExport(report);
+    status(kind.toUpperCase()+' report generated from the current '+report.workspace+' workspace.');
+  }
+  $('acExportPdf')?.addEventListener('click',()=>run('pdf'));
+  $('acExportJson')?.addEventListener('click',()=>run('json'));
+  $('acExportCsv')?.addEventListener('click',()=>run('csv'));
+  document.querySelectorAll('main [role="tab"]').forEach(tab=>tab.addEventListener('click',()=>{setTimeout(()=>status('Ready to export results from '+activeToolName()+'.'),0);}));
+  document.querySelectorAll('main button').forEach(btn=>btn.addEventListener('click',()=>{if(!btn.id?.startsWith('acExport'))setTimeout(()=>{const r=collectReport();if(meaningful(r))status('Results updated. Export the current report when ready.');},100);}));
+})();
+</script>
+
+</body>
+</html>
+
+

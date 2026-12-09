@@ -11,7 +11,8 @@
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="AutoCyber — web, cloud, security and marketing intelligence for digital operations." name="description"/>
 <meta content="#100d20" name="theme-color"/>
-<title>Home | AutoCyber — Intelligent. Secure. Optimized.</title>
+<meta name="author" content="Mohammad Aminul Islam">
+<title>Home | AutoCyber - Intelligent. Secure. Optimized.</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
@@ -42,7 +43,7 @@
 <a data-route="cloud" href="#cloud">
 <i class="fa-solid fa-cloud" aria-hidden="true"></i><span>Cloud</span>
 </a>
-<a data-route="security" href="#security">
+<a href="security/index.html">
 <i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Security</span>
 </a>
 <a data-route="marketing" href="#marketing">
@@ -189,7 +190,7 @@
 <small>RISK &amp; PROTECTION</small>
 <h3>Security</h3>
 <p>Review security headers, TLS configuration, known vulnerabilities and risk signals.</p>
-<a href="security.html">Explore Security ↗</a>
+<a href="security/index.html">Explore Security ↗</a>
 </article>
 <article class="card">
 <div class="card-icon blue"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></div>
@@ -349,19 +350,22 @@
 </div>
 </section>
 </div>
-<!-- SECURITY PAGE: Planned security analysis, header review and risk intelligence cards. -->
+<!-- SECURITY PAGE: Six integrated SOC-Tools applications. -->
 <div class="page-view" data-page="security" id="page-security">
 <section class="section wrap service-section" id="security">
 <div class="section-head">
 <div class="eyebrow">SECURITY INTELLIGENCE</div><h2>Security</h2>
-<p>Understand foundational security signals, identify potential risks and prioritize practical improvements.</p>
+<p>Explore practical cybersecurity utilities for threat intelligence, log analysis, vulnerability assessment, domain intelligence, cloud security and risk reporting.</p>
 </div>
 <div class="cards">
-<article class="card featured"><div class="card-icon pink"><i class="fa-solid fa-cube" aria-hidden="true"></i></div><small>PLANNED</small><h3>Security Analyzer</h3><p>Review public-facing website security configuration and surface basic findings.</p><span class="service-status">Coming soon</span></article>
-<article class="card"><div class="card-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div><small>PLANNED</small><h3>Security Headers</h3><p>Check common HTTP security headers and explain missing or weak configurations.</p><span class="service-status">Coming soon</span></article>
-<article class="card"><div class="card-icon blue"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></div><small>PLANNED</small><h3>Vulnerability Intelligence</h3><p>Look up known vulnerability information and relevant remediation guidance.</p><span class="service-status">Coming soon</span></article>
-<article class="card"><div class="card-icon cyan"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></div><small>PLANNED</small><h3>Risk Assessment</h3><p>Organize observed security findings by severity and recommended next steps.</p><span class="service-status">Coming soon</span></article>
+<article class="card featured"><div class="card-icon pink"><i class="fa-solid fa-radar" aria-hidden="true"></i></div><small>THREAT INTELLIGENCE & LOG TRIAGE</small><h3>CTI Lite SIEM</h3><p>Match indicators of compromise against exported Windows event logs and review findings in a shareable JSON report.</p><p class="security-features">IOC matching · Windows logs · JSON report</p><a href="security/apps/cti-lite-siem/index.html">Open CTI Lite SIEM ↗</a></article>
+<article class="card"><div class="card-icon "><i class="fa-solid fa-wave-square" aria-hidden="true"></i></div><small>SECURITY MONITORING & DETECTION</small><h3>Log Analysis & Detection</h3><p>Analyze pasted authentication and web logs, apply lightweight detection rules, and build incident timelines.</p><p class="security-features">Brute force · Web logs · Timelines</p><a href="security/apps/log-analysis-detection/index.html">Open Log Analysis & Detection ↗</a></article>
+<article class="card"><div class="card-icon blue"><i class="fa-solid fa-bug" aria-hidden="true"></i></div><small>VULNERABILITY INTELLIGENCE</small><h3>Vulnerability Assessment Helpers</h3><p>Look up dependency vulnerabilities and CVEs, triage pasted Nmap output, and review HTTP security headers.</p><p class="security-features">OSV · NVD · Nmap · Headers</p><a href="security/apps/vulnerability-assessment/index.html">Open Vulnerability Assessment Helpers ↗</a></article>
+<article class="card"><div class="card-icon cyan"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></div><small>DOMAIN RECONNAISSANCE</small><h3>WHOIS & DNS Intelligence</h3><p>Collect DNS-over-HTTPS records and RDAP registration information for a domain or hostname.</p><p class="security-features">DNS · RDAP · JSON export</p><a href="security/apps/whois-dns-intelligence/index.html">Open WHOIS & DNS Intelligence ↗</a></article>
+<article class="card"><div class="card-icon cyan"><i class="fa-solid fa-cloud" aria-hidden="true"></i></div><small>CLOUD & APPLICATION SECURITY</small><h3>Cloud & DevSecOps Lite</h3><p>Run static, non-invasive checks on pasted IaC, secrets, CI/CD configurations, and IAM policies.</p><p class="security-features">Terraform · Kubernetes · CI/CD · IAM</p><a href="security/apps/cloud-devsecops-lite/index.html">Open Cloud & DevSecOps Lite ↗</a></article>
+<article class="card"><div class="card-icon blue"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div><small>RISK & SECURITY GOVERNANCE</small><h3>Security Reporting & Decision Support</h3><p>Score risks, prioritize vulnerabilities, and prepare consistent security decision-support summaries.</p><p class="security-features">Risk scoring · Prioritization · Reporting</p><a href="security/apps/security-reporting/index.html">Open Security Reporting & Decision Support ↗</a></article>
 </div>
+<p class="security-disclaimer">These are lightweight analyst-assistance utilities, not a replacement for an enterprise SIEM, EDR, vulnerability scanner or incident-response platform. Some features query public external APIs; review each tool's guidance before submitting sensitive data.</p>
 </section>
 </div>
 <!-- MARKETING PAGE: Planned search visibility, AI visibility and competitor insight cards. -->
