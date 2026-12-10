@@ -192,11 +192,41 @@ AutoCyber/
 ├── js/
 │   └── main.js
 │
+├── security/
+│   ├── apps/
+│   │   ├── cloud-devsecops-lite/
+│   │   │   ├── README.md
+│   │   │   └── index.html
+│   │   │
+│   │   ├── cti-lite-siem/
+│   │   │   ├── README.md
+│   │   │   ├── SOC-LITE-SIEM-README.md
+│   │   │   └── index.html
+│   │   │
+│   │   ├── log-analysis-detection/
+│   │   │   ├── README.md
+│   │   │   └── index.html
+│   │   │
+│   │   ├── security-reporting/
+│   │   │   ├── README.md
+│   │   │   └── index.html
+│   │   │
+│   │   ├── vulnerability-assessment/
+│   │   │   ├── README.md
+│   │   │   └── index.html
+│   │   │
+│   │   └── whois-dns-intelligence/
+│   │       ├── CTI-WHOIS-DNS-APP-README.md
+│   │       ├── README.md
+│   │       └── index.html
+│   │
+│   ├── index.html
+│   └── styles.css
+│
 ├── tools/
 │   └── text-seo-toolkit/
-│       ├── index.html
-│       ├── script.js
-│       └── styles.css
+│       ├── README.md
+│       └── index.html
 │
 ├── .gitignore
 ├── README.md
