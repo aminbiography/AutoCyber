@@ -175,3 +175,76 @@ textarea:focus,input:focus{background:#211e30}
 .sidebar-toggle:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
 /* SECURITY WORKSPACE LINKS — retain the Text & SEO Toolkit navigation treatment. */
 .nav a.nav-btn{text-decoration:none}
+
+
+/* MOBILE GLOBAL NAVIGATION — full security navigation drawer + persistent quick-nav footer. */
+.mobile-suite-bar,.suite-drawer-backdrop{display:none}
+@media(max-width:650px){
+  .mobile-suite-bar{display:flex;position:sticky;top:0;z-index:60;align-items:center;justify-content:space-between;padding:10px 15px;background:#211e30ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .mobile-suite-brand{display:flex;align-items:center;gap:9px;color:var(--text);font-weight:800;text-decoration:none;font-size:14px}
+  .mobile-suite-brand i{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,#766cff,#5145d7);color:#fff}
+  .suite-menu-button{width:42px;height:42px;border:1px solid #494064;border-radius:12px;background:#302a43;color:#e7e0ff;font-size:18px;display:grid;place-items:center}
+  .app{display:block!important;min-height:calc(100vh - 63px)}
+  .sidebar{display:flex!important;position:fixed;z-index:80;inset:0 auto 0 0;width:min( min(86vw,340px), 340px);height:100dvh;overflow-y:auto;transform:translateX(-105%);transition:transform .24s ease;padding:22px 17px;box-shadow:18px 0 45px #0007}
+  .sidebar.mobile-open{transform:translateX(0)}
+  .desktop-sidebar-toggle{display:none!important}
+  .suite-drawer-backdrop{position:fixed;inset:0;z-index:70;background:#090812a8;backdrop-filter:blur(2px)}
+  body.suite-nav-open .suite-drawer-backdrop{display:block}
+  main{padding-top:22px}
+}
+@media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
+
+
+/* ==========================================================
+   AutoCyber responsive navigation
+   Shared global header, horizontally scrollable local navigation,
+   and mobile layout rules. Keep these rules in styles.css.
+   ========================================================== */
+/* AutoCyber responsive navigation standard: shared global header + local navigation below. */
+.ac-global-mobile-header{display:none}
+@media(max-width:680px){
+  body{padding-top:90px!important;padding-bottom:0!important}
+  .ac-global-mobile-header{display:flex;position:fixed;z-index:120;inset:0 0 auto;height:90px;box-sizing:border-box;align-items:center;justify-content:space-between;padding:0 24px;background:#100d20;border-bottom:1px solid #302a43}
+  .ac-global-brand{display:flex;align-items:center;gap:11px;color:#f7f4ff;text-decoration:none;font-size:24px;font-weight:800;letter-spacing:-.7px}
+  .ac-global-brand>span:last-child>span{color:#b49aff}
+  .ac-global-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #554b70;border-radius:13px;background:#211b34;color:#d9caff;font-size:20px}
+  .ac-global-menu{width:60px;height:60px;display:grid;place-items:center;border:1px solid #3d354f;border-radius:50%;background:#211d30;color:#c9c0dc;font-size:21px}
+  .mobile-suite-bar,.ac-mobile-bar{display:none!important}
+  .mobile-nav,.ac-mobile-footer{display:none!important}
+  .suite-main-drawer,.ac-main-drawer{z-index:150!important}
+}
+[hidden]{display:none!important}
+
+
+/* Security Tools overview: all seven local links remain in one scrollable row. */
+@media(max-width:680px){
+  #securitySidebar{display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;overflow:visible!important;padding:12px 0 8px!important;border:0!important;border-bottom:1px solid #302a43!important;background:#171424!important;transform:none!important;box-shadow:none!important}
+  #securitySidebar .sidebar-header,#securitySidebar .sidebar-note,#securitySidebar .parent-nav,#securitySidebar .sidebar-toggle{display:none!important}
+  #securitySidebar .nav-label{display:none!important}
+  #securitySidebar nav[aria-label="Security applications"]{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:center!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;gap:8px!important;padding:0 16px 10px!important;margin:0!important;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none!important}
+  #securitySidebar nav[aria-label="Security applications"]::-webkit-scrollbar{display:none!important}
+  #securitySidebar nav[aria-label="Security applications"]>.nav-btn{display:inline-flex!important;flex:0 0 auto!important;width:auto!important;min-width:max-content!important;white-space:nowrap!important;justify-content:center!important}
+  #securitySidebar nav[aria-label="Security applications"]>.nav-btn .nav-icon{display:inline-flex!important}
+  .app{display:flex!important;flex-direction:column!important}
+  .app>main{min-width:0!important;width:100%!important}
+  .mobile-nav{display:none!important}
+}
+
+/* ==========================================================
+   Migrated page-level styles
+   Extracted from index.html; kept in source order.
+   ========================================================== */
+
+/* Migrated inline style block 1. */
+/* Global AutoCyber main-menu drawer; tool-specific bottom navigation remains independent. */
+.suite-drawer-backdrop{display:none;position:fixed;inset:0;z-index:89;background:#090812b8;backdrop-filter:blur(2px)}
+.suite-main-drawer{position:fixed;z-index:90;inset:0 auto 0 0;width:min(86vw,330px);height:100dvh;overflow:auto;padding:22px 18px;background:#211e30;border-right:1px solid #494064;box-shadow:18px 0 45px #0007;transform:translateX(-105%);transition:transform .24s ease;color:#f2efff}
+.suite-main-drawer.is-open{transform:translateX(0)}
+.suite-drawer-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;font-size:19px}
+.suite-drawer-heading button{width:38px;height:38px;border:1px solid #494064;border-radius:10px;background:#302a43;color:#e7e0ff}
+.suite-drawer-label{margin:0 0 10px;color:#a99bcf;font-size:11px;font-weight:800;letter-spacing:.12em}
+.suite-main-drawer nav{display:grid;gap:7px}
+.suite-main-drawer nav a{display:flex;align-items:center;gap:13px;padding:13px 12px;border-radius:11px;color:#d7d0e9;text-decoration:none;font-size:14px;font-weight:650}
+.suite-main-drawer nav a:hover{background:#393052;color:#fff}
+body.suite-menu-open .suite-drawer-backdrop{display:block}
+@media(prefers-reduced-motion:reduce){.suite-main-drawer{transition:none}}

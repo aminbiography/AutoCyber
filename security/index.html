@@ -8,16 +8,41 @@
   <title>Security | AutoCyber</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
 </head>
 <body>
+<header class="ac-global-mobile-header" aria-label="AutoCyber global header">
+  <a class="ac-global-brand" href="../index.html#home" aria-label="AutoCyber home">
+    <span class="ac-global-mark"><i class="fa-solid fa-cube" aria-hidden="true"></i></span>
+    <span>Auto<span>Cyber</span></span>
+  </a>
+  <button class="ac-global-menu" id="acGlobalMenu" type="button" aria-label="Open main menu" aria-controls="suiteMainDrawer" aria-expanded="false">
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+  </button>
+</header>
+<button class="suite-menu-button" id="suiteMenuButton" type="button" aria-label="Open navigation" aria-controls="suiteMainDrawer" aria-expanded="false" hidden></button>
+
+<div class="suite-drawer-backdrop" id="suiteDrawerBackdrop"></div>
+<aside class="suite-main-drawer" id="suiteMainDrawer" aria-label="AutoCyber main menu">
+ <div class="suite-drawer-heading"><strong>AutoCyber</strong><button type="button" id="suiteDrawerClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>
+ <div class="suite-drawer-label">MAIN MENU</div>
+ <nav aria-label="Main menu">
+  <a href="../index.html#home"><i class="fa-solid fa-house"></i><span>Home</span></a>
+  <a href="../index.html#web"><i class="fa-solid fa-globe"></i><span>Web</span></a>
+  <a href="../index.html#cloud"><i class="fa-solid fa-cloud"></i><span>Cloud</span></a>
+  <a href="../security/index.html"><i class="fa-solid fa-shield-halved"></i><span>Security</span></a>
+  <a href="../index.html#marketing"><i class="fa-solid fa-chart-line"></i><span>Marketing</span></a>
+  <a href="../index.html#about"><i class="fa-solid fa-circle-info"></i><span>About</span></a>
+ </nav>
+</aside>
 <div class="app" id="app">
-  <aside class="sidebar">
+  <aside class="sidebar" id="securitySidebar">
     <div class="sidebar-header">
       <div class="brand">
         <div class="brand-mark"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
         <div class="brand-copy"><div class="brand-name">AutoCyber Security</div><div class="brand-sub">Your security workspace</div></div>
       </div>
-      <button aria-expanded="true" aria-label="Collapse sidebar" class="sidebar-toggle" id="sidebarToggle" title="Collapse sidebar" type="button">
+      <button aria-expanded="true" aria-label="Collapse sidebar" class="sidebar-toggle desktop-sidebar-toggle" id="sidebarToggle" title="Collapse sidebar" type="button">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2.8" y="3.2" width="18.4" height="17.6" rx="3.1" stroke="currentColor" stroke-width="1.7"/><path d="M8.1 3.7V20.3" stroke="currentColor" stroke-width="1.7"/></svg>
       </button>
     </div>
@@ -45,7 +70,7 @@
 
   <main id="overview">
     <header class="topbar">
-      <a class="mobile-parent-link" href="../index.html#home"><i class="fa-solid fa-cube" aria-hidden="true"></i> AutoCyber Home</a>
+      
       <div>
         <div class="eyebrow">Security intelligence suite</div>
         <h1>Cybersecurity &amp; SOC Tools</h1>
@@ -118,17 +143,7 @@
   <a class="nav-btn" href="apps/cloud-devsecops-lite/index.html"><span class="nav-icon"><i class="fa-solid fa-cloud" aria-hidden="true"></i></span><span>Cloud</span></a>
   <a class="nav-btn" href="apps/security-reporting/index.html"><span class="nav-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span><span>Reports</span></a>
 </nav>
-<script>
-(() => {
-  const app = document.getElementById('app');
-  const toggle = document.getElementById('sidebarToggle');
-  toggle.addEventListener('click', () => {
-    const collapsed = app.classList.toggle('sidebar-collapsed');
-    toggle.setAttribute('aria-expanded', String(!collapsed));
-    toggle.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
-    toggle.title = collapsed ? 'Expand sidebar' : 'Collapse sidebar';
-  });
-})();
-</script>
+
+<script src="script.js"></script>
 </body>
 </html>

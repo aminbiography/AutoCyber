@@ -3,6 +3,8 @@
  * Client-side controller. Text processing stays in the browser.
  */
 (() => {
+  (()=>{const b=document.getElementById('suiteMenuButton'),d=document.getElementById('suiteMainDrawer'),o=document.getElementById('suiteDrawerBackdrop'),c=document.getElementById('suiteDrawerClose');if(!b||!d||!o)return;const close=()=>{d.classList.remove('is-open');document.body.classList.remove('suite-menu-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open main menu');b.innerHTML='<i class="fa-solid fa-bars" aria-hidden="true"></i>';};b.setAttribute('aria-controls','suiteMainDrawer');b.addEventListener('click',()=>{const open=!d.classList.contains('is-open');d.classList.toggle('is-open',open);document.body.classList.toggle('suite-menu-open',open);b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close main menu':'Open main menu');b.innerHTML=`<i class="fa-solid ${open?'fa-xmark':'fa-bars'}" aria-hidden="true"></i>`;});o.addEventListener('click',close);c?.addEventListener('click',close);d.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});})();
+
   // Tool registry: names, icons and headings used by both navigation menus.
   const tools = [
     {id:'characters',name:'Character Counter',icon:'fa-solid fa-arrow-down-a-z',subtitle:'Measure your text instantly, down to every space and line break.'},
@@ -37,7 +39,7 @@
     $('pageTitle').textContent=tool.name; $('pageSubtitle').textContent=tool.subtitle;
     window.scrollTo({top:0,behavior:'smooth'});
   }
-  document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>showTool(b.dataset.tool)));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>{showTool(b.dataset.tool);closeDrawer();}));
   // Shared helpers for Unicode character counts and live input listeners.
   const countChars = s => Array.from(s).length;
   const bindInput = (id,fn) => $(id).addEventListener('input',fn);
@@ -126,3 +128,17 @@
   // INITIALIZATION: render the default statistics when the page loads.
   updateChars();updateWords();updateMeta();updateHashtags();
 })();
+
+/* ==========================================================
+   AutoCyber responsive navigation interaction
+   ========================================================== */
+/* AutoCyber global responsive menu bridge:
+   The global header button delegates to the existing page drawer controller. */
+document.addEventListener('DOMContentLoaded', function () {
+  const globalMenu = document.getElementById('acGlobalMenu');
+  if (!globalMenu) return;
+  globalMenu.addEventListener('click', function () {
+    const legacyMenu = document.getElementById('suiteMenuButton') || document.getElementById('acMobileMenu');
+    if (legacyMenu) legacyMenu.click();
+  });
+});
