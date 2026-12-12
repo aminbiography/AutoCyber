@@ -180,3 +180,115 @@
 
 /* Responsive Main Menu is controlled by the shared drawer handler above.
    Do not add a second click bridge: double toggles cancel the open state. */
+
+
+/* V58 — Externalized page helper scripts previously embedded in index.html. */
+/* V41 — Accessible collapsed-sidebar tooltips, shared across AutoCyber sections. */
+(function(){
+  const selectors = [
+    '#site-sidebar .brand',
+    '#site-sidebar .sidebar-collapse',
+    '#site-sidebar .nav > a',
+    '#site-sidebar .top-cta',
+    '#toolkitSidebar .brand',
+    '#toolkitSidebar .sidebar-collapse',
+    '#toolkitSidebar .all-main-sections',
+    '#toolkitSidebar .parent-nav-link',
+    '#toolkitSidebar .nav-label',
+    '#toolkitSidebar .nav .nav-btn',
+    '#securitySidebar .brand',
+    '#securitySidebar .sidebar-collapse',
+    '#securitySidebar .all-main-sections',
+    '#securitySidebar .nav-label',
+    '#securitySidebar .nav .nav-btn',
+    '#acSecuritySidebar .ac-brand',
+    '#acSecuritySidebar .ac-sidebar-toggle',
+    '#acSecuritySidebar .ac-sidebar-main-menu',
+    '#acSecuritySidebar .ac-nav-label',
+    '#acSecuritySidebar .ac-nav .ac-nav-link'
+  ].join(',');
+  const annotate = root => {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll(selectors).forEach(el => {
+      let label = (el.getAttribute('aria-label') || '').trim();
+      if (!label) {
+        const clone = el.cloneNode(true);
+        clone.querySelectorAll('i,svg,.nav-icon,.ac-nav-icon,.brand-icon,.ac-brand-mark').forEach(icon => icon.remove());
+        label = (clone.textContent || '').replace(/\s+/g,' ').trim();
+      }
+      if (!label && (el.classList.contains('brand') || el.classList.contains('ac-brand'))) label = 'AutoCyber';
+      if (el.classList.contains('sidebar-collapse') || el.classList.contains('ac-sidebar-toggle')) {
+        label = el.getAttribute('aria-expanded') === 'false' ? 'Expand sidebar' : 'Collapse sidebar';
+      }
+      if (label) {
+        el.setAttribute('data-tooltip', label);
+        if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', label);
+      }
+    });
+  };
+  const start = () => {
+    annotate(document);
+    ['#site-sidebar','#toolkitSidebar','#securitySidebar','#acSecuritySidebar'].forEach(sel => {
+      const node=document.querySelector(sel);
+      if(node) new MutationObserver(()=>annotate(node)).observe(node,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-label','aria-expanded']});
+    });
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
+})();
+
+/* V49 — Hover the AutoCyber cube itself to reveal its name. */
+(function(){
+  const cubeSelector = '.ac-global-mobile-header .ac-global-mark, .sidebar-brand-row .brand-icon';
+  let tip = null;
+  let activeCube = null;
+
+  function getTip(){
+    if(tip) return tip;
+    tip=document.createElement('div');
+    tip.className='ac-v49-logo-tooltip';
+    tip.textContent='AutoCyber';
+    tip.setAttribute('role','tooltip');
+    tip.hidden=true;
+    document.body.appendChild(tip);
+    return tip;
+  }
+  function show(cube){
+    if(!cube) return;
+    const el=getTip();
+    activeCube=cube;
+    el.hidden=false;
+    const r=cube.getBoundingClientRect();
+    const tw=el.offsetWidth || 100;
+    const left=Math.max(8,Math.min(r.left,window.innerWidth-tw-8));
+    let top=r.bottom+8;
+    if(top+el.offsetHeight>window.innerHeight-8) top=Math.max(8,r.top-el.offsetHeight-8);
+    el.style.left=left+'px';
+    el.style.top=top+'px';
+  }
+  function hide(){
+    if(tip) tip.hidden=true;
+    activeCube=null;
+  }
+  document.addEventListener('pointerover',function(e){
+    const cube=e.target.closest(cubeSelector);
+    if(cube && !cube.contains(e.relatedTarget)) show(cube);
+  });
+  document.addEventListener('pointerout',function(e){
+    if(activeCube && activeCube.contains(e.target) && !activeCube.contains(e.relatedTarget)) hide();
+  });
+  document.addEventListener('focusin',function(e){
+    const cube=e.target.closest(cubeSelector);
+    if(cube) show(cube);
+  });
+  document.addEventListener('focusout',function(e){
+    if(activeCube && activeCube.contains(e.target)) hide();
+  });
+  document.addEventListener('click',function(e){
+    const cube=e.target.closest(cubeSelector);
+    if(cube){ show(cube); }
+    else if(activeCube) hide();
+  });
+  window.addEventListener('scroll',hide,true);
+  window.addEventListener('resize',hide);
+})();

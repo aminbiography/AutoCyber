@@ -898,3 +898,27 @@ body.suite-local-sidebar-collapsed #suiteMainDrawer.suite-main-drawer {
   .toolkit-overview-grid{grid-template-columns:1fr;gap:12px}
   .tool-card-description{min-height:0}
 }
+
+
+/* V58 — Externalized presentation previously held in HTML style attributes. */
+.toolkit-gap-bottom { margin-bottom: 16px; }
+.toolkit-url-input { min-height: 145px; }
+.toolkit-meta-description { min-height: 135px; }
+.toolkit-gap-bottom-stat { margin-bottom: 12px; }
+.toolkit-format-text { min-height: 250px; }
+
+/* V58 — Correct collapsed Text & SEO Toolkit brand header.
+   A shared typography rule uses display:inline!important, so override it here. */
+@media (min-width: 681px) {
+  .app.sidebar-collapsed #toolkitSidebar .sidebar-brand-row .brand-name {
+    display: none !important;
+  }
+  .app.sidebar-collapsed #toolkitSidebar .sidebar-brand-row {
+    flex-direction: column-reverse !important;
+    justify-content: center !important;
+    gap: 14px !important;
+  }
+  .app.sidebar-collapsed #toolkitSidebar .sidebar-brand-row .brand {
+    justify-content: center !important;
+  }
+}

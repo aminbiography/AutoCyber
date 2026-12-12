@@ -188,7 +188,7 @@
           <textarea id="wordText" placeholder="Paste an article, caption or draft here..."></textarea>
           <div class="actions"><button class="btn" data-copy="wordText">Copy text</button><button class="btn" data-clear="wordText">Clear</button></div>
         </div>
-        <div class="card"><h2>Writing statistics</h2><p class="hint" style="margin-bottom:16px">Live content breakdown.</p>
+        <div class="card"><h2>Writing statistics</h2><p class="hint toolkit-gap-bottom">Live content breakdown.</p>
           <div class="stats-grid">
             <div class="stat primary-stat"><div class="stat-value" id="wordCount">0</div><div class="stat-label">Words</div></div>
             <div class="stat"><div class="stat-value" id="sentenceCount">0</div><div class="stat-label">Sentences</div></div>
@@ -219,7 +219,7 @@
     <section class="tool-panel" id="url">
       <div class="tool-stack">
         <div class="card"><div class="card-head"><div><h2>URL encoder / decoder</h2><p class="hint">Safely encode or decode URL components.</p></div></div>
-          <div class="field"><label class="field-label" for="urlInput">Input</label><textarea id="urlInput" style="min-height:145px" placeholder="Enter a URL or text..."></textarea></div>
+          <div class="field"><label class="field-label" for="urlInput">Input</label><textarea id="urlInput" class="toolkit-url-input" placeholder="Enter a URL or text..."></textarea></div>
           <div class="actions"><button class="btn primary" id="encodeBtn">Encode</button><button class="btn primary" id="decodeBtn">Decode</button><button class="btn" id="urlClear">Clear</button></div>
           <div class="field section-gap"><label class="field-label" for="urlOutput">Result</label><div class="result-box" id="urlOutput" aria-live="polite">Your result will appear here.</div></div>
           <div class="actions"><button class="btn" id="urlCopy">Copy result</button></div><div class="notice" id="urlNotice">Uses encodeURIComponent / decodeURIComponent for URL components.</div>
@@ -232,9 +232,9 @@
       <div class="workspace">
         <div class="card"><div class="card-head"><div><h2>Meta tag checker</h2><p class="hint">Review SEO title and meta description lengths.</p></div></div>
           <div class="field"><label class="field-label" for="metaTitle">SEO title</label><input id="metaTitle" type="text" placeholder="Enter your page title..."></div>
-          <div class="field"><label class="field-label" for="metaDescription">Meta description</label><textarea id="metaDescription" style="min-height:135px" placeholder="Write a concise description of your page..."></textarea></div>
+          <div class="field"><label class="field-label" for="metaDescription">Meta description</label><textarea id="metaDescription" class="toolkit-meta-description" placeholder="Write a concise description of your page..."></textarea></div>
         </div>
-        <div class="card"><h2>Length analysis</h2><p class="hint" style="margin-bottom:16px">Common editorial guidance, not a Google ranking rule.</p>
+        <div class="card"><h2>Length analysis</h2><p class="hint toolkit-gap-bottom">Common editorial guidance, not a Google ranking rule.</p>
           <div class="mini-row"><span>Title length</span><strong id="titleLength">0 characters</strong></div>
           <div class="notice" id="titleStatus">Suggested working range: 30–60 characters.</div>
           <div class="mini-row section-gap"><span>Description length</span><strong id="descriptionLength">0 characters</strong></div>
@@ -251,8 +251,8 @@
           <textarea id="hashtagText" placeholder="Paste your social media caption here..."></textarea>
           <div class="actions"><button class="btn" data-copy="hashtagText">Copy text</button><button class="btn" data-clear="hashtagText">Clear</button></div>
         </div>
-        <div class="card"><h2>Hashtag analysis</h2><p class="hint" style="margin-bottom:16px">Detected hashtags are shown below.</p>
-          <div class="stat primary-stat" style="margin-bottom:12px"><div class="stat-value" id="hashtagCount">0</div><div class="stat-label">Hashtags found (unique)</div></div>
+        <div class="card"><h2>Hashtag analysis</h2><p class="hint toolkit-gap-bottom">Detected hashtags are shown below.</p>
+          <div class="stat primary-stat toolkit-gap-bottom-stat"><div class="stat-value" id="hashtagCount">0</div><div class="stat-label">Hashtags found (unique)</div></div>
           <div class="mini-row"><span>Total occurrences</span><strong id="hashtagOccurrences">0</strong></div>
           <div class="mini-row"><span>Unique hashtags</span><strong id="hashtagUnique">0</strong></div>
           <div class="tag-list" id="hashtagList"><span class="hint">No hashtags detected yet.</span></div>
@@ -265,7 +265,7 @@
     <section class="tool-panel" id="formatter">
       <div class="tool-stack">
         <div class="card"><div class="card-head"><div><h2>Text formatter</h2><p class="hint">Clean spacing and line breaks without changing your meaning.</p></div></div>
-          <textarea id="formatText" placeholder="Paste text you want to clean up..." style="min-height:250px"></textarea>
+          <textarea id="formatText" class="toolkit-format-text" placeholder="Paste text you want to clean up..."></textarea>
           <div class="actions">
             <button class="btn primary" id="trimLines">Trim line spaces</button><button class="btn" id="removeExtra">Remove extra spaces</button><button class="btn" id="singleLines">Normalize line breaks</button><button class="btn" id="removeBlank">Remove blank lines</button><button class="btn" id="formatCopy">Copy result</button><button class="btn" data-clear="formatText">Clear</button>
           </div>
@@ -280,121 +280,5 @@
 <!-- External JavaScript controller; defer runs it after document parsing. -->
 
 <script src="script.js"></script>
-<script>
-
-/* V41 — Accessible collapsed-sidebar tooltips, shared across AutoCyber sections. */
-(function(){
-  const selectors = [
-    '#site-sidebar .brand',
-    '#site-sidebar .sidebar-collapse',
-    '#site-sidebar .nav > a',
-    '#site-sidebar .top-cta',
-    '#toolkitSidebar .brand',
-    '#toolkitSidebar .sidebar-collapse',
-    '#toolkitSidebar .all-main-sections',
-    '#toolkitSidebar .parent-nav-link',
-    '#toolkitSidebar .nav-label',
-    '#toolkitSidebar .nav .nav-btn',
-    '#securitySidebar .brand',
-    '#securitySidebar .sidebar-collapse',
-    '#securitySidebar .all-main-sections',
-    '#securitySidebar .nav-label',
-    '#securitySidebar .nav .nav-btn',
-    '#acSecuritySidebar .ac-brand',
-    '#acSecuritySidebar .ac-sidebar-toggle',
-    '#acSecuritySidebar .ac-sidebar-main-menu',
-    '#acSecuritySidebar .ac-nav-label',
-    '#acSecuritySidebar .ac-nav .ac-nav-link'
-  ].join(',');
-  const annotate = root => {
-    if (!root || !root.querySelectorAll) return;
-    root.querySelectorAll(selectors).forEach(el => {
-      let label = (el.getAttribute('aria-label') || '').trim();
-      if (!label) {
-        const clone = el.cloneNode(true);
-        clone.querySelectorAll('i,svg,.nav-icon,.ac-nav-icon,.brand-icon,.ac-brand-mark').forEach(icon => icon.remove());
-        label = (clone.textContent || '').replace(/\s+/g,' ').trim();
-      }
-      if (!label && (el.classList.contains('brand') || el.classList.contains('ac-brand'))) label = 'AutoCyber';
-      if (el.classList.contains('sidebar-collapse') || el.classList.contains('ac-sidebar-toggle')) {
-        label = el.getAttribute('aria-expanded') === 'false' ? 'Expand sidebar' : 'Collapse sidebar';
-      }
-      if (label) {
-        el.setAttribute('data-tooltip', label);
-        if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', label);
-      }
-    });
-  };
-  const start = () => {
-    annotate(document);
-    ['#site-sidebar','#toolkitSidebar','#securitySidebar','#acSecuritySidebar'].forEach(sel => {
-      const node=document.querySelector(sel);
-      if(node) new MutationObserver(()=>annotate(node)).observe(node,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-label','aria-expanded']});
-    });
-  };
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true});
-  else start();
-})();
-
-</script>
-<script>
-
-/* V49 — Hover the AutoCyber cube itself to reveal its name. */
-(function(){
-  const cubeSelector = '.ac-global-mobile-header .ac-global-mark, .sidebar-brand-row .brand-icon';
-  let tip = null;
-  let activeCube = null;
-
-  function getTip(){
-    if(tip) return tip;
-    tip=document.createElement('div');
-    tip.className='ac-v49-logo-tooltip';
-    tip.textContent='AutoCyber';
-    tip.setAttribute('role','tooltip');
-    tip.hidden=true;
-    document.body.appendChild(tip);
-    return tip;
-  }
-  function show(cube){
-    if(!cube) return;
-    const el=getTip();
-    activeCube=cube;
-    el.hidden=false;
-    const r=cube.getBoundingClientRect();
-    const tw=el.offsetWidth || 100;
-    const left=Math.max(8,Math.min(r.left,window.innerWidth-tw-8));
-    let top=r.bottom+8;
-    if(top+el.offsetHeight>window.innerHeight-8) top=Math.max(8,r.top-el.offsetHeight-8);
-    el.style.left=left+'px';
-    el.style.top=top+'px';
-  }
-  function hide(){
-    if(tip) tip.hidden=true;
-    activeCube=null;
-  }
-  document.addEventListener('pointerover',function(e){
-    const cube=e.target.closest(cubeSelector);
-    if(cube && !cube.contains(e.relatedTarget)) show(cube);
-  });
-  document.addEventListener('pointerout',function(e){
-    if(activeCube && activeCube.contains(e.target) && !activeCube.contains(e.relatedTarget)) hide();
-  });
-  document.addEventListener('focusin',function(e){
-    const cube=e.target.closest(cubeSelector);
-    if(cube) show(cube);
-  });
-  document.addEventListener('focusout',function(e){
-    if(activeCube && activeCube.contains(e.target)) hide();
-  });
-  document.addEventListener('click',function(e){
-    const cube=e.target.closest(cubeSelector);
-    if(cube){ show(cube); }
-    else if(activeCube) hide();
-  });
-  window.addEventListener('scroll',hide,true);
-  window.addEventListener('resize',hide);
-})();
-
-</script>
 </body>
 </html>
