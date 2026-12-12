@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171522">
+  <meta name="description" content="Browser-based marketing performance analysis tools with CSV imports and downloadable reports.">
+  <title>Marketing Analyzer | AutoCyber</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="ac-global-mobile-header" aria-label="AutoCyber global header">
+  <a class="ac-global-brand" href="../../index.html#home" aria-label="AutoCyber home">
+    <span class="ac-global-mark"><i class="fa-solid fa-cube" aria-hidden="true"></i></span>
+    <span>Auto<span>Cyber</span></span>
+  </a>
+  <button class="ac-global-menu" id="acGlobalMenu" type="button" aria-label="Open main sections" aria-controls="marketingMainDrawer" aria-expanded="false">
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+  </button>
+</header>
+<div class="marketing-drawer-backdrop" id="marketingDrawerBackdrop"></div>
+<aside class="marketing-main-drawer" id="marketingMainDrawer" aria-label="AutoCyber main sections">
+  <div class="marketing-drawer-heading"><strong>Main Menu</strong><button type="button" id="marketingDrawerClose" aria-label="Close main menu"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+  <nav aria-label="Main sections">
+    <a href="../../index.html#home"><i class="fa-solid fa-house"></i><span>Home</span></a>
+    <a href="../../index.html#web"><i class="fa-solid fa-globe"></i><span>Web</span></a>
+    <a href="../../index.html#cloud"><i class="fa-solid fa-cloud"></i><span>Cloud</span></a>
+    <a href="../../security/index.html"><i class="fa-solid fa-shield-halved"></i><span>Security</span></a>
+    <a href="../../index.html#marketing"><i class="fa-solid fa-chart-line"></i><span>Marketing</span></a>
+    <a href="../../index.html#about"><i class="fa-solid fa-circle-info"></i><span>About</span></a>
+  </nav>
+</aside>
+<div class="shell" id="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a class="brand" href="../../index.html#home" aria-label="AutoCyber home"><span class="brand-mark"><i class="fa-solid fa-cube" aria-hidden="true"></i></span><span class="brand-name">Auto<span>Cyber</span></span></a>
+      <button class="collapse" id="collapse" type="button" aria-label="Collapse sidebar" title="Collapse sidebar" aria-expanded="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2.8" y="3.2" width="18.4" height="17.6" rx="3.1" stroke="currentColor" stroke-width="1.7"/><path d="M8.1 3.7V20.3" stroke="currentColor" stroke-width="1.7"/></svg></button>
+    </div>
+    <a class="parent-link" href="../../index.html#marketing"><i class="fa-solid fa-chart-line"></i><span>Marketing</span><i class="fa-solid fa-arrow-up-right-from-square ext"></i></a>
+    <div class="nav-label">MARKETING ANALYZER</div>
+    <nav class="nav" id="toolNav">
+      <button class="nav-item active" data-panel="overview" title="Overview"><i class="fa-solid fa-layer-group"></i><span>Overview</span></button>
+      <button class="nav-item" data-panel="campaign" title="Campaign Performance"><i class="fa-solid fa-chart-pie"></i><span>Campaign Performance</span></button>
+      <button class="nav-item" data-panel="website" title="Website Traffic & Engagement"><i class="fa-solid fa-chart-line"></i><span>Website Traffic & Engagement</span></button>
+      <button class="nav-item" data-panel="search" title="Search Performance"><i class="fa-solid fa-magnifying-glass"></i><span>Search Performance</span></button>
+      <button class="nav-item" data-panel="social" title="Social Media Performance"><i class="fa-solid fa-hashtag"></i><span>Social Media Performance</span></button>
+      <button class="nav-item" data-panel="funnel" title="Conversion & Funnel"><i class="fa-solid fa-filter"></i><span>Conversion & Funnel</span></button>
+      <button class="nav-item" data-panel="report" title="Marketing Report & Insights"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>Marketing Report & Insights</span></button>
+    </nav>
+    <div class="sidebar-note"><strong>Private by default</strong><p>Calculations run in your browser. Imported CSV files are not uploaded to a server.</p></div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+  <div class="mobile-section-link"><a href="../../index.html#marketing"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span>Marketing</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+  <nav class="mobile-tool-nav" id="mobileToolNav" aria-label="Marketing Analyzer navigation">
+    <button class="mobile-tool active" data-panel="overview" title="Overview"><i class="fa-solid fa-layer-group"></i><span>Overview</span></button>
+    <button class="mobile-tool" data-panel="campaign" title="Campaign Performance"><i class="fa-solid fa-chart-pie"></i><span>Campaign</span></button>
+    <button class="mobile-tool" data-panel="website" title="Website Traffic & Engagement"><i class="fa-solid fa-chart-line"></i><span>Website</span></button>
+    <button class="mobile-tool" data-panel="search" title="Search Performance"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></button>
+    <button class="mobile-tool" data-panel="social" title="Social Media Performance"><i class="fa-solid fa-hashtag"></i><span>Social</span></button>
+    <button class="mobile-tool" data-panel="funnel" title="Conversion & Funnel"><i class="fa-solid fa-filter"></i><span>Funnel</span></button>
+    <button class="mobile-tool" data-panel="report" title="Marketing Report & Insights"><i class="fa-solid fa-file-lines"></i><span>Report</span></button>
+  </nav>
+  <main class="main">
+    <header class="page-head">
+      <div>
+        <div class="eyebrow">MARKETING INTELLIGENCE SUITE</div>
+        <h1 id="pageTitle">Marketing Analyzer</h1>
+        <p id="pageDescription">Analyze marketing performance, understand audience engagement and identify growth opportunities using your own data.</p>
+      </div>
+      <span class="local-pill"><i></i> Runs in your browser</span>
+    </header>
+
+    <section class="panel active" id="panel-overview">
+      <div class="intro">
+        <div class="eyebrow">MARKETING PERFORMANCE WORKSPACE</div>
+        <h2>Turn marketing data into clearer decisions.</h2>
+        <p>Use six focused utilities to review campaigns, website engagement, search performance, social activity and conversion journeys. Enter figures manually or import a CSV file, then export your analysis for reporting.</p>
+        <div class="chips"><span>Campaign metrics</span><span>Website engagement</span><span>Search visibility</span><span>Social performance</span><span>Conversion analysis</span><span>Downloadable reports</span></div>
+      </div>
+      <div class="section-title"><div class="eyebrow">SIX ANALYSIS TOOLS</div><h2>Explore Marketing Analyzer</h2><p>Choose a tool to enter metrics, calculate performance indicators and save the results.</p></div>
+      <div class="tool-grid">
+        <button class="tool-card" data-open="campaign"><span class="tool-icon"><i class="fa-solid fa-chart-pie"></i></span><small>PAID & OWNED CAMPAIGNS</small><h3>Campaign Performance Analyzer</h3><p>Calculate CTR, CPC, conversion rate, CPA and return on ad spend.</p><span class="card-link">Open analyzer <i class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+        <button class="tool-card" data-open="website"><span class="tool-icon cyan"><i class="fa-solid fa-chart-line"></i></span><small>WEB ANALYTICS</small><h3>Website Traffic & Engagement Analyzer</h3><p>Review users, sessions, engaged sessions, page views and engagement rate.</p><span class="card-link">Open analyzer <i class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+        <button class="tool-card" data-open="search"><span class="tool-icon blue"><i class="fa-solid fa-magnifying-glass"></i></span><small>ORGANIC SEARCH</small><h3>Search Performance Analyzer</h3><p>Evaluate clicks, impressions, click-through rate and average position.</p><span class="card-link">Open analyzer <i class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+        <button class="tool-card" data-open="social"><span class="tool-icon pink"><i class="fa-solid fa-hashtag"></i></span><small>SOCIAL CHANNELS</small><h3>Social Media Performance Analyzer</h3><p>Measure reach, engagement, follower growth and link-click activity.</p><span class="card-link">Open analyzer <i class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+        <button class="tool-card" data-open="funnel"><span class="tool-icon cyan"><i class="fa-solid fa-filter"></i></span><small>LEAD & SALES JOURNEY</small><h3>Conversion & Funnel Analyzer</h3><p>Calculate visitor-to-lead and lead-to-customer conversion with funnel drop-offs.</p><span class="card-link">Open analyzer <i class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+        <button class="tool-card" data-open="report"><span class="tool-icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span><small>REPORTING & DECISIONS</small><h3>Marketing Report & Insights Generator</h3><p>Combine saved analysis results into a summary and downloadable report.</p><span class="card-link">Open report generator <i class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+      </div>
+      <div class="notice"><i class="fa-solid fa-circle-info"></i><span><strong>Data connection note:</strong> This release supports manual entry and CSV imports. Direct Google Analytics, Search Console and Meta integrations require account authorization and will be added separately; no API connection is claimed in this version.</span></div>
+    </section>
+
+    <section class="panel" id="panel-campaign">
+      <div class="tool-heading"><div class="eyebrow">PAID & OWNED CAMPAIGNS</div><h2>Campaign Performance Analyzer</h2><p>Enter campaign totals to calculate efficiency and return metrics. Use consistent date ranges and currency units.</p></div>
+      <div class="workspace">
+        <form class="card form-card" data-tool="campaign">
+          <h3>Campaign inputs</h3>
+          <div class="field-grid">
+            <label>Campaign name<input name="campaignName" value="Campaign 1" required></label>
+            <label>Ad spend<input name="spend" type="number" min="0" step="any" value="500" required></label>
+            <label>Impressions<input name="impressions" type="number" min="0" step="any" value="25000" required></label>
+            <label>Clicks<input name="clicks" type="number" min="0" step="any" value="750" required></label>
+            <label>Conversions<input name="conversions" type="number" min="0" step="any" value="30" required></label>
+            <label>Attributed revenue<input name="revenue" type="number" min="0" step="any" value="1500" required></label>
+            <label>Currency code<input name="currency" value="USD" maxlength="5"></label>
+          </div>
+          <div class="actions"><button class="btn primary" type="submit">Analyze campaign</button><button class="btn secondary" type="reset">Reset</button></div>
+        </form>
+        <div class="card result-card"><h3>Performance results</h3><div class="metrics" id="campaignResults"><p class="empty">Submit the inputs to calculate campaign metrics.</p></div><div class="result-actions" data-export="campaign"></div></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-website">
+      <div class="tool-heading"><div class="eyebrow">WEB ANALYTICS</div><h2>Website Traffic & Engagement Analyzer</h2><p>Review traffic volume and engagement signals from a reporting period.</p></div>
+      <div class="workspace">
+        <form class="card form-card" data-tool="website">
+          <h3>Website analytics inputs</h3>
+          <div class="field-grid">
+            <label>Property / website<input name="property" value="Website"></label>
+            <label>Users<input name="users" type="number" min="0" step="any" value="4200" required></label>
+            <label>Sessions<input name="sessions" type="number" min="0" step="any" value="5600" required></label>
+            <label>Engaged sessions<input name="engaged" type="number" min="0" step="any" value="3500" required></label>
+            <label>Page views<input name="pageviews" type="number" min="0" step="any" value="12500" required></label>
+            <label>Conversions<input name="conversions" type="number" min="0" step="any" value="140" required></label>
+          </div>
+          <div class="actions"><button class="btn primary" type="submit">Analyze website traffic</button><button class="btn secondary" type="reset">Reset</button></div>
+        </form>
+        <div class="card result-card"><h3>Engagement results</h3><div class="metrics" id="websiteResults"><p class="empty">Submit the inputs to calculate website metrics.</p></div><div class="result-actions" data-export="website"></div></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-search">
+      <div class="tool-heading"><div class="eyebrow">ORGANIC SEARCH</div><h2>Search Performance Analyzer</h2><p>Analyze search visibility totals. Average position is entered as the reported average for the selected period.</p></div>
+      <div class="workspace">
+        <form class="card form-card" data-tool="search">
+          <h3>Search performance inputs</h3>
+          <div class="field-grid">
+            <label>Site / property<input name="property" value="Website"></label>
+            <label>Clicks<input name="clicks" type="number" min="0" step="any" value="1200" required></label>
+            <label>Impressions<input name="impressions" type="number" min="0" step="any" value="40000" required></label>
+            <label>Average position<input name="position" type="number" min="0" step="any" value="12.4" required></label>
+            <label>Top queries reviewed<input name="queries" type="number" min="0" step="1" value="25"></label>
+            <label>Top pages reviewed<input name="pages" type="number" min="0" step="1" value="10"></label>
+          </div>
+          <div class="actions"><button class="btn primary" type="submit">Analyze search performance</button><button class="btn secondary" type="reset">Reset</button></div>
+        </form>
+        <div class="card result-card"><h3>Search results</h3><div class="metrics" id="searchResults"><p class="empty">Submit the inputs to calculate search metrics.</p></div><div class="result-actions" data-export="search"></div></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-social">
+      <div class="tool-heading"><div class="eyebrow">SOCIAL CHANNELS</div><h2>Social Media Performance Analyzer</h2><p>Review aggregate social channel activity for the selected reporting period.</p></div>
+      <div class="workspace">
+        <form class="card form-card" data-tool="social">
+          <h3>Social performance inputs</h3>
+          <div class="field-grid">
+            <label>Platform / channel<input name="platform" value="Social channel"></label>
+            <label>Followers at start<input name="followersStart" type="number" min="0" step="any" value="8500" required></label>
+            <label>Followers at end<input name="followersEnd" type="number" min="0" step="any" value="8900" required></label>
+            <label>Reach<input name="reach" type="number" min="0" step="any" value="32000" required></label>
+            <label>Total engagements<input name="engagements" type="number" min="0" step="any" value="2400" required></label>
+            <label>Link clicks<input name="linkClicks" type="number" min="0" step="any" value="640" required></label>
+            <label>Posts published<input name="posts" type="number" min="0" step="any" value="20" required></label>
+          </div>
+          <div class="actions"><button class="btn primary" type="submit">Analyze social performance</button><button class="btn secondary" type="reset">Reset</button></div>
+        </form>
+        <div class="card result-card"><h3>Social results</h3><div class="metrics" id="socialResults"><p class="empty">Submit the inputs to calculate social metrics.</p></div><div class="result-actions" data-export="social"></div></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-funnel">
+      <div class="tool-heading"><div class="eyebrow">LEAD & SALES JOURNEY</div><h2>Conversion & Funnel Analyzer</h2><p>Enter stage totals from the same reporting period to calculate conversion and drop-off between stages.</p></div>
+      <div class="workspace">
+        <form class="card form-card" data-tool="funnel">
+          <h3>Funnel inputs</h3>
+          <div class="field-grid">
+            <label>Funnel name<input name="funnelName" value="Main conversion funnel"></label>
+            <label>Visitors<input name="visitors" type="number" min="0" step="any" value="10000" required></label>
+            <label>Leads<input name="leads" type="number" min="0" step="any" value="850" required></label>
+            <label>Qualified leads<input name="qualified" type="number" min="0" step="any" value="320" required></label>
+            <label>Customers<input name="customers" type="number" min="0" step="any" value="96" required></label>
+          </div>
+          <div class="actions"><button class="btn primary" type="submit">Analyze conversion funnel</button><button class="btn secondary" type="reset">Reset</button></div>
+        </form>
+        <div class="card result-card"><h3>Funnel results</h3><div class="metrics" id="funnelResults"><p class="empty">Submit the inputs to calculate funnel metrics.</p></div><div class="result-actions" data-export="funnel"></div></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-report">
+      <div class="tool-heading"><div class="eyebrow">REPORTING & DECISIONS</div><h2>Marketing Report & Insights Generator</h2><p>Combine the latest saved results from the five analyzers into one report. Run the individual analyses first.</p></div>
+      <div class="card report-card">
+        <div class="report-top"><div><h3>Marketing performance summary</h3><p class="muted">This report uses results calculated in the current browser session.</p></div><button class="btn primary" id="buildReport">Generate report</button></div>
+        <div id="reportOutput" class="report-output"><p class="empty">No analysis results saved yet. Run one or more analyzers, then generate the report.</p></div>
+        <div class="result-actions" data-export="report"></div>
+      </div>
+    </section>
+    <footer><span>© <span id="year"></span> AutoCyber. Built for a smarter digital future.</span><a href="../../index.html#marketing">Back to Marketing ↑</a></footer>
+  </main>
+</div>
+<script src="script.js" defer></script>
+</body>
+</html>
