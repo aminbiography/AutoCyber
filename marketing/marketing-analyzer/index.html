@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#171522">
   <meta name="description" content="Browser-based marketing performance analysis tools with CSV imports and downloadable reports.">
   <title>Marketing Analyzer | AutoCyber</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=77">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,9 +22,9 @@
     <i class="fa-solid fa-bars" aria-hidden="true"></i>
   </button>
 </header>
-<div class="marketing-drawer-backdrop" id="marketingDrawerBackdrop"></div>
-<aside class="marketing-main-drawer" id="marketingMainDrawer" aria-label="AutoCyber main sections">
-  <div class="marketing-drawer-heading"><strong>Main Menu</strong><button type="button" id="marketingDrawerClose" aria-label="Close main menu"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+<div class="ac-sections-backdrop" id="marketingDrawerBackdrop" aria-hidden="true"></div>
+<aside class="ac-sections-drawer" id="marketingMainDrawer" aria-label="AutoCyber main sections" aria-hidden="true">
+  <div class="marketing-drawer-heading"><strong>Main Menu</strong><button type="button" id="marketingDrawerClose" aria-label="Close main menu"><i class="fa-solid fa-angles-left" aria-hidden="true"></i></button></div>
   <nav aria-label="Main sections">
     <a href="../../index.html#home"><i class="fa-solid fa-house"></i><span>Home</span></a>
     <a href="../../index.html#web"><i class="fa-solid fa-globe"></i><span>Web</span></a>
@@ -37,32 +37,34 @@
 <div class="shell" id="shell">
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-head">
-      <a class="brand" href="../../index.html#home" aria-label="AutoCyber home"><span class="brand-mark"><i class="fa-solid fa-cube" aria-hidden="true"></i></span><span class="brand-name">Auto<span>Cyber</span></span></a>
+      <a class="brand" data-tooltip="AutoCyber" title="AutoCyber" href="../../index.html#home" aria-label="AutoCyber home"><span class="brand-mark"><i class="fa-solid fa-cube" aria-hidden="true"></i></span><span class="brand-name">Auto<span>Cyber</span></span></a>
       <button class="collapse" id="collapse" type="button" aria-label="Collapse sidebar" title="Collapse sidebar" aria-expanded="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2.8" y="3.2" width="18.4" height="17.6" rx="3.1" stroke="currentColor" stroke-width="1.7"/><path d="M8.1 3.7V20.3" stroke="currentColor" stroke-width="1.7"/></svg></button>
     </div>
-    <a class="parent-link" href="../../index.html#marketing"><i class="fa-solid fa-chart-line"></i><span>Marketing</span><i class="fa-solid fa-arrow-up-right-from-square ext"></i></a>
+    <button class="marketing-all-main-sections" id="openMarketingMainSections" type="button" data-tooltip="All Main Sections" title="All Main Sections"><i class="fa-solid fa-bars" aria-hidden="true"></i><span>All Main Sections</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    <a class="parent-link" data-tooltip="Marketing" title="Marketing" href="../../index.html#marketing"><i class="fa-solid fa-chart-line"></i><span>Marketing</span><i class="fa-solid fa-arrow-up-right-from-square ext"></i></a>
     <div class="nav-label">MARKETING ANALYZER</div>
     <nav class="nav" id="toolNav">
-      <button class="nav-item active" data-panel="overview" title="Overview"><i class="fa-solid fa-layer-group"></i><span>Overview</span></button>
-      <button class="nav-item" data-panel="campaign" title="Campaign Performance"><i class="fa-solid fa-chart-pie"></i><span>Campaign Performance</span></button>
-      <button class="nav-item" data-panel="website" title="Website Traffic & Engagement"><i class="fa-solid fa-chart-line"></i><span>Website Traffic & Engagement</span></button>
-      <button class="nav-item" data-panel="search" title="Search Performance"><i class="fa-solid fa-magnifying-glass"></i><span>Search Performance</span></button>
-      <button class="nav-item" data-panel="social" title="Social Media Performance"><i class="fa-solid fa-hashtag"></i><span>Social Media Performance</span></button>
-      <button class="nav-item" data-panel="funnel" title="Conversion & Funnel"><i class="fa-solid fa-filter"></i><span>Conversion & Funnel</span></button>
-      <button class="nav-item" data-panel="report" title="Marketing Report & Insights"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>Marketing Report & Insights</span></button>
+      <button class="nav-item active" data-panel="overview" title="Overview" data-tooltip="Overview"><i class="fa-solid fa-layer-group"></i><span>Overview</span></button>
+      <button class="nav-item" data-panel="campaign" title="Campaign Performance" data-tooltip="Campaign Performance"><i class="fa-solid fa-chart-pie"></i><span>Campaign Performance</span></button>
+      <button class="nav-item" data-panel="website" title="Website Traffic & Engagement" data-tooltip="Website Traffic & Engagement"><i class="fa-solid fa-chart-line"></i><span>Website Traffic & Engagement</span></button>
+      <button class="nav-item" data-panel="search" title="Search Performance" data-tooltip="Search Performance"><i class="fa-solid fa-magnifying-glass"></i><span>Search Performance</span></button>
+      <button class="nav-item" data-panel="social" title="Social Media Performance" data-tooltip="Social Media Performance"><i class="fa-solid fa-hashtag"></i><span>Social Media Performance</span></button>
+      <button class="nav-item" data-panel="funnel" title="Conversion & Funnel" data-tooltip="Conversion & Funnel"><i class="fa-solid fa-filter"></i><span>Conversion & Funnel</span></button>
+      <button class="nav-item" data-panel="report" title="Marketing Report & Insights" data-tooltip="Marketing Report & Insights"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>Marketing Report & Insights</span></button>
     </nav>
     <div class="sidebar-note"><strong>Private by default</strong><p>Calculations run in your browser. Imported CSV files are not uploaded to a server.</p></div>
   </aside>
   <div class="backdrop" id="backdrop"></div>
+  <div class="marketing-mobile-main-sections"><button class="marketing-all-main-sections" id="openMarketingMainSectionsMobile" type="button"><i class="fa-solid fa-bars" aria-hidden="true"></i><span>All Main Sections</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>
   <div class="mobile-section-link"><a href="../../index.html#marketing"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span>Marketing</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
   <nav class="mobile-tool-nav" id="mobileToolNav" aria-label="Marketing Analyzer navigation">
-    <button class="mobile-tool active" data-panel="overview" title="Overview"><i class="fa-solid fa-layer-group"></i><span>Overview</span></button>
-    <button class="mobile-tool" data-panel="campaign" title="Campaign Performance"><i class="fa-solid fa-chart-pie"></i><span>Campaign</span></button>
-    <button class="mobile-tool" data-panel="website" title="Website Traffic & Engagement"><i class="fa-solid fa-chart-line"></i><span>Website</span></button>
-    <button class="mobile-tool" data-panel="search" title="Search Performance"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></button>
-    <button class="mobile-tool" data-panel="social" title="Social Media Performance"><i class="fa-solid fa-hashtag"></i><span>Social</span></button>
-    <button class="mobile-tool" data-panel="funnel" title="Conversion & Funnel"><i class="fa-solid fa-filter"></i><span>Funnel</span></button>
-    <button class="mobile-tool" data-panel="report" title="Marketing Report & Insights"><i class="fa-solid fa-file-lines"></i><span>Report</span></button>
+    <button class="mobile-tool active" data-panel="overview" title="Overview" data-tooltip="Overview"><i class="fa-solid fa-layer-group"></i><span>Overview</span></button>
+    <button class="mobile-tool" data-panel="campaign" title="Campaign Performance" data-tooltip="Campaign Performance"><i class="fa-solid fa-chart-pie"></i><span>Campaign</span></button>
+    <button class="mobile-tool" data-panel="website" title="Website Traffic & Engagement" data-tooltip="Website Traffic & Engagement"><i class="fa-solid fa-chart-line"></i><span>Website</span></button>
+    <button class="mobile-tool" data-panel="search" title="Search Performance" data-tooltip="Search Performance"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></button>
+    <button class="mobile-tool" data-panel="social" title="Social Media Performance" data-tooltip="Social Media Performance"><i class="fa-solid fa-hashtag"></i><span>Social</span></button>
+    <button class="mobile-tool" data-panel="funnel" title="Conversion & Funnel" data-tooltip="Conversion & Funnel"><i class="fa-solid fa-filter"></i><span>Funnel</span></button>
+    <button class="mobile-tool" data-panel="report" title="Marketing Report & Insights" data-tooltip="Marketing Report & Insights"><i class="fa-solid fa-file-lines"></i><span>Report</span></button>
   </nav>
   <main class="main">
     <header class="page-head">
@@ -200,6 +202,6 @@
     <footer><span>© <span id="year"></span> AutoCyber. Built for a smarter digital future.</span><a href="../../index.html#marketing">Back to Marketing ↑</a></footer>
   </main>
 </div>
-<script src="script.js" defer></script>
+<script src="script.js?v=77" defer></script>
 </body>
 </html>

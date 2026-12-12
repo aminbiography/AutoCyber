@@ -27,13 +27,17 @@
   const drawerBackdrop=$("#marketingDrawerBackdrop");
   const globalMenu=$("#acGlobalMenu");
   const closeDrawerButton=$("#marketingDrawerClose");
+  function syncMainMenuAnchor(){const sidebar=$("#sidebar"),shell=$("#shell");if(!sidebar||!shell)return;document.body.style.setProperty("--ac-local-sidebar-width",`${sidebar.getBoundingClientRect().width}px`);document.body.classList.toggle("ac-local-sidebar-collapsed",shell.classList.contains("collapsed"));}
   function setMainDrawer(open){
-    mainDrawer?.classList.toggle("is-open",open);
+    syncMainMenuAnchor();document.body.classList.toggle("ac-main-sections-open",open);
+    mainDrawer?.classList.toggle("is-open",open);mainDrawer?.setAttribute("aria-hidden",String(!open));
     drawerBackdrop?.classList.toggle("is-open",open);
     globalMenu?.setAttribute("aria-expanded",String(open));
     globalMenu?.setAttribute("aria-label",open?"Close main sections":"Open main sections");
     if(globalMenu) globalMenu.innerHTML=`<i class="fa-solid ${open?"fa-xmark":"fa-bars"}" aria-hidden="true"></i>`;
   }
+  $("#openMarketingMainSections")?.addEventListener("click",()=>globalMenu?.click());
+  $("#openMarketingMainSectionsMobile")?.addEventListener("click",()=>globalMenu?.click());
   globalMenu?.addEventListener("click",()=>setMainDrawer(!mainDrawer.classList.contains("is-open")));
   closeDrawerButton?.addEventListener("click",()=>setMainDrawer(false));
   drawerBackdrop?.addEventListener("click",()=>setMainDrawer(false));
@@ -58,7 +62,8 @@
   }
   $$("[data-panel]").forEach(b=>b.addEventListener("click",()=>setPanel(b.dataset.panel)));
   $$("[data-open]").forEach(b=>b.addEventListener("click",()=>setPanel(b.dataset.open)));
-  $("#collapse").addEventListener("click",()=>{const on=$("#shell")?.classList.toggle("collapsed");$("#collapse").setAttribute("aria-expanded",String(!on));$("#collapse").setAttribute("aria-label",on?"Expand sidebar":"Collapse sidebar");$("#collapse").title=on?"Expand sidebar":"Collapse sidebar";});
+  $("#collapse").addEventListener("click",()=>{const on=$("#shell")?.classList.toggle("collapsed");$("#collapse").setAttribute("aria-expanded",String(!on));$("#collapse").setAttribute("aria-label",on?"Expand sidebar":"Collapse sidebar");$("#collapse").title=on?"Expand sidebar":"Collapse sidebar";syncMainMenuAnchor();});
+  syncMainMenuAnchor();window.addEventListener("resize",syncMainMenuAnchor);
   // Shell ID is applied below for the collapse control.
   $("#year").textContent=new Date().getFullYear();
 

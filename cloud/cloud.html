@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d20">
+<meta name="description" content="AutoCyber Cloud Monitoring — browser-based availability, response time, API health, infrastructure metrics, incident tracking and reporting tools.">
+<title>Cloud Monitoring | AutoCyber</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="styles.css?v=77">
+<script src="script.js?v=77" defer></script>
+</head>
+<body>
+<header class="mobile-header">
+  <a class="mobile-brand" href="../index.html#home"><span class="brand-mark"><i class="fa-solid fa-cube"></i></span><span>Auto<span>Cyber</span></span></a>
+  <button class="mobile-menu" id="globalMenu" type="button" aria-label="Open main sections" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+</header>
+<div class="ac-sections-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+<aside class="ac-sections-drawer" id="mainDrawer" aria-label="AutoCyber main sections" aria-hidden="true">
+  <div class="drawer-title"><strong>Main Menu</strong><button id="drawerClose" aria-label="Close menu"><i class="fa-solid fa-angles-left" aria-hidden="true"></i></button></div>
+  <nav>
+    <a href="../index.html#home"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
+    <a href="../index.html#web"><i class="fa-solid fa-globe" aria-hidden="true"></i><span>Web</span></a>
+    <a class="current" href="cloud.html"><i class="fa-solid fa-cloud" aria-hidden="true"></i><span>Cloud</span></a>
+    <a href="../security/index.html"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Security</span></a>
+    <a href="../index.html#marketing"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span>Marketing</span></a>
+    <a href="../index.html#about"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>About</span></a>
+  </nav>
+</aside>
+<div class="shell" id="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a class="brand" data-tooltip="AutoCyber" href="../index.html#home" title="AutoCyber" aria-label="AutoCyber home"><span class="brand-mark"><i class="fa-solid fa-cube"></i></span><span class="brand-name">Auto<span>Cyber</span></span></a>
+      <button class="collapse" id="collapse" type="button" aria-label="Collapse sidebar" title="Collapse sidebar" aria-expanded="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2.8" y="3.2" width="18.4" height="17.6" rx="3.1" stroke="currentColor" stroke-width="1.7"/><path d="M8.1 3.7V20.3" stroke="currentColor" stroke-width="1.7"/></svg></button>
+    </div>
+    <button class="all-main-sections" id="openMainSections" type="button" data-tooltip="All Main Sections" title="All Main Sections"><i class="fa-solid fa-bars" aria-hidden="true"></i><span>All Main Sections</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    <a class="parent-link" data-tooltip="Cloud" href="../index.html#cloud" aria-label="Cloud section"><i class="fa-solid fa-cloud" aria-hidden="true"></i><span>Cloud</span><i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></a>
+    <div class="nav-label">CLOUD MONITORING</div>
+    <nav class="nav" aria-label="Cloud Monitoring tools">
+      <button class="nav-item active" data-panel="overview" data-tooltip="Overview" title="Overview" aria-label="Overview"><i class="fa-solid fa-layer-group"></i><span>Overview</span></button>
+      <button class="nav-item" data-panel="availability" data-tooltip="Service Availability" title="Service Availability" aria-label="Service Availability"><i class="fa-solid fa-globe"></i><span>Service Availability</span></button>
+      <button class="nav-item" data-panel="response" data-tooltip="Response Time" title="Response Time" aria-label="Response Time"><i class="fa-solid fa-stopwatch"></i><span>Response Time</span></button>
+      <button class="nav-item" data-panel="api" data-tooltip="API Health" title="API Health" aria-label="API Health"><i class="fa-solid fa-code"></i><span>API Health</span></button>
+      <button class="nav-item" data-panel="metrics" data-tooltip="Infrastructure Metrics" title="Infrastructure Metrics" aria-label="Infrastructure Metrics"><i class="fa-solid fa-server"></i><span>Infrastructure Metrics</span></button>
+      <button class="nav-item" data-panel="incidents" data-tooltip="Incident Tracker" title="Incident Tracker" aria-label="Incident Tracker"><i class="fa-solid fa-triangle-exclamation"></i><span>Incident Tracker</span></button>
+      <button class="nav-item" data-panel="reports" data-tooltip="Monitoring Reports" title="Monitoring Reports" aria-label="Monitoring Reports"><i class="fa-solid fa-file-lines"></i><span>Monitoring Reports</span></button>
+    </nav>
+    <div class="sidebar-note"><strong>Browser-based checks</strong><p>Checks run from your browser. Cross-origin rules and network access can limit results.</p></div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="mobile-main-sections"><button class="all-main-sections" id="openMainSectionsMobile" type="button"><i class="fa-solid fa-bars" aria-hidden="true"></i><span>All Main Sections</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>
+  <div class="mobile-parent"><a class="mobile-parent-label" href="../index.html#cloud" aria-label="Return to Cloud section"><i class="fa-solid fa-cloud" aria-hidden="true"></i><span>Cloud</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+  <nav class="mobile-swiper" aria-label="Cloud Monitoring navigation">
+    <button class="mobile-tab active" data-panel="overview"><i class="fa-solid fa-layer-group"></i>Overview</button>
+    <button class="mobile-tab" data-panel="availability"><i class="fa-solid fa-globe"></i>Availability</button>
+    <button class="mobile-tab" data-panel="response"><i class="fa-solid fa-stopwatch"></i>Response Time</button>
+    <button class="mobile-tab" data-panel="api"><i class="fa-solid fa-code"></i>API Health</button>
+    <button class="mobile-tab" data-panel="metrics"><i class="fa-solid fa-server"></i>Infrastructure</button>
+    <button class="mobile-tab" data-panel="incidents"><i class="fa-solid fa-triangle-exclamation"></i>Incidents</button>
+    <button class="mobile-tab" data-panel="reports"><i class="fa-solid fa-file-lines"></i>Reports</button>
+  </nav>
+  <main class="main">
+    <section class="hero">
+      <div class="eyebrow">CLOUD INTELLIGENCE SUITE</div>
+      <div class="hero-row"><div><h1>Cloud Monitoring</h1><p>Track service availability, understand response behavior, review infrastructure signals and document operational incidents.</p></div><span class="browser-pill"><i></i> Runs in your browser</span></div>
+    </section>
+
+    <section class="panel active" data-panel-view="overview">
+      <div class="intro">
+        <div class="eyebrow">CLOUD OPERATIONS WORKSPACE</div>
+        <h2>Make service health easier to understand.</h2>
+        <p>Use six focused utilities to check websites and API endpoints, measure response times, review infrastructure metrics, track incidents and prepare downloadable reports. Enter data manually or run browser-based checks where cross-origin access permits.</p>
+        <div class="chips"><span>Availability checks</span><span>Response timing</span><span>API health</span><span>Infrastructure metrics</span><span>Incident tracking</span><span>Downloadable reports</span></div>
+      </div>
+      <div class="section-heading"><div class="eyebrow">SIX MONITORING TOOLS</div><h2>Explore Cloud Monitoring</h2><p>Select a tool to start an assessment or review operational data.</p></div>
+      <div class="tool-grid">
+        <button class="tool-card" data-open="availability"><i class="fa-solid fa-globe"></i><small>SERVICE REACHABILITY</small><strong>Service Availability Monitor</strong><span>Check whether a website or service responds to a browser request.</span><b>Open monitor ↗</b></button>
+        <button class="tool-card" data-open="response"><i class="fa-solid fa-stopwatch"></i><small>LATENCY &amp; PERFORMANCE</small><strong>Response Time Analyzer</strong><span>Measure request duration and review response status and timing.</span><b>Open analyzer ↗</b></button>
+        <button class="tool-card" data-open="api"><i class="fa-solid fa-code"></i><small>ENDPOINT VALIDATION</small><strong>API Health Checker</strong><span>Send a GET or HEAD request and inspect the returned status and headers.</span><b>Open checker ↗</b></button>
+        <button class="tool-card" data-open="metrics"><i class="fa-solid fa-server"></i><small>RESOURCE OBSERVABILITY</small><strong>Infrastructure Metrics Analyzer</strong><span>Enter or import CPU, memory, storage and other operational metrics.</span><b>Open analyzer ↗</b></button>
+        <button class="tool-card" data-open="incidents"><i class="fa-solid fa-triangle-exclamation"></i><small>OPERATIONS &amp; RESPONSE</small><strong>Service Status &amp; Incident Tracker</strong><span>Record interruptions, severity, ownership and recovery notes.</span><b>Open tracker ↗</b></button>
+        <button class="tool-card" data-open="reports"><i class="fa-solid fa-file-lines"></i><small>REPORTING &amp; DECISIONS</small><strong>Cloud Monitoring Report Generator</strong><span>Combine saved checks, infrastructure metrics and incidents into an export.</span><b>Open reports ↗</b></button>
+      </div>
+      <div class="notice"><i class="fa-solid fa-circle-info"></i><span><strong>Monitoring scope:</strong> Browser checks are on-demand, not continuous background monitoring. Private infrastructure metrics must be entered/imported or connected through an authenticated provider API. Cross-origin restrictions may block website/API checks.</span></div>
+    </section>
+
+    <section class="panel" data-panel-view="availability">
+      <div class="tool-head"><div class="eyebrow">SERVICE REACHABILITY</div><h2>Service Availability Monitor</h2><p>Check whether a public website or service can be reached from this browser.</p><span class="free-pill">Free browser-based tool · No account required</span></div>
+      <form class="form-card" id="availabilityForm"><label>Website or service URL<input id="availabilityUrl" type="url" placeholder="https://example.com" required></label><label>Request method<select id="availabilityMethod"><option value="GET">GET</option><option value="HEAD">HEAD</option></select></label><button class="primary" type="submit"><i class="fa-solid fa-play"></i> Run availability check</button></form>
+      <div class="result-card" id="availabilityResult" aria-live="polite"><span class="empty">No availability check run yet.</span></div>
+    </section>
+
+    <section class="panel" data-panel-view="response">
+      <div class="tool-head"><div class="eyebrow">LATENCY &amp; PERFORMANCE</div><h2>Response Time Analyzer</h2><p>Run repeated requests and review observed duration. Results are measured from this browser.</p><span class="free-pill">Free browser-based tool · No account required</span></div>
+      <form class="form-card" id="responseForm"><label>Target URL<input id="responseUrl" type="url" placeholder="https://example.com" required></label><label>Number of samples<select id="responseSamples"><option>1</option><option selected>3</option><option>5</option></select></label><button class="primary" type="submit"><i class="fa-solid fa-stopwatch"></i> Measure response time</button></form>
+      <div class="result-card" id="responseResult" aria-live="polite"><span class="empty">No timing samples yet.</span></div>
+    </section>
+
+    <section class="panel" data-panel-view="api">
+      <div class="tool-head"><div class="eyebrow">ENDPOINT VALIDATION</div><h2>API Health Checker</h2><p>Inspect an API endpoint response using GET or HEAD. Use only endpoints you are authorized to test.</p><span class="free-pill">Free browser-based tool · No account required</span></div>
+      <form class="form-card" id="apiForm"><label>API endpoint URL<input id="apiUrl" type="url" placeholder="https://api.example.com/health" required></label><label>Method<select id="apiMethod"><option>GET</option><option>HEAD</option></select></label><button class="primary" type="submit"><i class="fa-solid fa-heart-pulse"></i> Check API health</button></form>
+      <div class="result-card" id="apiResult" aria-live="polite"><span class="empty">No API health check run yet.</span></div>
+    </section>
+
+    <section class="panel" data-panel-view="metrics">
+      <div class="tool-head"><div class="eyebrow">RESOURCE OBSERVABILITY</div><h2>Infrastructure Metrics Analyzer</h2><p>Enter a server snapshot or import a CSV containing CPU, memory and storage utilization.</p><span class="free-pill">Free browser-based tool · No account required</span></div>
+      <form class="form-card" id="metricsForm"><div class="field-grid"><label>Server / environment<input id="metricHost" placeholder="Production web server" required></label><label>CPU utilization (%)<input id="metricCpu" type="number" min="0" max="100" step="0.1" placeholder="45"></label><label>Memory utilization (%)<input id="metricMemory" type="number" min="0" max="100" step="0.1" placeholder="68"></label><label>Storage utilization (%)<input id="metricStorage" type="number" min="0" max="100" step="0.1" placeholder="72"></label><label>Network throughput (Mbps)<input id="metricNetwork" type="number" min="0" step="0.01" placeholder="120"></label><label>Observation note<input id="metricNote" placeholder="Optional context"></label></div><div class="form-actions"><button class="primary" type="submit">Analyze metrics</button><label class="file-button">Import CSV<input id="metricsCsv" type="file" accept=".csv,text/csv"></label></div></form>
+      <div class="result-card" id="metricsResult" aria-live="polite"><span class="empty">No infrastructure metrics added yet.</span></div>
+    </section>
+
+    <section class="panel" data-panel-view="incidents">
+      <div class="tool-head"><div class="eyebrow">OPERATIONS &amp; RESPONSE</div><h2>Service Status &amp; Incident Tracker</h2><p>Document operational interruptions, impact, severity, ownership and recovery.</p><span class="free-pill">Free browser-based tool · No account required</span></div>
+      <form class="form-card" id="incidentForm"><div class="field-grid"><label>Service name<input id="incidentService" placeholder="Customer API" required></label><label>Incident title<input id="incidentTitle" placeholder="Elevated error rate" required></label><label>Severity<select id="incidentSeverity"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select></label><label>Status<select id="incidentStatus"><option>Investigating</option><option>Identified</option><option>Monitoring</option><option>Resolved</option></select></label><label class="wide">Details / resolution notes<textarea id="incidentNotes" rows="3" placeholder="Describe impact, actions taken and recovery details"></textarea></label></div><button class="primary" type="submit">Save incident</button></form>
+      <div class="result-card" id="incidentResult" aria-live="polite"><span class="empty">No incidents recorded in this session.</span></div>
+    </section>
+
+    <section class="panel" data-panel-view="reports">
+      <div class="tool-head"><div class="eyebrow">REPORTING &amp; DECISIONS</div><h2>Cloud Monitoring Report Generator</h2><p>Review results collected in this workspace and export a monitoring summary.</p><span class="free-pill">Free browser-based tool · No account required</span></div>
+      <div class="report-summary" id="reportSummary"><span class="empty">Run a check or add monitoring data to build your report.</span></div>
+      <div class="export-row"><button class="primary" id="exportJson">Export JSON</button><button class="secondary" id="exportCsv">Export CSV</button><button class="secondary" id="printReport"><i class="fa-solid fa-file-pdf"></i> Print / Save PDF</button></div>
+      <p class="fine-print">Exports include data collected in this browser session. Sensitive information should not be entered into public endpoints or exported reports.</p>
+    </section>
+    <footer><span>© 2026 AutoCyber. Built for a smarter digital future.</span><a href="../index.html#cloud">Back to Cloud ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

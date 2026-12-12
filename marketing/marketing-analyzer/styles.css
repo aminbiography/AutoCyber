@@ -218,3 +218,417 @@
   }
   .mobile-tool.active i{color:#d2c4ff}
 }
+
+/* V70 — Consistent All Main Sections entry above the Marketing parent anchor. */
+.marketing-all-main-sections{width:100%;min-height:48px;display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid #494064;border-radius:11px;background:#302a46;color:#f0ebff;font:600 14px "DM Sans",sans-serif;text-align:left;cursor:pointer}
+.marketing-all-main-sections i:first-child{font-size:17px;color:#fff}
+.marketing-all-main-sections i:last-child{margin-left:auto;color:#c7b6ff;font-size:12px}
+.marketing-all-main-sections:hover{border-color:#8d79c5;background:#39304f}
+.marketing-mobile-main-sections{display:none}
+@media(min-width:681px){
+ .marketing-main-drawer{display:block;position:fixed;z-index:500;top:20px;bottom:20px;left:20px;width:min(310px,calc(100vw - 40px));padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px #0008;transform:translateX(-115%);transition:transform .2s;overflow:auto}
+ .marketing-main-drawer.is-open{transform:translateX(0)}
+ .marketing-drawer-backdrop{display:block;position:fixed;z-index:490;inset:0;background:#080710a8;opacity:0;visibility:hidden;pointer-events:none}
+ .marketing-drawer-backdrop.is-open{opacity:1;visibility:visible;pointer-events:auto}
+}
+@media(max-width:680px){
+ .marketing-mobile-main-sections{display:block;padding:10px 14px 0}
+ .sidebar .marketing-all-main-sections{display:none}
+}
+
+/* V71 — Main Sections drawer and collapsed sidebar button refinements. */
+@media(max-width:680px){
+  #marketingMainDrawer{display:block!important;position:fixed!important;z-index:600!important;top:76px!important;left:0!important;bottom:0!important;width:min(310px,86vw)!important;padding:18px!important;box-sizing:border-box!important;background:#1e1b2c!important;border-right:1px solid #39334e!important;transform:translateX(-105%)!important;transition:transform .2s ease!important;overflow-y:auto!important;box-shadow:12px 0 36px #0006!important}
+  #marketingMainDrawer.is-open{transform:translateX(0)!important}
+  #marketingMainDrawer .marketing-drawer-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:42px!important;margin:0 0 16px!important;color:#b8afd0!important;font-size:13px!important;font-weight:700!important}
+  #marketingMainDrawer .marketing-drawer-heading button{width:38px!important;height:38px!important;border:1px solid #494064!important;border-radius:50%!important;background:#292538!important;color:#eee9ff!important}
+  #marketingMainDrawer nav{display:grid!important;gap:7px!important}
+  #marketingMainDrawer nav a{display:flex!important;align-items:center!important;gap:12px!important;min-height:46px!important;padding:12px 13px!important;border:1px solid transparent!important;border-radius:11px!important;background:transparent!important;color:#d0c9e0!important;text-decoration:none!important;font-size:14px!important;font-weight:650!important}
+  #marketingMainDrawer nav a i{width:20px!important;color:#b9a9ff!important}
+  #marketingMainDrawer nav a:hover,#marketingMainDrawer nav a[href*="#marketing"]{background:#302a46!important;border-color:#51466f!important;color:#fff!important}
+  #marketingDrawerBackdrop{display:none;position:fixed!important;z-index:550!important;inset:76px 0 0!important;background:#080710a8!important}
+  #marketingDrawerBackdrop.is-open{display:block!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+}
+@media(min-width:681px){
+  .shell.collapsed .sidebar{overflow:visible!important}
+  .shell.collapsed .marketing-all-main-sections{position:relative;width:48px!important;min-width:48px!important;max-width:48px!important;height:48px!important;min-height:48px!important;padding:0!important;justify-content:center!important;gap:0!important;overflow:visible!important}
+  .shell.collapsed .marketing-all-main-sections span,.shell.collapsed .marketing-all-main-sections i:last-child{display:none!important}
+  .shell.collapsed .marketing-all-main-sections i:first-child{display:block!important;margin:0!important}
+  .shell.collapsed .marketing-all-main-sections::after{content:"All Main Sections";position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%) translateX(-4px);z-index:700;padding:8px 11px;border:1px solid #51466f;border-radius:9px;background:#292538;color:#f4f1ff;font:600 12px "DM Sans",sans-serif;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;box-shadow:0 8px 24px #0005;transition:opacity .15s ease,transform .15s ease,visibility .15s}
+  .shell.collapsed .marketing-all-main-sections:hover::after{opacity:1;visibility:visible;transform:translateY(-50%) translateX(0)}
+}
+
+/* V72 — deterministic Marketing main-menu overlay and mobile navigation rows. */
+@media(max-width:680px){
+  body #marketingMainDrawer.marketing-main-drawer{
+    display:block!important;position:fixed!important;z-index:700!important;
+    top:76px!important;right:auto!important;bottom:0!important;left:0!important;
+    width:min(310px,86vw)!important;height:auto!important;max-height:calc(100dvh - 76px)!important;
+    box-sizing:border-box!important;margin:0!important;padding:18px!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    background:#1e1b2c!important;border:0!important;border-right:1px solid #39334e!important;
+    border-radius:0!important;box-shadow:12px 0 36px #0007!important;
+    transform:translate3d(-105%,0,0)!important;visibility:hidden!important;pointer-events:none!important;
+  }
+  body #marketingMainDrawer.marketing-main-drawer.is-open{
+    transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important;
+  }
+  body #marketingMainDrawer .marketing-drawer-heading{
+    display:flex!important;position:static!important;align-items:center!important;justify-content:space-between!important;
+    min-height:42px!important;margin:0 0 16px!important;padding:0!important;
+    background:transparent!important;color:#b8afd0!important;font:700 13px/1.4 "DM Sans",sans-serif!important;
+  }
+  body #marketingMainDrawer .marketing-drawer-heading button{
+    display:grid!important;place-items:center!important;width:38px!important;height:38px!important;
+    padding:0!important;border:1px solid #494064!important;border-radius:50%!important;
+    background:#292538!important;color:#eee9ff!important;
+  }
+  body #marketingMainDrawer nav{
+    display:grid!important;position:static!important;gap:7px!important;width:100%!important;
+    margin:0!important;padding:0!important;background:transparent!important;
+  }
+  body #marketingMainDrawer nav a{
+    display:flex!important;position:static!important;align-items:center!important;gap:12px!important;
+    width:100%!important;min-height:46px!important;box-sizing:border-box!important;margin:0!important;
+    padding:12px 13px!important;border:1px solid transparent!important;border-radius:11px!important;
+    background:transparent!important;color:#d0c9e0!important;text-decoration:none!important;
+    font:650 14px/1.4 "DM Sans",sans-serif!important;
+  }
+  body #marketingMainDrawer nav a i{display:inline-block!important;flex:0 0 20px!important;width:20px!important;color:#b9a9ff!important}
+  body #marketingMainDrawer nav a span{display:inline!important;white-space:normal!important}
+  body #marketingMainDrawer nav a:hover,
+  body #marketingMainDrawer nav a[href*="#marketing"]{
+    background:#302a46!important;border-color:#51466f!important;color:#fff!important;
+  }
+  body #marketingDrawerBackdrop{
+    display:block!important;position:fixed!important;z-index:650!important;inset:76px 0 0!important;
+    background:#080710a8!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+  }
+  body #marketingDrawerBackdrop.is-open{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+}
+
+
+/* V73 — isolated, rebuilt mobile All Main Sections drawer. */
+@media(max-width:680px){
+  body .ac-sections-backdrop{display:block!important;position:fixed!important;inset:0!important;z-index:9900!important;margin:0!important;padding:0!important;background:rgba(8,7,16,.72)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .18s ease,visibility .18s ease!important}
+  body .ac-sections-backdrop.open,body .ac-sections-backdrop.is-open{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+  body aside.ac-sections-drawer{display:flex!important;flex-direction:column!important;position:fixed!important;inset:12px auto 12px 12px!important;width:min(320px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;height:auto!important;max-height:none!important;box-sizing:border-box!important;margin:0!important;padding:18px!important;overflow-x:hidden!important;overflow-y:auto!important;background:#201d30!important;color:#f3efff!important;border:1px solid #51466f!important;border-radius:18px!important;box-shadow:0 24px 70px rgba(0,0,0,.55)!important;transform:translate3d(calc(-100% - 24px),0,0)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:transform .2s ease,opacity .2s ease,visibility .2s ease!important}
+  body aside.ac-sections-drawer.open,body aside.ac-sections-drawer.is-open{transform:translate3d(0,0,0)!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+  body aside.ac-sections-drawer .drawer-title,body aside.ac-sections-drawer .marketing-drawer-heading{display:flex!important;position:static!important;flex:0 0 auto!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-height:42px!important;margin:0 0 16px!important;padding:0!important;background:transparent!important;color:#d9d0f2!important;font:700 14px/1.4 "DM Sans",sans-serif!important}
+  body aside.ac-sections-drawer .drawer-title button,body aside.ac-sections-drawer .marketing-drawer-heading button{display:grid!important;place-items:center!important;flex:0 0 38px!important;width:38px!important;height:38px!important;margin:0!important;padding:0!important;border:1px solid #51466f!important;border-radius:11px!important;background:#302a46!important;color:#fff!important}
+  body aside.ac-sections-drawer nav{display:grid!important;position:static!important;grid-template-columns:1fr!important;align-content:start!important;gap:7px!important;width:100%!important;margin:0!important;padding:0!important;background:transparent!important}
+  body aside.ac-sections-drawer nav a{display:flex!important;position:static!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;width:100%!important;min-width:0!important;min-height:48px!important;box-sizing:border-box!important;margin:0!important;padding:12px 13px!important;border:1px solid transparent!important;border-radius:11px!important;background:transparent!important;color:#ded8ed!important;font:600 14px/1.35 "DM Sans",sans-serif!important;text-align:left!important;text-decoration:none!important;white-space:normal!important}
+  body aside.ac-sections-drawer nav a i{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 21px!important;width:21px!important;margin:0!important;color:#b9a9ff!important;font-size:16px!important}
+  body aside.ac-sections-drawer nav a span{display:inline!important;flex:1 1 auto!important;min-width:0!important;color:inherit!important;font:inherit!important;white-space:normal!important}
+  body aside.ac-sections-drawer nav a.current,body aside.ac-sections-drawer nav a:hover{background:#302a46!important;border-color:#695b91!important;color:#fff!important}
+}
+
+
+/* V74 — Global drawer visibility contract: hidden by default at every viewport size. */
+.ac-sections-backdrop{
+  display:block!important;position:fixed!important;inset:0!important;z-index:9900!important;
+  margin:0!important;padding:0!important;background:rgba(8,7,16,.72)!important;
+  opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+}
+.ac-sections-backdrop.open,.ac-sections-backdrop.is-open{
+  opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+}
+aside.ac-sections-drawer{
+  display:flex!important;flex-direction:column!important;position:fixed!important;
+  top:16px!important;left:16px!important;right:auto!important;bottom:16px!important;
+  width:min(340px,calc(100vw - 32px))!important;max-width:calc(100vw - 32px)!important;
+  height:auto!important;max-height:none!important;box-sizing:border-box!important;
+  margin:0!important;padding:20px!important;overflow-x:hidden!important;overflow-y:auto!important;
+  background:#201d30!important;color:#f3efff!important;border:1px solid #51466f!important;
+  border-radius:18px!important;box-shadow:0 24px 70px rgba(0,0,0,.55)!important;
+  transform:translate3d(calc(-100% - 24px),0,0)!important;
+  opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+  transition:transform .2s ease,opacity .2s ease,visibility .2s ease!important;
+}
+aside.ac-sections-drawer.open,aside.ac-sections-drawer.is-open{
+  transform:translate3d(0,0,0)!important;opacity:1!important;
+  visibility:visible!important;pointer-events:auto!important;
+}
+aside.ac-sections-drawer .drawer-title,
+aside.ac-sections-drawer .marketing-drawer-heading{
+  display:flex!important;position:static!important;flex:0 0 auto!important;
+  align-items:center!important;justify-content:space-between!important;width:100%!important;
+  min-height:42px!important;margin:0 0 16px!important;padding:0!important;
+  background:transparent!important;color:#d9d0f2!important;
+  font:700 14px/1.4 "DM Sans",sans-serif!important;
+}
+aside.ac-sections-drawer .drawer-title button,
+aside.ac-sections-drawer .marketing-drawer-heading button{
+  display:grid!important;place-items:center!important;flex:0 0 38px!important;
+  width:38px!important;height:38px!important;margin:0!important;padding:0!important;
+  border:1px solid #51466f!important;border-radius:11px!important;
+  background:#302a46!important;color:#fff!important;cursor:pointer!important;
+}
+aside.ac-sections-drawer nav{
+  display:grid!important;position:static!important;grid-template-columns:1fr!important;
+  align-content:start!important;gap:7px!important;width:100%!important;
+  margin:0!important;padding:0!important;background:transparent!important;
+}
+aside.ac-sections-drawer nav a{
+  display:flex!important;position:static!important;flex-direction:row!important;
+  align-items:center!important;justify-content:flex-start!important;gap:12px!important;
+  width:100%!important;min-width:0!important;min-height:48px!important;box-sizing:border-box!important;
+  margin:0!important;padding:12px 13px!important;border:1px solid transparent!important;
+  border-radius:11px!important;background:transparent!important;color:#ded8ed!important;
+  font:600 14px/1.35 "DM Sans",sans-serif!important;text-align:left!important;
+  text-decoration:none!important;white-space:normal!important;
+}
+aside.ac-sections-drawer nav a i{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 21px!important;width:21px!important;margin:0!important;color:#b9a9ff!important;font-size:16px!important;
+}
+aside.ac-sections-drawer nav a span{
+  display:inline!important;flex:1 1 auto!important;min-width:0!important;
+  color:inherit!important;font:inherit!important;white-space:normal!important;
+}
+aside.ac-sections-drawer nav a.current,
+aside.ac-sections-drawer nav a:hover{
+  background:#302a46!important;border-color:#695b91!important;color:#fff!important;
+}
+@media(max-width:680px){
+  aside.ac-sections-drawer{top:12px!important;left:12px!important;bottom:12px!important;width:min(320px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;padding:18px!important}
+}
+
+
+/* V75 — keep the menu panel above its dimming backdrop on desktop and mobile. */
+.ac-sections-backdrop,
+#drawerBackdrop,
+#marketingDrawerBackdrop{
+  z-index:9900!important;
+}
+aside.ac-sections-drawer,
+#mainDrawer,
+#marketingMainDrawer{
+  z-index:9910!important;
+  isolation:isolate!important;
+  background:#201d30!important;
+  color:#f3efff!important;
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+aside.ac-sections-drawer.open,
+aside.ac-sections-drawer.is-open,
+#mainDrawer.open,
+#marketingMainDrawer.is-open{
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+}
+aside.ac-sections-drawer .drawer-title,
+aside.ac-sections-drawer .marketing-drawer-heading,
+aside.ac-sections-drawer nav,
+aside.ac-sections-drawer nav a,
+aside.ac-sections-drawer nav a span,
+aside.ac-sections-drawer nav a i{
+  opacity:1!important;
+}
+
+
+/* V76 — desktop main-section navigation sits beside the section sidebar.
+   Mobile keeps its existing overlay drawer and backdrop behavior. */
+@media (min-width:681px){
+  .ac-sections-backdrop,
+  #drawerBackdrop,
+  #marketingDrawerBackdrop{
+    display:none!important;
+    opacity:0!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+  }
+  aside.ac-sections-drawer,
+  #mainDrawer,
+  #marketingMainDrawer{
+    position:fixed!important;
+    top:0!important;left:0!important;right:auto!important;bottom:0!important;
+    width:280px!important;max-width:280px!important;height:100vh!important;
+    max-height:100vh!important;box-sizing:border-box!important;
+    border-radius:0!important;border:0!important;border-right:1px solid #39334e!important;
+    box-shadow:12px 0 32px rgba(0,0,0,.16)!important;
+    transform:translate3d(-102%,0,0)!important;
+    transition:transform .24s ease,opacity .2s ease!important;
+    opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+    z-index:9910!important;
+  }
+  aside.ac-sections-drawer.open,
+  aside.ac-sections-drawer.is-open,
+  #mainDrawer.open,
+  #marketingMainDrawer.is-open{
+    transform:translate3d(0,0,0)!important;
+    opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+  }
+  body.ac-main-sections-open .shell{
+    margin-left:280px!important;
+    width:calc(100% - 280px)!important;
+    transition:margin-left .24s ease,width .24s ease!important;
+  }
+}
+
+
+/* V77 — standard AutoCyber menu: anchored beside the persistent local sidebar.
+   The main menu overlays only the workspace; it never creates another column. */
+@media(min-width:681px){
+  body.ac-main-sections-open .shell{
+    margin-left:0!important;width:auto!important;
+  }
+  aside.ac-sections-drawer,
+  #mainDrawer,
+  #marketingMainDrawer{
+    position:fixed!important;
+    top:0!important;right:auto!important;bottom:0!important;
+    height:100vh!important;max-height:100vh!important;
+    box-sizing:border-box!important;
+    border-radius:0 16px 16px 0!important;
+    border:1px solid #51466f!important;
+    box-shadow:18px 0 45px rgba(0,0,0,.34)!important;
+    z-index:9910!important;
+    transform:translate3d(-105%,0,0)!important;
+    opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+    transition:transform .24s ease,opacity .2s ease,visibility .2s ease!important;
+  }
+  #mainDrawer{left:292px!important;width:min(330px,calc(100vw - 292px))!important;max-width:calc(100vw - 292px)!important}
+  #marketingMainDrawer{left:276px!important;width:min(330px,calc(100vw - 276px))!important;max-width:calc(100vw - 276px)!important}
+  aside.ac-sections-drawer.open,
+  aside.ac-sections-drawer.is-open,
+  #mainDrawer.open,
+  #marketingMainDrawer.is-open{
+    transform:translate3d(0,0,0)!important;
+    opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+  }
+  #drawerBackdrop{left:292px!important;right:0!important;top:0!important;bottom:0!important;z-index:9900!important}
+  #marketingDrawerBackdrop{left:276px!important;right:0!important;top:0!important;bottom:0!important;z-index:9900!important}
+}
+@media(max-width:900px) and (min-width:681px){
+  #mainDrawer{left:260px!important;width:min(330px,calc(100vw - 260px))!important;max-width:calc(100vw - 260px)!important}
+  #drawerBackdrop{left:260px!important}
+  #marketingMainDrawer{left:276px!important;width:min(330px,calc(100vw - 276px))!important;max-width:calc(100vw - 276px)!important}
+  #marketingDrawerBackdrop{left:276px!important}
+}
+
+/* V78 — match the established Web/Security Main Menu panel and collapsed tooltips. */
+@media(min-width:681px){
+  body #marketingMainDrawer.ac-sections-drawer{
+    position:fixed!important;top:16px!important;bottom:auto!important;
+    left:var(--ac-local-sidebar-width,276px)!important;right:auto!important;
+    width:max-content!important;min-width:230px!important;max-width:min(360px,calc(100vw - var(--ac-local-sidebar-width,276px) - 24px))!important;
+    height:max-content!important;max-height:calc(100dvh - 32px)!important;
+    padding:16px 18px!important;overflow-x:auto!important;overflow-y:auto!important;
+    border:1px solid #494064!important;border-radius:0 14px 14px 0!important;
+    box-shadow:18px 0 45px #0007!important;transform:translate3d(calc(-100% - 16px),0,0)!important;
+    z-index:9910!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+  }
+  body #marketingMainDrawer.ac-sections-drawer.is-open{transform:translate3d(0,0,0)!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+  body #marketingMainDrawer .marketing-drawer-heading{width:max-content!important;min-width:100%!important;white-space:nowrap!important;margin:0 0 18px!important}
+  body #marketingMainDrawer nav{width:max-content!important;min-width:100%!important;gap:7px!important}
+  body #marketingMainDrawer nav a{width:max-content!important;min-width:100%!important;white-space:nowrap!important}
+  body #marketingDrawerBackdrop{display:block!important;position:fixed!important;inset:0 0 0 var(--ac-local-sidebar-width,276px)!important;z-index:9900!important;background:rgba(8,7,16,.58)!important;backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+  body #marketingDrawerBackdrop.is-open{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+  .shell.collapsed .brand,.shell.collapsed .parent-link,.shell.collapsed .nav-item,.shell.collapsed .marketing-all-main-sections{position:relative}
+  .shell.collapsed .brand::after,.shell.collapsed .parent-link::after,.shell.collapsed .nav-item::after,.shell.collapsed .marketing-all-main-sections::after{
+    content:attr(data-tooltip);position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%) translateX(-4px);
+    z-index:300;padding:8px 11px;border:1px solid #51466f;border-radius:9px;background:#292538;color:#f4f1ff;
+    font:600 12px/1.2 "DM Sans",sans-serif;letter-spacing:0;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;
+    box-shadow:0 8px 24px #0005;transition:opacity .15s ease,transform .15s ease,visibility .15s;
+  }
+  .shell.collapsed .brand:hover::after,.shell.collapsed .parent-link:hover::after,.shell.collapsed .nav-item:hover::after,.shell.collapsed .marketing-all-main-sections:hover::after{opacity:1;visibility:visible;transform:translateY(-50%) translateX(0)}
+}
+@media(max-width:900px) and (min-width:681px){body #marketingMainDrawer.ac-sections-drawer{max-width:calc(100vw - var(--ac-local-sidebar-width,276px) - 24px)!important}}
+
+
+/* V79 — compact Web/Security-style Main Menu panel and double-chevron close control. */
+@media (min-width:681px){
+  body aside.ac-sections-drawer#mainDrawer,
+  body aside.ac-sections-drawer#marketingMainDrawer{
+    position:fixed!important;
+    top:16px!important;bottom:auto!important;
+    left:var(--ac-local-sidebar-width,292px)!important;right:auto!important;
+    width:max-content!important;min-width:265px!important;
+    max-width:min(330px,calc(100vw - var(--ac-local-sidebar-width,292px) - 16px))!important;
+    height:max-content!important;max-height:calc(100dvh - 32px)!important;
+    box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;
+    padding:16px 18px!important;
+    border:1px solid #494064!important;border-radius:0 14px 14px 0!important;
+    background:#201d30!important;box-shadow:18px 0 45px #0007!important;
+    transform:translate3d(calc(-100% - 16px),0,0)!important;
+    opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+    transition:transform .24s ease,opacity .18s ease,visibility .24s ease!important;
+    z-index:9910!important;
+  }
+  body aside.ac-sections-drawer#mainDrawer.open,
+  body aside.ac-sections-drawer#marketingMainDrawer.is-open{
+    transform:translate3d(0,0,0)!important;opacity:1!important;
+    visibility:visible!important;pointer-events:auto!important;
+  }
+  body aside.ac-sections-drawer#mainDrawer .drawer-title,
+  body aside.ac-sections-drawer#marketingMainDrawer .marketing-drawer-heading{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    gap:18px!important;width:100%!important;min-width:0!important;
+    margin:0 0 18px!important;padding:0!important;white-space:nowrap!important;
+    color:#f0ebff!important;font-size:14px!important;line-height:1.4!important;
+  }
+  body aside.ac-sections-drawer#mainDrawer .drawer-title button,
+  body aside.ac-sections-drawer#marketingMainDrawer .marketing-drawer-heading button{
+    display:grid!important;place-items:center!important;flex:0 0 38px!important;
+    width:38px!important;height:38px!important;padding:0!important;
+    border:1px solid #494064!important;border-radius:10px!important;
+    background:#302a46!important;color:#eee9ff!important;cursor:pointer!important;
+    transition:background .15s ease,border-color .15s ease,transform .24s ease!important;
+  }
+  body aside.ac-sections-drawer#mainDrawer .drawer-title button:hover,
+  body aside.ac-sections-drawer#marketingMainDrawer .marketing-drawer-heading button:hover{
+    background:#393052!important;border-color:#8d79c5!important;
+  }
+  body aside.ac-sections-drawer#mainDrawer nav,
+  body aside.ac-sections-drawer#marketingMainDrawer nav{
+    display:grid!important;width:100%!important;min-width:0!important;gap:7px!important;
+    margin:0!important;padding:0!important;
+  }
+  body aside.ac-sections-drawer#mainDrawer nav a,
+  body aside.ac-sections-drawer#marketingMainDrawer nav a{
+    display:flex!important;align-items:center!important;gap:13px!important;
+    width:100%!important;min-width:0!important;min-height:44px!important;
+    box-sizing:border-box!important;padding:11px 12px!important;
+    white-space:nowrap!important;border:1px solid transparent!important;
+    border-radius:11px!important;background:transparent!important;
+    color:#d7d0e9!important;text-decoration:none!important;
+    font:650 14px/1.35 "DM Sans",sans-serif!important;
+  }
+  body aside.ac-sections-drawer#mainDrawer nav a i,
+  body aside.ac-sections-drawer#marketingMainDrawer nav a i{
+    display:inline-block!important;flex:0 0 20px!important;width:20px!important;
+    color:#b9a9ff!important;text-align:center!important;
+  }
+  body aside.ac-sections-drawer#mainDrawer nav a:hover,
+  body aside.ac-sections-drawer#mainDrawer nav a.current,
+  body aside.ac-sections-drawer#marketingMainDrawer nav a:hover,
+  body aside.ac-sections-drawer#marketingMainDrawer nav a[href*="#marketing"]{
+    background:#302a46!important;border-color:#51466f!important;color:#fff!important;
+  }
+  body #drawerBackdrop,body #marketingDrawerBackdrop{
+    position:fixed!important;top:0!important;right:0!important;bottom:0!important;
+    left:var(--ac-local-sidebar-width,292px)!important;
+    z-index:9900!important;background:rgba(8,7,16,.58)!important;
+    backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important;
+    opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+    transition:opacity .18s ease,visibility .18s ease!important;
+  }
+  body #drawerBackdrop.open,body #marketingDrawerBackdrop.is-open{
+    opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  body aside.ac-sections-drawer#mainDrawer,body aside.ac-sections-drawer#marketingMainDrawer,
+  body aside.ac-sections-drawer button,body #drawerBackdrop,body #marketingDrawerBackdrop{transition:none!important}
+}
+
+
+/* V80 — Mobile uses the persistent header hamburger as the only main-menu entry.
+   Keep the desktop sidebar entry; remove only the redundant mobile row. */
+@media (max-width: 680px) {
+  .marketing-mobile-main-sections { display: none !important; }
+}
