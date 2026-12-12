@@ -1685,3 +1685,70 @@ body.sidebar-collapsed .nav a { justify-content: center; padding-inline: 0; }
 #page-security .security-features{margin-top:-7px;color:var(--muted,#aaa2b8);font-size:11px;line-height:1.6}
 #page-security .security-disclaimer{max-width:850px;margin:28px 0 0;padding:15px 17px;border:1px solid var(--line,#ffffff18);border-radius:10px;color:var(--muted,#aaa2b8);font-size:12px;line-height:1.7;background:#ffffff04}
 #page-security .card a{display:inline-flex;align-items:center;gap:6px}
+
+
+/* AutoCyber V22 — consistent cube brand and sidebar collapse control */
+.brand{text-decoration:none!important}
+.brand-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,rgba(167,139,250,.22),rgba(99,102,241,.12));border:1px solid rgba(167,139,250,.30);color:#c4b5fd}
+.brand-icon i{font-size:19px}
+.brand-name{font-weight:800;letter-spacing:-.45px;text-decoration:none!important}
+.sidebar-collapse{width:38px!important;height:38px!important;min-width:38px;border-radius:11px!important;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.sidebar-collapse:hover{background:rgba(167,139,250,.14)!important;border-color:rgba(167,139,250,.48)!important;color:#ddd6fe!important;transform:translateY(-1px)}
+
+
+/* V41 — Shared collapsed-sidebar tooltip treatment.
+   Tooltips are hover/focus accessible, remain inside the viewport and do not
+   alter the expanded sidebar layout or the mobile navigation presentation. */
+@media (min-width: 681px) and (hover: hover) {
+  body.sidebar-collapsed #site-sidebar [data-tooltip],
+  .app.sidebar-collapsed #toolkitSidebar [data-tooltip],
+  .app.sidebar-collapsed #securitySidebar [data-tooltip],
+  .ac-shell.ac-sidebar-collapsed #acSecuritySidebar [data-tooltip] {
+    position: relative !important;
+    overflow: visible !important;
+  }
+
+  body.sidebar-collapsed #site-sidebar [data-tooltip]::after,
+  .app.sidebar-collapsed #toolkitSidebar [data-tooltip]::after,
+  .app.sidebar-collapsed #securitySidebar [data-tooltip]::after,
+  .ac-shell.ac-sidebar-collapsed #acSecuritySidebar [data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: calc(100% + 12px);
+    top: 50%;
+    transform: translate(4px,-50%);
+    z-index: 9999;
+    display: block;
+    width: max-content;
+    max-width: min(280px, calc(100vw - 110px));
+    padding: 9px 12px;
+    border: 1px solid rgba(190,164,255,.34);
+    border-radius: 9px;
+    background: #211c32;
+    color: #f4efff;
+    box-shadow: 0 10px 28px rgba(0,0,0,.38);
+    font: 600 12px/1.4 "DM Sans",sans-serif;
+    letter-spacing: .1px;
+    white-space: normal;
+    text-align: left;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .14s ease, transform .14s ease, visibility .14s ease;
+  }
+
+  body.sidebar-collapsed #site-sidebar [data-tooltip]:hover::after,
+  body.sidebar-collapsed #site-sidebar [data-tooltip]:focus-visible::after,
+  .app.sidebar-collapsed #toolkitSidebar [data-tooltip]:hover::after,
+  .app.sidebar-collapsed #toolkitSidebar [data-tooltip]:focus-visible::after,
+  .app.sidebar-collapsed #securitySidebar [data-tooltip]:hover::after,
+  .app.sidebar-collapsed #securitySidebar [data-tooltip]:focus-visible::after,
+  .ac-shell.ac-sidebar-collapsed #acSecuritySidebar [data-tooltip]:hover::after,
+  .ac-shell.ac-sidebar-collapsed #acSecuritySidebar [data-tooltip]:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0,-50%);
+  }
+}
+
+/* Native title fallback remains available on touch devices and when hover is absent. */

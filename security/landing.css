@@ -1,0 +1,105 @@
+/* Security category layout: use the same global section, card and footer styles as Cloud. */
+.security-section {
+  padding-top: 100px;
+  padding-bottom: 90px;
+}
+.security-section .section-head {
+  max-width: 700px;
+  margin-bottom: 42px;
+}
+.security-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.security-cards .card {
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+}
+.security-cards .card p {
+  min-height: 75px;
+}
+.security-cards .card > a,
+.security-cards .card > .service-status {
+  margin-top: auto;
+}
+.security-cards .card > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #c5aaff;
+  font-size: 10px;
+  font-weight: 700;
+}
+.security-cards .card > a:hover {
+  color: #e1d4ff;
+}
+@media (max-width: 1050px) {
+  .security-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .security-cards .card:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .security-section { padding-top: 60px; padding-bottom: 55px; }
+  .security-cards { grid-template-columns: 1fr; }
+  .security-cards .card:first-child { grid-column: auto; }
+  .security-cards .card { min-height: 220px; }
+  .security-cards .card p { min-height: 0; }
+  .footer { flex-wrap: wrap; }
+}
+
+
+/* V41 — Shared collapsed-sidebar tooltip treatment.
+   Tooltips are hover/focus accessible, remain inside the viewport and do not
+   alter the expanded sidebar layout or the mobile navigation presentation. */
+@media (min-width: 681px) and (hover: hover) {
+  body.sidebar-collapsed #site-sidebar [data-tooltip],
+  .app.sidebar-collapsed #toolkitSidebar [data-tooltip],
+  .app.sidebar-collapsed #securitySidebar [data-tooltip],
+  .ac-shell.ac-sidebar-collapsed #acSecuritySidebar [data-tooltip] {
+    position: relative !important;
+    overflow: visible !important;
+  }
+
+  body.sidebar-collapsed #site-sidebar [data-tooltip]::after,
+  .app.sidebar-collapsed #toolkitSidebar [data-tooltip]::after,
+  .app.sidebar-collapsed #securitySidebar [data-tooltip]::after,
+  .ac-shell.ac-sidebar-collapsed #acSecuritySidebar [data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: calc(100% + 12px);
+    top: 50%;
+    transform: translate(4px,-50%);
+    z-index: 9999;
+    display: block;
+    width: max-content;
+    max-width: min(280px, calc(100vw - 110px));
+    padding: 9px 12px;
+    border: 1px solid rgba(190,164,255,.34);
+    border-radius: 9px;
+    background: #211c32;
+    color: #f4efff;
+    box-shadow: 0 10px 28px rgba(0,0,0,.38);
+    font: 600 12px/1.4 "DM Sans",sans-serif;
+    letter-spacing: .1px;
+    white-space: normal;
+    text-align: left;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .14s ease, transform .14s ease, visibility .14s ease;
+  }
+
+  body.sidebar-collapsed #site-sidebar [data-tooltip]:hover::after,
+  body.sidebar-collapsed #site-sidebar [data-tooltip]:focus-visible::after,
+  .app.sidebar-collapsed #toolkitSidebar [data-tooltip]:hover::after,
+  .app.sidebar-collapsed #toolkitSidebar [data-tooltip]:focus-visible::after,
+  .app.sidebar-collapsed #securitySidebar [data-tooltip]:hover::after,
+  .app.sidebar-collapsed #securitySidebar [data-tooltip]:focus-visible::after,
+  .ac-shell.ac-sidebar-collapsed #acSecuritySidebar [data-tooltip]:hover::after,
+  .ac-shell.ac-sidebar-collapsed #acSecuritySidebar [data-tooltip]:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0,-50%);
+  }
+}
+
+/* Native title fallback remains available on touch devices and when hover is absent. */

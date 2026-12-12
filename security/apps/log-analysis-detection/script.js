@@ -1123,5 +1123,106 @@
 /* Migrated inline script block 5. */
 (()=>{const b=document.getElementById('acMobileMenu'),d=document.getElementById('acMainDrawer'),o=document.getElementById('acDrawerBackdrop'),c=document.getElementById('acDrawerClose');if(!b||!d||!o)return;const close=()=>{d.classList.remove('is-open');document.body.classList.remove('ac-menu-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open main menu');b.innerHTML='<i class="fa-solid fa-bars" aria-hidden="true"></i>';};b.setAttribute('aria-controls','acMainDrawer');b.addEventListener('click',()=>{const open=!d.classList.contains('is-open');d.classList.toggle('is-open',open);document.body.classList.toggle('ac-menu-open',open);b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close main menu':'Open main menu');b.innerHTML=`<i class="fa-solid ${open?'fa-xmark':'fa-bars'}" aria-hidden="true"></i>`;});o.addEventListener('click',close);c?.addEventListener('click',close);d.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});})();
 
-/* Migrated inline script block 6. */
-document.getElementById('acGlobalMenu')?.addEventListener('click',()=>document.getElementById('acMobileMenu')?.click());
+/* V38 — one drawer controller for both the global mobile hamburger
+   and the desktop sidebar's "All Main Sections" control. */
+(()=>{
+  const drawer=document.getElementById('acMainDrawer');
+  const backdrop=document.getElementById('acDrawerBackdrop');
+  const closeButton=document.getElementById('acDrawerClose');
+  const triggers=[
+    document.getElementById('acGlobalMenu'),
+    document.getElementById('acSidebarGlobalMenu')
+  ].filter(Boolean);
+  if(!drawer||!backdrop||!triggers.length)return;
+
+  const setOpen=(open)=>{
+    drawer.classList.toggle('is-open',open);
+    document.body.classList.toggle('ac-menu-open',open);
+    triggers.forEach(button=>{
+      button.setAttribute('aria-expanded',String(open));
+      button.setAttribute('aria-label',open?'Close main menu':'Open main menu');
+      if(button.id==='acGlobalMenu'){
+        button.innerHTML=`<i class="fa-solid ${open?'fa-xmark':'fa-bars'}" aria-hidden="true"></i>`;
+      }
+    });
+  };
+  triggers.forEach(button=>button.addEventListener('click',()=>{
+    setOpen(!drawer.classList.contains('is-open'));
+  }));
+  backdrop.addEventListener('click',()=>setOpen(false));
+  closeButton?.addEventListener('click',()=>setOpen(false));
+  drawer.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setOpen(false)));
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape')setOpen(false);
+  });
+})();
+
+
+/* Version 20: measure the actual Security sidebar edge before showing the
+   global drawer, and keep the offset synchronized when the sidebar changes. */
+(()=> {
+  const sidebar = document.getElementById('acSecuritySidebar');
+  const drawer = document.getElementById('acMainDrawer');
+  const backdrop = document.getElementById('acDrawerBackdrop');
+  const trigger = document.getElementById('acSidebarGlobalMenu');
+  if (!sidebar || !drawer || !backdrop) return;
+
+  const syncGlobalDrawerOffset = () => {
+    if (window.matchMedia('(max-width: 680px)').matches) {
+      document.documentElement.style.setProperty('--ac-global-menu-left', '0px');
+      return;
+    }
+    const edge = Math.max(0, Math.round(sidebar.getBoundingClientRect().right));
+    document.documentElement.style.setProperty('--ac-global-menu-left', `${edge}px`);
+  };
+
+  syncGlobalDrawerOffset();
+  window.addEventListener('resize', syncGlobalDrawerOffset, { passive: true });
+  window.addEventListener('orientationchange', syncGlobalDrawerOffset, { passive: true });
+
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(syncGlobalDrawerOffset);
+    observer.observe(sidebar);
+  }
+
+  trigger?.addEventListener('click', syncGlobalDrawerOffset);
+  document.getElementById('acMobileMenu')?.addEventListener('click', syncGlobalDrawerOffset);
+  document.getElementById('acSidebarToggle')?.addEventListener('click', () => {
+    requestAnimationFrame(syncGlobalDrawerOffset);
+    setTimeout(syncGlobalDrawerOffset, 240);
+  });
+})();
+
+/* Version 21: synchronize drawer placement with the real sidebar width.
+   The hamburger trigger and All Main Sections trigger share the same drawer. */
+(()=> {
+  const sidebar = document.getElementById('acSecuritySidebar');
+  const shell = document.querySelector('.ac-shell');
+  const drawer = document.getElementById('acMainDrawer');
+  const backdrop = document.getElementById('acDrawerBackdrop');
+  if (!sidebar || !shell || !drawer || !backdrop) return;
+
+  const syncEdge = () => {
+    if (window.matchMedia('(max-width: 680px)').matches) {
+      document.documentElement.style.setProperty('--ac-local-sidebar-edge', '0px');
+      return;
+    }
+    const width = Math.round(sidebar.getBoundingClientRect().width);
+    document.documentElement.style.setProperty('--ac-local-sidebar-edge', `${width}px`);
+  };
+
+  syncEdge();
+  window.addEventListener('resize', syncEdge, { passive: true });
+  window.addEventListener('orientationchange', syncEdge, { passive: true });
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(syncEdge);
+    observer.observe(sidebar);
+    observer.observe(shell);
+  }
+  document.getElementById('acSidebarToggle')?.addEventListener('click', () => {
+    requestAnimationFrame(syncEdge);
+    setTimeout(syncEdge, 260);
+  });
+  document.getElementById('acSidebarGlobalMenu')?.addEventListener('click', syncEdge);
+  document.querySelector('.ac-global-menu')?.addEventListener('click', syncEdge);
+})();

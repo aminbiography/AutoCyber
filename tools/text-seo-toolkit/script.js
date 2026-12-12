@@ -3,7 +3,52 @@
  * Client-side controller. Text processing stays in the browser.
  */
 (() => {
-  (()=>{const b=document.getElementById('suiteMenuButton'),d=document.getElementById('suiteMainDrawer'),o=document.getElementById('suiteDrawerBackdrop'),c=document.getElementById('suiteDrawerClose');if(!b||!d||!o)return;const close=()=>{d.classList.remove('is-open');document.body.classList.remove('suite-menu-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open main menu');b.innerHTML='<i class="fa-solid fa-bars" aria-hidden="true"></i>';};b.setAttribute('aria-controls','suiteMainDrawer');b.addEventListener('click',()=>{const open=!d.classList.contains('is-open');d.classList.toggle('is-open',open);document.body.classList.toggle('suite-menu-open',open);b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close main menu':'Open main menu');b.innerHTML=`<i class="fa-solid ${open?'fa-xmark':'fa-bars'}" aria-hidden="true"></i>`;});o.addEventListener('click',close);c?.addEventListener('click',close);d.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});})();
+  (() => {
+    const drawer = document.getElementById('suiteMainDrawer');
+    const backdrop = document.getElementById('suiteDrawerBackdrop');
+    const closeButton = document.getElementById('suiteDrawerClose');
+    const triggers = [
+      document.getElementById('suiteMenuButton'),
+      document.getElementById('acGlobalMenu')
+    ].filter(Boolean);
+    if (!drawer || !backdrop || !triggers.length) return;
+
+    const setOpen = (open) => {
+      drawer.classList.toggle('is-open', open);
+      document.body.classList.toggle('suite-menu-open', open);
+      triggers.forEach((trigger) => {
+        trigger.setAttribute('aria-expanded', String(open));
+        const label = open ? 'Close main sections' : 'Open main sections';
+        trigger.setAttribute('aria-label', label);
+        if (trigger.id === 'acGlobalMenu') {
+          trigger.innerHTML = `<i class="fa-solid ${open ? 'fa-xmark' : 'fa-bars'}" aria-hidden="true"></i>`;
+        }
+      });
+    };
+
+    triggers.forEach((trigger) => trigger.addEventListener('click', () => {
+      setOpen(!drawer.classList.contains('is-open'));
+    }));
+    backdrop.addEventListener('click', () => setOpen(false));
+    closeButton?.addEventListener('click', () => setOpen(false));
+    drawer.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    });
+  })();
+
+  // Close the global section drawer after a navigation selection.
+  function closeDrawer(){
+    const drawer=document.getElementById('suiteMainDrawer');
+    const triggers=[document.getElementById('suiteMenuButton'),document.getElementById('acGlobalMenu')].filter(Boolean);
+    drawer?.classList.remove('is-open');
+    document.body.classList.remove('suite-menu-open');
+    triggers.forEach(trigger=>{
+      trigger.setAttribute('aria-expanded','false');
+      trigger.setAttribute('aria-label','Open main sections');
+      if(trigger.id==='acGlobalMenu') trigger.innerHTML='<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+    });
+  }
 
   // Tool registry: names, icons and headings used by both navigation menus.
   const tools = [
@@ -18,7 +63,7 @@
   // DOM helper: retrieve an element by its unique HTML id.
   const $ = id => document.getElementById(id);
   // Build matching navigation links for desktop and mobile layouts.
-  function navMarkup(){return tools.map(t=>`<button class="nav-btn${t.id==='characters'?' active':''}" data-tool="${t.id}"><i class="${t.icon} nav-icon" aria-hidden="true"></i><span>${t.name}</span></button>`).join('');}
+  function navMarkup(){return `<button class="nav-btn active" data-tool="overview"><i class="fa-solid fa-layer-group nav-icon" aria-hidden="true"></i><span>Overview</span></button>`+tools.map(t=>`<button class="nav-btn" data-tool="${t.id}"><i class="${t.icon} nav-icon" aria-hidden="true"></i><span>${t.name}</span></button>`).join('');}
   $('sideNav').innerHTML = navMarkup(); $('mobileNav').innerHTML = navMarkup();
 
   // SIDEBAR COLLAPSE: switch between the full navigation and compact icon rail.
@@ -32,14 +77,18 @@
   });
   // Activate one tool panel and synchronize the navigation state.
   function showTool(id){
+    const valid = id === 'overview' || tools.some(t=>t.id===id);
+    if(!valid) id='overview';
     document.querySelectorAll('.tool-panel').forEach(p=>p.classList.toggle('active',p.id===id));
-    // NAVIGATION EVENTS: connect desktop and mobile menu buttons to tool switching.
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tool===id));
-    const tool=tools.find(t=>t.id===id); if(!tool)return;
-    $('pageTitle').textContent=tool.name; $('pageSubtitle').textContent=tool.subtitle;
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tool===id));
+    const tool=tools.find(t=>t.id===id);
+    $('pageTitle').textContent = tool ? tool.name : 'Text & SEO Toolkit';
+    $('pageSubtitle').textContent = tool ? tool.subtitle : 'A collection of practical browser-based utilities for text analysis, content formatting, URL preparation, and essential on-page SEO checks.';
+    if (history.replaceState) history.replaceState(null,'',id==='overview'?'#overview':'#'+id);
     window.scrollTo({top:0,behavior:'smooth'});
   }
-  document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>{showTool(b.dataset.tool);closeDrawer();}));
+  document.querySelectorAll('.nav-btn, .overview-tool-card').forEach(b=>b.addEventListener('click',()=>{showTool(b.dataset.tool);closeDrawer();}));
+  showTool((location.hash||'').slice(1) || 'overview');
   // Shared helpers for Unicode character counts and live input listeners.
   const countChars = s => Array.from(s).length;
   const bindInput = (id,fn) => $(id).addEventListener('input',fn);
@@ -129,16 +178,5 @@
   updateChars();updateWords();updateMeta();updateHashtags();
 })();
 
-/* ==========================================================
-   AutoCyber responsive navigation interaction
-   ========================================================== */
-/* AutoCyber global responsive menu bridge:
-   The global header button delegates to the existing page drawer controller. */
-document.addEventListener('DOMContentLoaded', function () {
-  const globalMenu = document.getElementById('acGlobalMenu');
-  if (!globalMenu) return;
-  globalMenu.addEventListener('click', function () {
-    const legacyMenu = document.getElementById('suiteMenuButton') || document.getElementById('acMobileMenu');
-    if (legacyMenu) legacyMenu.click();
-  });
-});
+/* Responsive Main Menu is controlled by the shared drawer handler above.
+   Do not add a second click bridge: double toggles cancel the open state. */

@@ -207,7 +207,7 @@
 <section class="section wrap service-section" id="web">
 <div class="section-head">
 <div class="eyebrow">WEB INTELLIGENCE</div>
-<h2>Web</h2>
+<h2>Web Solutions &amp; Intelligence</h2>
 <p>Analyze, understand and improve your website with practical tools and actionable insights.</p>
 </div>
 <div class="cards">
@@ -411,5 +411,62 @@
 <!-- APPLICATION SCRIPT: Loads route handling, navigation interactions and website analysis logic. -->
 <script src="js/main.js" defer></script>
 
+<script>
+
+/* V41 — Accessible collapsed-sidebar tooltips, shared across AutoCyber sections. */
+(function(){
+  const selectors = [
+    '#site-sidebar .brand',
+    '#site-sidebar .sidebar-collapse',
+    '#site-sidebar .nav > a',
+    '#site-sidebar .top-cta',
+    '#toolkitSidebar .brand',
+    '#toolkitSidebar .sidebar-collapse',
+    '#toolkitSidebar .all-main-sections',
+    '#toolkitSidebar .parent-nav-link',
+    '#toolkitSidebar .nav-label',
+    '#toolkitSidebar .nav .nav-btn',
+    '#securitySidebar .brand',
+    '#securitySidebar .sidebar-collapse',
+    '#securitySidebar .all-main-sections',
+    '#securitySidebar .nav-label',
+    '#securitySidebar .nav .nav-btn',
+    '#acSecuritySidebar .ac-brand',
+    '#acSecuritySidebar .ac-sidebar-toggle',
+    '#acSecuritySidebar .ac-sidebar-main-menu',
+    '#acSecuritySidebar .ac-nav-label',
+    '#acSecuritySidebar .ac-nav .ac-nav-link'
+  ].join(',');
+  const annotate = root => {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll(selectors).forEach(el => {
+      let label = (el.getAttribute('aria-label') || '').trim();
+      if (!label) {
+        const clone = el.cloneNode(true);
+        clone.querySelectorAll('i,svg,.nav-icon,.ac-nav-icon,.brand-icon,.ac-brand-mark').forEach(icon => icon.remove());
+        label = (clone.textContent || '').replace(/\s+/g,' ').trim();
+      }
+      if (!label && (el.classList.contains('brand') || el.classList.contains('ac-brand'))) label = 'AutoCyber';
+      if (el.classList.contains('sidebar-collapse') || el.classList.contains('ac-sidebar-toggle')) {
+        label = el.getAttribute('aria-expanded') === 'false' ? 'Expand sidebar' : 'Collapse sidebar';
+      }
+      if (label) {
+        el.setAttribute('data-tooltip', label);
+        if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', label);
+      }
+    });
+  };
+  const start = () => {
+    annotate(document);
+    ['#site-sidebar','#toolkitSidebar','#securitySidebar','#acSecuritySidebar'].forEach(sel => {
+      const node=document.querySelector(sel);
+      if(node) new MutationObserver(()=>annotate(node)).observe(node,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-label','aria-expanded']});
+    });
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
+})();
+
+</script>
 </body>
 </html>

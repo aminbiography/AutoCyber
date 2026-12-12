@@ -248,3 +248,1158 @@ textarea:focus,input:focus{background:#211e30}
 .suite-main-drawer nav a:hover{background:#393052;color:#fff}
 body.suite-menu-open .suite-drawer-backdrop{display:block}
 @media(prefers-reduced-motion:reduce){.suite-main-drawer{transition:none}}
+
+
+/* Version 10: shared AutoCyber sidebar identity and global navigation control. */
+.sidebar { position:relative; z-index:131; }
+.all-main-sections {
+  width:100%; min-height:44px; display:flex; align-items:center; gap:11px;
+  padding:11px 12px; border:1px solid #494064; border-radius:11px;
+  background:#392d57; color:#f2efff; text-align:left; font:700 13px/1.3 inherit;
+  cursor:pointer; transition:background .16s ease,border-color .16s ease;
+}
+.all-main-sections:hover { background:#493a6c; border-color:#76659f; }
+.all-main-sections > i:first-child { width:20px; text-align:center; font-size:15px; }
+.all-main-sections .all-main-chevron { margin-left:auto; color:#c9baff; font-size:11px; }
+.sidebar-collapsed .all-main-sections { justify-content:center; padding:12px 8px; }
+.sidebar-collapsed .all-main-sections span,
+.sidebar-collapsed .all-main-sections .all-main-chevron { display:none; }
+.suite-drawer-backdrop {
+  z-index:130; inset:0 min(86vw,330px) 0 0;
+  background:#090812a8; backdrop-filter:blur(2px);
+}
+.suite-main-drawer {
+  z-index:150; inset:0 0 0 auto; width:min(86vw,330px);
+  border-right:0; border-left:1px solid #494064;
+  box-shadow:-18px 0 45px #0007; transform:translateX(105%);
+}
+.suite-main-drawer.is-open { transform:translateX(0); }
+.suite-drawer-heading button { cursor:pointer; }
+@media(max-width:680px) {
+  .all-main-sections { display:none!important; }
+  .suite-drawer-backdrop { inset:0 min(86vw,330px) 0 0; z-index:140; }
+  .suite-main-drawer { z-index:150; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .all-main-sections,.suite-main-drawer { transition:none!important; }
+}
+
+
+
+/* Version 11: homepage-identical AutoCyber brand header and collapse control. */
+.sidebar .sidebar-brand-row{display:flex;align-items:center;justify-content:space-between;min-height:42px;gap:10px}
+.sidebar .sidebar-brand-row .brand{display:inline-flex;align-items:center;min-width:0;padding:0}
+.sidebar .brand-icon{display:inline-grid;place-items:center;width:33px;height:33px;margin-right:8px;border:1px solid #bd9cff66;border-radius:10px;color:#d9caff;background:#bd9cff18;flex:0 0 auto}
+.sidebar .brand-icon>.fa-solid{font-size:17px}
+.sidebar .brand-name{font-weight:750;letter-spacing:-.4px;font-size:16px}
+.sidebar .brand-name>span{color:#b49aff}
+.sidebar .sidebar-collapse{display:grid;place-items:center;width:48px;height:48px;flex:0 0 auto;color:#aaa3c2;border:1px solid #39334e;border-radius:50%;background:#ffffff0d;cursor:pointer;transition:color 160ms ease,border-color 160ms ease,background 160ms ease}
+.sidebar .sidebar-collapse:hover{color:#f2efff;border-color:#bd9cff66}
+.sidebar .sidebar-collapse svg{width:24px;height:24px}
+.sidebar-collapsed .sidebar-brand-row{flex-direction:column-reverse;justify-content:center;gap:14px}
+.sidebar-collapsed .sidebar-brand-row .brand-name{display:none}
+.sidebar-collapsed .sidebar-brand-row .brand{justify-content:center}
+.sidebar-collapsed .sidebar-collapse{transform:rotate(180deg)}
+/* Main sections opens immediately beside the persistent local sidebar. */
+.suite-main-drawer{left:260px!important;right:auto!important;inset-block:0!important;transform:translateX(-105%)!important;border-left:1px solid #494064!important;border-right:1px solid #494064!important;box-shadow:18px 0 45px #0007!important;transition:transform .24s ease!important}
+.suite-main-drawer.is-open{transform:translateX(0)!important}
+.suite-drawer-backdrop{inset:0 0 0 260px!important}
+body.suite-local-sidebar-collapsed .suite-main-drawer{left:82px!important}
+body.suite-local-sidebar-collapsed .suite-drawer-backdrop{left:82px!important}
+body.suite-menu-open .suite-drawer-backdrop{display:block}
+@media(max-width:900px) and (min-width:681px){
+ .suite-main-drawer{left:220px!important}
+ .suite-drawer-backdrop{inset:0 0 0 220px!important}
+}
+@media(max-width:680px){
+ .sidebar .sidebar-brand-row{display:none}
+ .suite-main-drawer{left:0!important;right:auto!important;transform:translateX(-105%)!important}
+ .suite-main-drawer.is-open{transform:translateX(0)!important}
+ .suite-drawer-backdrop{inset:0!important}
+}
+
+
+/* Version 13: anchor the global menu to the right edge of the persistent local sidebar.
+   Explicit fixed positioning avoids inherited inset/transform rules clipping the drawer. */
+#suiteMainDrawer.suite-main-drawer {
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 260px !important;
+  right: auto !important;
+  width: min(330px, calc(100vw - 260px)) !important;
+  max-width: calc(100vw - 260px) !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  z-index: 200 !important;
+  transform: translateX(-105%) !important;
+}
+#suiteMainDrawer.suite-main-drawer.is-open {
+  transform: translateX(0) !important;
+}
+#suiteDrawerBackdrop.suite-drawer-backdrop {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 260px !important;
+  z-index: 190 !important;
+}
+@media (max-width: 900px) and (min-width: 681px) {
+  #suiteMainDrawer.suite-main-drawer {
+    left: 220px !important;
+    width: min(330px, calc(100vw - 220px)) !important;
+    max-width: calc(100vw - 220px) !important;
+  }
+  #suiteDrawerBackdrop.suite-drawer-backdrop { left: 220px !important; }
+}
+@media (max-width: 680px) {
+  #suiteMainDrawer.suite-main-drawer {
+    left: 0 !important;
+    width: min(330px, 86vw) !important;
+    max-width: 86vw !important;
+    transform: translateX(-105%) !important;
+  }
+  #suiteMainDrawer.suite-main-drawer.is-open { transform: translateX(0) !important; }
+  #suiteDrawerBackdrop.suite-drawer-backdrop { left: 0 !important; }
+}
+
+
+/* Version 14: single authoritative desktop drawer position.
+   The drawer is a sibling of .app, so anchor it to the viewport beside the local sidebar.
+   Visibility is state-driven; avoid competing translateX/left/inset rules from legacy blocks. */
+#suiteMainDrawer.suite-main-drawer {
+  position: fixed !important;
+  inset: 0 auto 0 260px !important;
+  width: min(330px, calc(100vw - 260px)) !important;
+  max-width: calc(100vw - 260px) !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  z-index: 1000 !important;
+  transform: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  transition: opacity .18s ease, visibility .18s ease !important;
+  border-left: 1px solid #494064 !important;
+  border-right: 1px solid #494064 !important;
+  box-shadow: 18px 0 45px #0007 !important;
+}
+#suiteMainDrawer.suite-main-drawer.is-open {
+  transform: none !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  opacity: 1 !important;
+}
+#suiteDrawerBackdrop.suite-drawer-backdrop {
+  position: fixed !important;
+  inset: 0 0 0 260px !important;
+  z-index: 999 !important;
+}
+body.suite-menu-open #suiteDrawerBackdrop.suite-drawer-backdrop { display: block !important; }
+body.suite-local-sidebar-collapsed #suiteMainDrawer.suite-main-drawer {
+  left: 82px !important;
+  width: min(330px, calc(100vw - 82px)) !important;
+  max-width: calc(100vw - 82px) !important;
+}
+body.suite-local-sidebar-collapsed #suiteDrawerBackdrop.suite-drawer-backdrop { left: 82px !important; }
+@media (max-width: 900px) and (min-width: 681px) {
+  #suiteMainDrawer.suite-main-drawer { left: 220px !important; width: min(330px, calc(100vw - 220px)) !important; max-width: calc(100vw - 220px) !important; }
+  #suiteDrawerBackdrop.suite-drawer-backdrop { left: 220px !important; }
+}
+@media (max-width: 680px) {
+  #suiteMainDrawer.suite-main-drawer {
+    inset: 0 auto 0 0 !important;
+    width: min(330px, 86vw) !important;
+    max-width: 86vw !important;
+    z-index: 1000 !important;
+  }
+  #suiteDrawerBackdrop.suite-drawer-backdrop { inset: 0 !important; z-index: 999 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #suiteMainDrawer.suite-main-drawer { transition: none !important; }
+}
+
+/* Version 15: one final navigation drawer layout and motion rule.
+   Desktop: the drawer sits beside the persistent local sidebar.
+   Mobile: it becomes a conventional overlay drawer. */
+#suiteMainDrawer.suite-main-drawer {
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 260px !important;
+  right: auto !important;
+  inset-inline-end: auto !important;
+  width: max-content !important;
+  min-width: 240px !important;
+  max-width: min(330px, calc(100vw - 260px)) !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  z-index: 1000 !important;
+  transform: translateX(-105%) !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  transition: transform .24s ease, opacity .18s ease, visibility .24s ease !important;
+}
+#suiteMainDrawer.suite-main-drawer.is-open {
+  transform: translateX(0) !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  opacity: 1 !important;
+}
+#suiteMainDrawer .suite-drawer-heading {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 18px !important;
+  white-space: nowrap !important;
+}
+#suiteMainDrawer .suite-drawer-heading strong {
+  text-decoration: none !important;
+}
+#suiteMainDrawer .suite-drawer-heading button {
+  flex: 0 0 38px !important;
+  display: grid !important;
+  place-items: center !important;
+  cursor: pointer !important;
+}
+#suiteMainDrawer nav a {
+  white-space: nowrap !important;
+}
+.ac-global-brand,
+.ac-global-brand:hover,
+.ac-global-brand:focus,
+.ac-global-brand:visited {
+  text-decoration: none !important;
+}
+body.suite-local-sidebar-collapsed #suiteMainDrawer.suite-main-drawer {
+  left: 82px !important;
+  max-width: min(330px, calc(100vw - 82px)) !important;
+}
+@media (max-width: 650px) {
+  #suiteMainDrawer.suite-main-drawer {
+    left: 0 !important;
+    width: min(330px, 86vw) !important;
+    min-width: 0 !important;
+    max-width: 86vw !important;
+    transform: translateX(-105%) !important;
+  }
+  #suiteMainDrawer.suite-main-drawer.is-open {
+    transform: translateX(0) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #suiteMainDrawer.suite-main-drawer {
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Version 16: brand-link presentation and Main Menu drawer heading. */
+.ac-global-mobile-header .ac-global-brand,
+.ac-global-mobile-header .ac-global-brand:link,
+.ac-global-mobile-header .ac-global-brand:visited,
+.ac-global-mobile-header .ac-global-brand:hover,
+.ac-global-mobile-header .ac-global-brand:focus,
+.ac-global-mobile-header .ac-global-brand:active {
+  text-decoration: none !important;
+}
+#suiteMainDrawer .suite-drawer-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+#suiteMainDrawer .suite-drawer-heading strong {
+  text-transform: none;
+  text-decoration: none;
+}
+#suiteMainDrawer #suiteDrawerClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+/* Version 17: content-sized Main Menu panel.
+   Keep the desktop panel beside the local sidebar, but size both axes
+   to the heading and navigation content instead of filling the viewport. */
+#suiteMainDrawer.suite-main-drawer {
+  position: fixed !important;
+  top: 16px !important;
+  bottom: auto !important;
+  left: 260px !important;
+  right: auto !important;
+  width: max-content !important;
+  min-width: 0 !important;
+  max-width: min(360px, calc(100vw - 276px)) !important;
+  height: max-content !important;
+  max-height: calc(100dvh - 32px) !important;
+  box-sizing: border-box !important;
+  padding: 16px 18px !important;
+  overflow-x: auto !important;
+  overflow-y: auto !important;
+  border: 1px solid #494064 !important;
+  border-radius: 0 14px 14px 0 !important;
+}
+#suiteMainDrawer .suite-drawer-heading {
+  width: max-content !important;
+  min-width: 100% !important;
+  margin-bottom: 18px !important;
+  white-space: nowrap !important;
+}
+#suiteMainDrawer nav {
+  display: grid !important;
+  width: max-content !important;
+  min-width: 100% !important;
+  gap: 7px !important;
+}
+#suiteMainDrawer nav a {
+  width: max-content !important;
+  min-width: 100% !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
+}
+body.suite-local-sidebar-collapsed #suiteMainDrawer.suite-main-drawer {
+  left: 82px !important;
+  max-width: min(360px, calc(100vw - 98px)) !important;
+}
+@media (max-width: 900px) and (min-width: 681px) {
+  #suiteMainDrawer.suite-main-drawer {
+    left: 220px !important;
+    max-width: calc(100vw - 236px) !important;
+  }
+}
+@media (max-width: 680px) {
+  #suiteMainDrawer.suite-main-drawer {
+    top: 12px !important;
+    bottom: auto !important;
+    left: 12px !important;
+    width: max-content !important;
+    max-width: calc(100vw - 24px) !important;
+    height: max-content !important;
+    max-height: calc(100dvh - 24px) !important;
+    border-radius: 14px !important;
+    transform: translateX(calc(-100% - 16px)) !important;
+  }
+  #suiteMainDrawer.suite-main-drawer.is-open {
+    transform: translateX(0) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #suiteMainDrawer.suite-main-drawer {
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Remove underline from the desktop sidebar's AutoCyber brand link. */
+.sidebar-brand-row .brand,
+.sidebar-brand-row .brand:link,
+.sidebar-brand-row .brand:visited,
+.sidebar-brand-row .brand:hover,
+.sidebar-brand-row .brand:focus,
+.sidebar-brand-row .brand:active {
+  text-decoration: none !important;
+}
+
+
+/* AutoCyber V22 — shared brand controls and refined Security navigation */
+:root{--ac-brand-accent:#a78bfa;--ac-nav-hover:rgba(167,139,250,.12);--ac-nav-active:rgba(139,92,246,.20)}
+.brand,.ac-global-brand{ text-decoration:none!important; }
+.brand-icon,.ac-global-mark{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,rgba(167,139,250,.22),rgba(99,102,241,.12));border:1px solid rgba(167,139,250,.30);color:#c4b5fd}
+.brand-icon i,.ac-global-mark i{font-size:19px}
+.brand-name,.ac-global-brand>span:last-child{font-weight:800;letter-spacing:-.45px;text-decoration:none!important}
+.sidebar-collapse{width:38px!important;height:38px!important;min-width:38px;border-radius:11px!important;display:grid;place-items:center;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.sidebar-collapse:hover{background:rgba(167,139,250,.14)!important;border-color:rgba(167,139,250,.48)!important;color:#ddd6fe!important;transform:translateY(-1px)}
+.sidebar .nav-btn,.sidebar .parent-nav-link{border:1px solid transparent;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.sidebar .nav-btn:hover,.sidebar .parent-nav-link:hover{background:var(--ac-nav-hover)!important;border-color:rgba(167,139,250,.22)!important;color:#eee9ff!important;transform:translateX(2px)}
+.sidebar .nav-btn.active,.sidebar .nav-btn[aria-current="page"],.sidebar .parent-nav-link.active{background:var(--ac-nav-active)!important;border-color:rgba(167,139,250,.38)!important;color:#e9ddff!important;box-shadow:inset 3px 0 0 #a78bfa}
+.sidebar .nav-btn.active i,.sidebar .nav-btn[aria-current="page"] i{color:#c4b5fd}
+.topbar{min-height:112px;padding:22px 24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,rgba(139,92,246,.075),rgba(255,255,255,.018));display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px}
+.topbar h1{font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-1px;margin:5px 0 7px}
+.topbar .eyebrow{font-size:10px;letter-spacing:1.35px;font-weight:800}
+.topbar .subtitle{font-size:14px;line-height:1.55;max-width:760px}
+@media(max-width:680px){.topbar{min-height:0;padding:18px 16px;align-items:flex-start;flex-direction:column;gap:12px}.topbar .local-pill{align-self:flex-start}.sidebar-collapse{width:36px!important;height:36px!important;min-width:36px}}
+
+
+/* AUTO CYBER — HOME PAGE MASTER BRAND HEADER STANDARD
+   Shared by all section sidebars and tool navigation pages. */
+.sidebar-brand-row {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  min-height:48px !important;
+  gap:10px !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+}
+.sidebar-brand-row .brand {
+  display:inline-flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  min-width:0 !important;
+  padding:0 !important;
+  margin:0 !important;
+  font-family:"Space Grotesk",sans-serif !important;
+  font-size:21px !important;
+  font-weight:700 !important;
+  letter-spacing:-.8px !important;
+  line-height:1.15 !important;
+  white-space:nowrap !important;
+  text-decoration:none !important;
+}
+.sidebar-brand-row .brand-name {
+  display:inline !important;
+  margin:0 !important;
+  font-family:"Space Grotesk",sans-serif !important;
+  font-size:21px !important;
+  font-weight:700 !important;
+  letter-spacing:-.8px !important;
+  line-height:1.15 !important;
+  color:inherit !important;
+  white-space:nowrap !important;
+}
+.sidebar-brand-row .brand-name > span {
+  color:var(--lav,#b49aff) !important;
+}
+.sidebar-brand-row .brand-icon {
+  display:inline-grid !important;
+  place-items:center !important;
+  flex:0 0 33px !important;
+  width:33px !important;
+  height:33px !important;
+  min-width:33px !important;
+  margin:0 8px 0 0 !important;
+  padding:0 !important;
+  border:1px solid #bd9cff66 !important;
+  border-radius:10px !important;
+  color:#d9caff !important;
+  background:#bd9cff18 !important;
+  box-sizing:border-box !important;
+}
+.sidebar-brand-row .brand-icon .fa-solid {
+  font-size:17px !important;
+  line-height:1 !important;
+}
+.sidebar-brand-row .sidebar-collapse {
+  display:grid !important;
+  place-items:center !important;
+  flex:0 0 48px !important;
+  width:48px !important;
+  height:48px !important;
+  min-width:48px !important;
+  margin:0 !important;
+  padding:0 !important;
+  color:var(--muted,#aaa3bd) !important;
+  border:1px solid var(--line,#39334e) !important;
+  border-radius:50% !important;
+  background:#ffffff0d !important;
+  box-sizing:border-box !important;
+}
+.sidebar-brand-row .sidebar-collapse svg {
+  width:24px !important;
+  height:24px !important;
+}
+.sidebar-brand-row .sidebar-collapse:hover {
+  color:var(--text,#f2efff) !important;
+  border-color:#bd9cff66 !important;
+}
+
+
+/* AutoCyber V30 — exact Home Page master styling for Security navigation headers.
+   Header-only scope: brand wordmark, cube mark, and collapse control.
+   Sidebar navigation items, application content, layout, and interaction rules are untouched. */
+.sidebar-brand-row,
+.ac-sidebar-header {
+  min-height: 42px !important;
+  gap: 10px !important;
+}
+.sidebar-brand-row .brand,
+.ac-sidebar-header .brand,
+.ac-sidebar-header .ac-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  font-family: "Space Grotesk", sans-serif !important;
+  font-size: 21px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.8px !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+  text-decoration: none !important;
+}
+.sidebar-brand-row .brand-name,
+.ac-sidebar-header .brand-name,
+.ac-sidebar-header .ac-brand-name {
+  font-family: "Space Grotesk", sans-serif !important;
+  font-size: 21px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.8px !important;
+  line-height: 1.15 !important;
+}
+.sidebar-brand-row .brand-icon,
+.ac-sidebar-header .brand-icon,
+.ac-sidebar-header .brand-mark,
+.ac-sidebar-header .ac-brand-mark {
+  display: inline-grid !important;
+  place-items: center !important;
+  flex: 0 0 33px !important;
+  width: 33px !important;
+  height: 33px !important;
+  margin-right: 8px !important;
+  border: 1px solid #bd9cff66 !important;
+  border-radius: 10px !important;
+  color: #d9caff !important;
+  background: #bd9cff18 !important;
+  box-shadow: none !important;
+  font-size: 17px !important;
+}
+.sidebar-brand-row .brand-icon > .fa-solid,
+.ac-sidebar-header .brand-icon > .fa-solid,
+.ac-sidebar-header .brand-mark > .fa-solid,
+.ac-sidebar-header .ac-brand-mark > .fa-solid {
+  font-size: 17px !important;
+  line-height: 1 !important;
+}
+.sidebar-brand-row .sidebar-collapse,
+.ac-sidebar-header .sidebar-collapse,
+.ac-sidebar-header .ac-sidebar-toggle {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 48px !important;
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+}
+.sidebar-brand-row .sidebar-collapse svg,
+.ac-sidebar-header .sidebar-collapse svg,
+.ac-sidebar-header .ac-sidebar-toggle svg {
+  width: 24px !important;
+  height: 24px !important;
+}
+@media (max-width: 680px) {
+  .sidebar-brand-row .sidebar-collapse,
+  .ac-sidebar-header .sidebar-collapse,
+  .ac-sidebar-header .ac-sidebar-toggle {
+    flex-basis: 48px !important;
+    width: 48px !important;
+    height: 48px !important;
+  }
+}
+
+
+/* AutoCyber V31 — desktop collapsed Security sidebar repair.
+   Mirrors the Home Page collapsed behavior: compact vertical header,
+   icon-only centered navigation, and no clipped text or overflow. */
+@media (min-width: 681px) {
+  .ac-shell.ac-sidebar-collapsed {
+    grid-template-columns: 82px minmax(0, 1fr) !important;
+  }
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar {
+    width: 82px !important;
+    min-width: 82px !important;
+    padding: 18px 10px 16px !important;
+    gap: 18px !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar .sidebar-brand-row.ac-sidebar-header {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column-reverse !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 14px !important;
+  }
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar .sidebar-brand-row .brand.ac-brand {
+    width: 100% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar .brand-name,
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar .ac-brand-name,
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar .ac-brand-sub,
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar .ac-nav-label,
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar .ac-nav-link > span:not(.ac-nav-icon),
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar .ac-parent > span:not(.ac-nav-icon),
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar .ac-external,
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar .ac-note,
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar .ac-sidebar-note {
+    display: none !important;
+  }
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar .brand-icon,
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar .ac-brand-mark {
+    display: grid !important;
+    width: 33px !important;
+    height: 33px !important;
+    min-width: 33px !important;
+    flex: 0 0 33px !important;
+    margin: 0 !important;
+  }
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar .sidebar-collapse,
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar .ac-sidebar-toggle {
+    display: grid !important;
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    flex: 0 0 48px !important;
+    margin: 0 !important;
+    border-radius: 50% !important;
+    transform: rotate(180deg) !important;
+  }
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar > div:has(> .ac-nav) {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar .ac-nav {
+    display: grid !important;
+    justify-items: center !important;
+    width: 100% !important;
+    gap: 7px !important;
+    overflow: visible !important;
+  }
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar .ac-nav-link {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    min-height: 44px !important;
+    padding: 10px 0 !important;
+    margin: 0 auto !important;
+    gap: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+  }
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar .ac-nav-icon {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 22px !important;
+    min-width: 22px !important;
+    margin: 0 !important;
+  }
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar .ac-parent {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    margin: 0 auto !important;
+    padding: 11px 0 !important;
+    gap: 0 !important;
+  }
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar .ac-sidebar-main-menu {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    overflow: hidden !important;
+  }
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar .ac-sidebar-main-menu > span,
+  .ac-shell.ac-sidebar-collapsed .ac-sidebar .ac-sidebar-main-menu > i:last-child {
+    display: none !important;
+  }
+}
+
+
+/* ==========================================================
+   Cybersecurity & SOC Tools — responsive layout refinement
+   Keeps the existing tool content and navigation intact.
+   ========================================================== */
+
+/* Desktop: balanced two-column tool grid with consistent card heights. */
+#overview .workspace{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:18px;
+}
+#overview .workspace > .card{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  height:100%;
+  padding:20px;
+}
+#overview .workspace .card-head{
+  align-items:flex-start;
+  flex-wrap:wrap;
+}
+#overview .workspace .card-head > div{
+  flex:1 1 220px;
+  min-width:0;
+}
+#overview .workspace .card-head h2{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+#overview .workspace .card-head h2 .fa-solid{
+  flex:0 0 18px;
+  margin-top:2px;
+  color:#c8b7ff;
+}
+#overview .workspace .card > .hint{
+  line-height:1.65;
+}
+#overview .workspace .tag-list{
+  margin-top:auto;
+  padding-top:12px;
+}
+#overview .workspace .actions{
+  margin-top:15px;
+}
+#overview .workspace .actions .btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:40px;
+  max-width:100%;
+  white-space:normal;
+  line-height:1.45;
+  text-align:center;
+  text-decoration:none;
+}
+
+/* Tablet: retain two columns while tightening workspace spacing. */
+@media(max-width:900px){
+  #overview .workspace{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+  }
+  #overview .workspace > .card{padding:18px}
+  .topbar{align-items:flex-start}
+  .topbar > div:first-child{min-width:0}
+  .topbar .local-pill{flex:0 0 auto}
+}
+
+/* Narrow tablet and large phones: one readable column. */
+@media(max-width:680px){
+  #overview .workspace{
+    grid-template-columns:minmax(0,1fr);
+    gap:13px;
+  }
+  #overview .workspace > .card{padding:17px}
+  .topbar{
+    flex-direction:column;
+    align-items:stretch;
+    gap:12px;
+    margin-bottom:22px;
+  }
+  .topbar .local-pill{
+    align-self:flex-start;
+    font-size:11px;
+  }
+  .subtitle{font-size:13px;line-height:1.65}
+  #overview .tool-stack > div:first-child .hint{line-height:1.65}
+  #overview .workspace .card-head{gap:8px}
+  #overview .workspace .card-head > div{flex-basis:100%}
+  #overview .workspace .card-head .tag{align-self:flex-start}
+  #overview .workspace .actions .btn{width:100%}
+  .notice{line-height:1.6}
+}
+
+/* Small phones: prevent text and controls from overflowing the viewport. */
+@media(max-width:420px){
+  main{padding-left:12px!important;padding-right:12px!important}
+  .mobile-parent-link{max-width:100%;white-space:normal}
+  h1{font-size:25px;letter-spacing:-.8px}
+  .card{padding:15px}
+  #overview .workspace > .card{padding:15px}
+  #overview .workspace .card-head h2{font-size:15px}
+  #overview .workspace .actions .btn{font-size:11px;padding:10px}
+  .tag-list{gap:6px}
+  .tag{font-size:10px}
+}
+
+/* Accessibility: honor reduced-motion preferences. */
+@media(prefers-reduced-motion:reduce){
+  #overview .tool-panel.active{animation:none}
+}
+
+
+/* ==========================================================
+   Mobile navigation correction
+   Keep one global AutoCyber header; local security tools remain
+   a horizontal tab strip beneath it.
+   ========================================================== */
+@media(max-width:680px){
+  /* The global fixed header is the only brand/header on mobile. */
+  #securitySidebar .sidebar-brand-row,
+  #securitySidebar .sidebar-collapse,
+  #securitySidebar .all-main-sections,
+  #securitySidebar .sidebar-note,
+  #securitySidebar .nav-label{
+    display:none!important;
+  }
+
+  /* Keep the tool tabs, but remove the duplicate local brand row. */
+  #securitySidebar{
+    display:block!important;
+    position:relative!important;
+    inset:auto!important;
+    width:100%!important;
+    height:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+    padding:10px 0 8px!important;
+    margin:0!important;
+    border:0!important;
+    border-bottom:1px solid #302a43!important;
+    background:#171424!important;
+    transform:none!important;
+    box-shadow:none!important;
+  }
+  #securitySidebar nav[aria-label="Security applications"]{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:8px!important;
+    width:100%!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    white-space:nowrap!important;
+    padding:0 15px 9px!important;
+    margin:0!important;
+    scrollbar-width:none!important;
+    -webkit-overflow-scrolling:touch;
+  }
+  #securitySidebar nav[aria-label="Security applications"]::-webkit-scrollbar{
+    display:none!important;
+  }
+  #securitySidebar nav[aria-label="Security applications"]>.nav-btn{
+    display:inline-flex!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    min-width:max-content!important;
+    justify-content:center!important;
+    white-space:nowrap!important;
+  }
+  #securitySidebar nav[aria-label="Security applications"]>.nav-btn .nav-icon{
+    display:inline-flex!important;
+  }
+  .app{
+    display:flex!important;
+    flex-direction:column!important;
+    min-height:calc(100vh - 90px);
+  }
+  .app>main{
+    width:100%!important;
+    min-width:0!important;
+    padding-top:22px!important;
+  }
+}
+
+/* On larger screens, retain the existing desktop local sidebar and collapse control. */
+@media(min-width:681px){
+  #securitySidebar .sidebar-brand-row{display:flex}
+}
+
+
+/* ==========================================================
+   V39 — Security Overview desktop sidebar state correction.
+   Explicitly scope the expanded and collapsed desktop layouts so
+   shared brand rules cannot re-show clipped labels in the icon rail.
+   ========================================================== */
+@media(min-width:681px){
+  #app{
+    display:grid!important;
+    grid-template-columns:260px minmax(0,1fr)!important;
+    width:100%!important;
+    min-width:0!important;
+  }
+  #app>#securitySidebar{
+    position:sticky!important;
+    top:0!important;
+    align-self:start!important;
+    width:260px!important;
+    min-width:260px!important;
+    height:100vh!important;
+    max-height:100vh!important;
+    box-sizing:border-box!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    transform:none!important;
+  }
+  #app>#securitySidebar .sidebar-brand-row{
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    width:100%!important;
+    min-width:0!important;
+  }
+  #app>#securitySidebar .brand-name{
+    display:inline!important;
+  }
+  #app>#securitySidebar .nav-btn{
+    display:flex!important;
+    justify-content:flex-start!important;
+    gap:12px!important;
+    width:100%!important;
+    min-width:0!important;
+    overflow:visible!important;
+  }
+  #app>#securitySidebar .nav-btn>span:not(.nav-icon){
+    display:inline!important;
+  }
+
+  #app.sidebar-collapsed{
+    grid-template-columns:82px minmax(0,1fr)!important;
+  }
+  #app.sidebar-collapsed>#securitySidebar{
+    width:82px!important;
+    min-width:82px!important;
+    padding:18px 10px 16px!important;
+    gap:18px!important;
+    overflow-x:hidden!important;
+  }
+  #app.sidebar-collapsed>#securitySidebar .sidebar-brand-row{
+    flex-direction:column-reverse!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:14px!important;
+    min-height:0!important;
+  }
+  #app.sidebar-collapsed>#securitySidebar .sidebar-brand-row .brand{
+    display:flex!important;
+    justify-content:center!important;
+    width:100%!important;
+    min-width:0!important;
+    padding:0!important;
+    margin:0!important;
+  }
+  #app.sidebar-collapsed>#securitySidebar .sidebar-brand-row .brand-name,
+  #app.sidebar-collapsed>#securitySidebar .nav-label,
+  #app.sidebar-collapsed>#securitySidebar .nav-btn>span:not(.nav-icon),
+  #app.sidebar-collapsed>#securitySidebar .sidebar-note,
+  #app.sidebar-collapsed>#securitySidebar .all-main-sections>span,
+  #app.sidebar-collapsed>#securitySidebar .all-main-sections .all-main-chevron{
+    display:none!important;
+  }
+  #app.sidebar-collapsed>#securitySidebar .sidebar-brand-row .brand-icon{
+    display:grid!important;
+    width:33px!important;
+    height:33px!important;
+    min-width:33px!important;
+    flex:0 0 33px!important;
+    margin:0!important;
+  }
+  #app.sidebar-collapsed>#securitySidebar .sidebar-collapse{
+    display:grid!important;
+    width:48px!important;
+    height:48px!important;
+    min-width:48px!important;
+    flex:0 0 48px!important;
+    margin:0!important;
+    transform:rotate(180deg)!important;
+  }
+  #app.sidebar-collapsed>#securitySidebar .all-main-sections,
+  #app.sidebar-collapsed>#securitySidebar .nav-btn{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:48px!important;
+    min-width:48px!important;
+    min-height:44px!important;
+    margin:0 auto!important;
+    padding:10px 0!important;
+    gap:0!important;
+    overflow:hidden!important;
+  }
+  #app.sidebar-collapsed>#securitySidebar .nav{
+    display:grid!important;
+    justify-items:center!important;
+    width:100%!important;
+    gap:7px!important;
+  }
+  #app.sidebar-collapsed>#securitySidebar .nav-icon{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:22px!important;
+    min-width:22px!important;
+    margin:0!important;
+  }
+}
+
+
+/* V40 — Keep the Overview icon visible in both sidebar states.
+   The legacy collapsed selector hides every span inside .nav-btn;
+   explicitly restore the icon wrapper while hiding only its label. */
+@media(min-width:681px){
+  #app.sidebar-collapsed>#securitySidebar .nav-btn>.nav-icon{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:22px!important;
+    min-width:22px!important;
+    height:auto!important;
+    margin:0!important;
+    visibility:visible!important;
+    opacity:1!important;
+  }
+  #app.sidebar-collapsed>#securitySidebar .nav-btn>.nav-icon>i{
+    display:inline-block!important;
+    visibility:visible!important;
+    opacity:1!important;
+  }
+  #app.sidebar-collapsed>#securitySidebar .nav-btn{
+    justify-content:center!important;
+  }
+  #app>#securitySidebar .nav-btn>.nav-icon{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+}
+
+
+/* V41 — Shared collapsed-sidebar tooltip treatment.
+   Tooltips are hover/focus accessible, remain inside the viewport and do not
+   alter the expanded sidebar layout or the mobile navigation presentation. */
+@media (min-width: 681px) and (hover: hover) {
+  body.sidebar-collapsed #site-sidebar [data-tooltip],
+  .app.sidebar-collapsed #toolkitSidebar [data-tooltip],
+  .app.sidebar-collapsed #securitySidebar [data-tooltip],
+  .ac-shell.ac-sidebar-collapsed #acSecuritySidebar [data-tooltip] {
+    position: relative !important;
+    overflow: visible !important;
+  }
+
+  body.sidebar-collapsed #site-sidebar [data-tooltip]::after,
+  .app.sidebar-collapsed #toolkitSidebar [data-tooltip]::after,
+  .app.sidebar-collapsed #securitySidebar [data-tooltip]::after,
+  .ac-shell.ac-sidebar-collapsed #acSecuritySidebar [data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: calc(100% + 12px);
+    top: 50%;
+    transform: translate(4px,-50%);
+    z-index: 9999;
+    display: block;
+    width: max-content;
+    max-width: min(280px, calc(100vw - 110px));
+    padding: 9px 12px;
+    border: 1px solid rgba(190,164,255,.34);
+    border-radius: 9px;
+    background: #211c32;
+    color: #f4efff;
+    box-shadow: 0 10px 28px rgba(0,0,0,.38);
+    font: 600 12px/1.4 "DM Sans",sans-serif;
+    letter-spacing: .1px;
+    white-space: normal;
+    text-align: left;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .14s ease, transform .14s ease, visibility .14s ease;
+  }
+
+  body.sidebar-collapsed #site-sidebar [data-tooltip]:hover::after,
+  body.sidebar-collapsed #site-sidebar [data-tooltip]:focus-visible::after,
+  .app.sidebar-collapsed #toolkitSidebar [data-tooltip]:hover::after,
+  .app.sidebar-collapsed #toolkitSidebar [data-tooltip]:focus-visible::after,
+  .app.sidebar-collapsed #securitySidebar [data-tooltip]:hover::after,
+  .app.sidebar-collapsed #securitySidebar [data-tooltip]:focus-visible::after,
+  .ac-shell.ac-sidebar-collapsed #acSecuritySidebar [data-tooltip]:hover::after,
+  .ac-shell.ac-sidebar-collapsed #acSecuritySidebar [data-tooltip]:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0,-50%);
+  }
+}
+
+/* Native title fallback remains available on touch devices and when hover is absent. */
+
+
+/* V42 — Security sidebar tooltip overlay. Fixed to the viewport so the
+   tooltip is not clipped by the collapsed sidebar's overflow boundaries. */
+.ac-v42-sidebar-tooltip{
+  position:fixed!important;
+  z-index:2147483000!important;
+  display:block!important;
+  width:max-content!important;
+  max-width:300px;
+  padding:9px 12px!important;
+  border:1px solid rgba(190,164,255,.38)!important;
+  border-radius:9px!important;
+  background:#211c32!important;
+  color:#f4efff!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.42)!important;
+  font:600 12px/1.4 "DM Sans",sans-serif!important;
+  letter-spacing:.1px!important;
+  white-space:normal!important;
+  text-align:left!important;
+  pointer-events:none!important;
+}
+.ac-v42-sidebar-tooltip[hidden]{display:none!important}
+
+/* V44: Security parent link icon in collapsed overview sidebar */
+@media (min-width:681px){
+  #app.sidebar-collapsed #securitySidebar .parent-nav-link>.nav-icon{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    width:22px!important;min-width:22px!important;visibility:visible!important;
+  }
+  #app.sidebar-collapsed #securitySidebar .parent-nav-link{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:48px!important;min-width:48px!important;margin:0 auto!important;padding:11px 0!important;
+  }
+}
+
+
+/* V49 — Fixed-position logo tooltip; avoids clipping by mobile header/sidebar. */
+.ac-v49-logo-tooltip{
+  position:fixed!important;
+  z-index:2147483647!important;
+  display:block!important;
+  width:max-content!important;
+  max-width:220px!important;
+  padding:7px 10px!important;
+  border:1px solid rgba(190,164,255,.42)!important;
+  border-radius:8px!important;
+  background:#211c32!important;
+  color:#f4efff!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.4)!important;
+  font:600 12px/1.35 "DM Sans",sans-serif!important;
+  letter-spacing:.1px!important;
+  white-space:nowrap!important;
+  pointer-events:none!important;
+}
+.ac-v49-logo-tooltip[hidden]{display:none!important}
