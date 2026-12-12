@@ -186,41 +186,67 @@ AutoCyber/
 │       ├── autocyber-collaboration-onsite-remote.png
 │       └── autocyber-readme-main-banner.png
 │
+├── cloud/
+│   ├── cloud.html
+│   ├── script.js
+│   └── styles.css
+│
 ├── css/
 │   └── style.css
 │
 ├── js/
 │   └── main.js
 │
+├── marketing/
+│   └── marketing-analyzer/
+│       ├── index.html
+│       ├── script.js
+│       └── styles.css
+│
 ├── security/
 │   ├── apps/
 │   │   ├── cloud-devsecops-lite/
 │   │   │   ├── README.md
-│   │   │   └── index.html
+│   │   │   ├── index.html
+│   │   │   ├── script.js
+│   │   │   └── styles.css
 │   │   │
 │   │   ├── cti-lite-siem/
 │   │   │   ├── README.md
 │   │   │   ├── SOC-LITE-SIEM-README.md
-│   │   │   └── index.html
+│   │   │   ├── index.html
+│   │   │   ├── script.js
+│   │   │   └── styles.css
 │   │   │
 │   │   ├── log-analysis-detection/
 │   │   │   ├── README.md
-│   │   │   └── index.html
+│   │   │   ├── index.html
+│   │   │   ├── script.js
+│   │   │   └── styles.css
 │   │   │
 │   │   ├── security-reporting/
 │   │   │   ├── README.md
-│   │   │   └── index.html
+│   │   │   ├── index.html
+│   │   │   ├── script.js
+│   │   │   └── styles.css
 │   │   │
 │   │   ├── vulnerability-assessment/
 │   │   │   ├── README.md
-│   │   │   └── index.html
+│   │   │   ├── index.html
+│   │   │   ├── script.js
+│   │   │   └── styles.css
 │   │   │
 │   │   └── whois-dns-intelligence/
 │   │       ├── CTI-WHOIS-DNS-APP-README.md
 │   │       ├── README.md
-│   │       └── index.html
+│   │       ├── index.html
+│   │       ├── script.js
+│   │       └── styles.css
 │   │
 │   ├── index.html
+│   ├── landing.css
+│   ├── overview.html
+│   ├── script.js
 │   └── styles.css
 │
 ├── tools/
