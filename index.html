@@ -1,472 +1,1034 @@
 <!--
-  AUTOCYBER | Main HTML Document
-  Author: Mohammad Aminul Islam (Amein) | @aminbiography
-  Purpose: Defines the application shell, navigation, page sections and analyzer interface.
+  Author: Mohammad Aminul Islam
+  File: index.html
+  Purpose: AutoCyber application page and markup.
 -->
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
 <head>
-<!-- DOCUMENT HEAD: Metadata, typography, Font Awesome icon library and application stylesheet. -->
-<meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1" name="viewport"/>
-<meta content="AutoCyber — web, cloud, security and marketing intelligence for digital operations." name="description"/>
-<meta content="#100d20" name="theme-color"/>
-<meta name="author" content="Mohammad Aminul Islam">
-<title>Home | AutoCyber - Intelligent. Secure. Optimized.</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
-<link href="css/style.css" rel="stylesheet"/>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>AutoCyber | Web, Cloud, Security &amp; Marketing Analyzers</title>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"
+    rel="stylesheet" />
+  <!-- Font Awesome 6 Free CDN -->
+  <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    referrerpolicy="no-referrer" rel="stylesheet" />
+  <!-- Tailwind configuration must load before the Tailwind CDN runtime. -->
+  <script src="main/client/tailwind-config.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- External Modular Stylesheets -->
+  <link href="main/client/main.css" rel="stylesheet" />
+  <link href="main/client/ai.css" rel="stylesheet" />
+  <link href="web/client/web.css" rel="stylesheet" />
+  <link href="web/client/web-tools.css" rel="stylesheet" />
+  <link href="web/client/website-analyzer/website-analyzer-engine.css" rel="stylesheet" />
+  <link href="web/client/performance-analyzer/performance-analyzer.css" rel="stylesheet" />
+  <link href="web/client/seo-analyzer/seo-analyzer.css" rel="stylesheet" />
+  <link href="web/client/meta-tag-analyzer/meta-tag-analyzer.css" rel="stylesheet" />
+  <link href="web/client/schema-validator/schema-validator.css" rel="stylesheet" />
+  <link href="web/client/sitemap-analyzer/sitemap-analyzer.css" rel="stylesheet" />
+  <link href="web/client/robots-analyzer/robots-analyzer.css" rel="stylesheet" />
+  <link href="web/client/accessibility-checker/accessibility-checker.css" rel="stylesheet" />
+  <link href="web/client/website-analyzer/website-analyzer.css" rel="stylesheet" />
+  <link href="cloud/client/cloud.css" rel="stylesheet" />
+  <link href="security/client/security.css" rel="stylesheet" />
+  <link href="marketing/client/marketing.css" rel="stylesheet" />
 </head>
-<body>
-<!-- MOBILE TOP BAR: Compact brand and navigation trigger for small screens. -->
-<div class="mobile-topbar">
-<a aria-label="AutoCyber home" class="brand" href="#home"><span class="brand-icon"><i class="fa-solid fa-cube" aria-hidden="true"></i></span>Auto<span>Cyber</span></a>
-<button aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation" class="menu" type="button"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
-</div>
-<!-- PRIMARY SIDEBAR: Brand identity, route navigation and primary call to action. -->
-<header class="header" id="site-sidebar">
-<div class="sidebar-brand-row">
-<a aria-label="AutoCyber home" class="brand" href="#home"><span class="brand-icon"><i class="fa-solid fa-cube" aria-hidden="true"></i></span><span class="brand-name">Auto<span>Cyber</span></span></a>
-<button aria-expanded="true" aria-label="Collapse sidebar" class="sidebar-collapse" title="Collapse sidebar" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2.8" y="3.2" width="18.4" height="17.6" rx="3.1" stroke="currentColor" stroke-width="1.7"/><path d="M8.1 3.7V20.3" stroke="currentColor" stroke-width="1.7"/></svg></button>
-</div>
-<p class="nav-caption">MAIN MENU</p>
-<!-- ROUTE LINKS: Hash-based navigation targets managed by main.js. -->
-<nav aria-label="Primary navigation" class="nav" id="primary-navigation">
-<a data-route="home" href="#home">
-<i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span>
-</a>
-<a data-route="web" href="#web">
-<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"/><path d="M3.5 12H20.5M12 3C14.3 5.45 15.45 8.45 15.45 12C15.45 15.55 14.3 18.55 12 21M12 3C9.7 5.45 8.55 8.45 8.55 12C8.55 15.55 9.7 18.55 12 21"/></svg><span>Web</span>
-</a>
-<a data-route="cloud" href="#cloud">
-<i class="fa-solid fa-cloud" aria-hidden="true"></i><span>Cloud</span>
-</a>
-<a href="security/index.html">
-<i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Security</span>
-</a>
-<a data-route="marketing" href="#marketing">
-<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 20V15M9 20V12M14 20V9M19 20V5M3 11.5L9 7.5L13 10L20.5 3.5"/><path d="M17 3.5H20.5V7"/></svg><span>Marketing</span>
-</a>
-<a data-route="about" href="#about">
-<i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>About</span>
-</a>
-</nav>
-<div class="sidebar-bottom"><a class="top-cta" href="#web/analyzer-form">Get started <span aria-hidden="true">↗</span></a><span class="sidebar-note">Intelligent. Secure. Optimized.</span></div>
-</header>
-<!-- MOBILE NAVIGATION OVERLAY: Dismisses the expanded navigation drawer. -->
-<button aria-label="Close navigation" class="nav-overlay" type="button"></button>
-<!-- APPLICATION MAIN: Contains the routed page views displayed by the single-page interface. -->
-<main id="app-main">
-<!-- HOME PAGE: Hero introduction, illustrative dashboard and platform solution cards. -->
-<div class="page-view" data-page="home" id="page-home">
-<section class="hero wrap">
-<div class="hero-copy">
-<div class="eyebrow">
-<i></i> INTELLIGENCE FOR THE DIGITAL FRONTIER
-        </div>
-<h1>
-          Your digital world.
-          <br/>
-<span>Intelligent. Secure.</span>
-<br/>
-          Optimized.
-        </h1>
-<p class="lead">
-          One clear view of your digital presence. Understand your website,
-          strengthen your security, and uncover opportunities to grow —
-          all from one intelligent platform.
-        </p>
-<div class="actions">
-<a class="btn primary" href="web.html#analyzer-form">
-            Analyze your website <b>→</b>
-</a>
-<a class="btn secondary" href="index.html#solutions">
-            Explore AutoCyber <b>↗</b>
-</a>
-</div>
-<p class="trust">
-          ◈   Clarity for your website. Confidence for your next move.
-        </p>
-</div>
-<!-- HERO DASHBOARD PREVIEW: Illustrative digital-health metrics and floating insight labels. -->
-<!-- DASHBOARD PREVIEW -->
-<div class="preview">
-<div class="orbit one"></div>
-<div class="orbit two"></div>
-<div class="dashboard">
-<div class="dash-head">
-<div>
-<small>AUTOCYBER OVERVIEW</small>
-<strong>Digital health snapshot</strong>
-</div>
-<label>● LIVE PREVIEW</label>
-</div>
-<div class="score-row">
-<div class="ring">
-<div>
-<b>94</b>
-<small>HEALTH SCORE</small>
-</div>
-</div>
-<div>
-<strong class="good">↗ Looking good</strong>
-<p>Your digital foundation is in a strong position.</p>
-</div>
-</div>
-<div class="metrics">
-<div>
-<i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
-<small>Performance</small>
-<b>92<span>/100</span></b>
-<em>Strong</em>
-</div>
-<div>
-<i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-<small>SEO signals</small>
-<b>88<span>/100</span></b>
-<em>Good</em>
-</div>
-<div>
-<i class="fa-solid fa-cube" aria-hidden="true"></i>
-<small>Security</small>
-<b>96<span>/100</span></b>
-<em>Strong</em>
-</div>
-</div>
-<div class="dash-foot">
-            ●   Website intelligence
-            <span>Illustrative data</span>
-</div>
-</div>
-<div class="float-chip chip-a">
-          ✧   Smart insights
-        </div>
-<div class="float-chip chip-b">
-          ⬡   Security-first thinking
-        </div>
-</div>
-</section>
-<!-- TRUST STRIP: Summarizes the platform structure and its four service pillars. -->
-<div class="proof wrap">
-<span>ONE PLATFORM</span>
-<i></i>
-<span>FOUR PILLARS</span>
-<i></i>
-<span>A CLEARER DIGITAL PICTURE</span>
-</div>
-<!-- SOLUTIONS SECTION: Overview cards for Web, Cloud, Security and Marketing. -->
-<section class="section wrap" id="solutions">
-<div class="section-head">
-<div class="eyebrow">THE AUTOCYBER ECOSYSTEM</div>
-<h2>
-          Everything connected.
-          <br/>
-<span>Nothing overlooked.</span>
-</h2>
-<p>
-          Bring the essential parts of your digital operations into one
-          cohesive experience.
-        </p>
-</div>
-<div class="cards">
-<article class="card featured">
-<div class="card-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
-<small>WEBSITE HEALTH &amp; PERFORMANCE</small>
-<h3>Web</h3>
-<p>Analyze website performance, technical SEO, availability and foundational website health.</p>
-<a href="web.html">Explore Web ↗</a>
-</article>
-<article class="card">
-<div class="card-icon cyan"><i class="fa-solid fa-cloud" aria-hidden="true"></i></div>
-<small>INFRASTRUCTURE &amp; UPTIME</small>
-<h3>Cloud</h3>
-<p>Monitor service availability, response times, SSL certificates and infrastructure signals.</p>
-<a href="cloud.html">Explore Cloud ↗</a>
-</article>
-<article class="card">
-<div class="card-icon pink"><i class="fa-solid fa-cube" aria-hidden="true"></i></div>
-<small>RISK &amp; PROTECTION</small>
-<h3>Security</h3>
-<p>Review security headers, TLS configuration, known vulnerabilities and risk signals.</p>
-<a href="security/index.html">Explore Security ↗</a>
-</article>
-<article class="card">
-<div class="card-icon blue"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></div>
-<small>SEARCH &amp; GROWTH</small>
-<h3>Marketing</h3>
-<p>Understand search visibility, website traffic, audience signals and growth opportunities.</p>
-<a href="marketing.html">Explore Marketing ↗</a>
-</article>
-</div>
-</section>
-</div>
-<!-- WEB PAGE: Website intelligence services and the interactive browser-based analyzer. -->
-<div class="page-view" data-page="web" id="page-web">
-<section class="section wrap service-section" id="web">
-<div class="section-head">
-<div class="eyebrow">WEB INTELLIGENCE</div>
-<h2>Web Solutions &amp; Intelligence</h2>
-<p>Analyze, understand and improve your website with practical tools and actionable insights.</p>
-</div>
-<div class="cards">
-<article class="card featured">
-<div class="card-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div><small>AVAILABLE AS A PROTOTYPE</small>
-<h3>Web Analyzer</h3>
-<p>Prepare a website assessment covering performance, SEO signals, availability and foundational security.</p>
-<a href="web.html#analyzer-form">Open Web Analyzer ↗</a>
-</article>
-<article class="card">
-<div class="card-icon cyan"><i class="fa-solid fa-circle-dot" aria-hidden="true"></i></div><small>PLANNED</small>
-<h3>Website Solutions</h3>
-<p>Practical guidance for website structure, usability, technical quality and ongoing improvements.</p>
-<span class="service-status">Coming soon</span>
-</article>
-<!-- TEXT & SEO TOOLKIT: Available browser-based utilities, hosted within AutoCyber. -->
-<article class="card">
-<div class="card-icon blue"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></div><small>AVAILABLE</small>
-<h3>Text &amp; SEO Toolkit</h3>
-<p>Use seven practical browser-based utilities for character counting, word counting, text conversion, URL encoding, meta tags, hashtags and text formatting.</p>
-<a href="tools/text-seo-toolkit/index.html">Explore Text &amp; SEO Toolkit ↗</a>
-</article>
-<article class="card">
-<div class="card-icon blue"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div><small>PLANNED</small>
-<h3>SEO Analyzer</h3>
-<p>Review page titles, descriptions, headings, indexing signals, sitemap and robots directives.</p>
-<span class="service-status">Coming soon</span>
-</article>
-<article class="card">
-<div class="card-icon pink"><i class="fa-solid fa-bolt" aria-hidden="true"></i></div><small>PLANNED</small>
-<h3>Performance Optimization</h3>
-<p>Identify loading and performance opportunities and prioritize improvements.</p>
-<span class="service-status">Coming soon</span>
-</article>
-</div>
-</section>
-<!-- WEBSITE ANALYZER: URL input form, progress messaging and generated assessment report. -->
-<section class="analyzer wrap" id="analyzer-form">
-<div>
-<div class="eyebrow">YOUR FIRST STEP</div>
-<h2>
-          Start with a clearer
-          <br/>
-<span>view of your website.</span>
-</h2>
-<p>Run a browser-based review of the website signals your browser is allowed to read. Some checks may be unavailable when the target website blocks cross-origin access.</p>
-</div>
-<!-- ANALYZER FORM: Accepts and validates a public website URL before starting browser-side checks. -->
-<form id="analyzerForm">
-<label for="websiteUrl">Your website URL</label>
-<div class="url-field">
-<span>◎</span>
-<input autocomplete="url" id="websiteUrl" placeholder="https://example.com" required="" type="text"/>
-<button aria-label="Analyze website" type="submit">
-            →
-          </button>
-</div>
-<p aria-live="polite" id="formNote" role="status"></p>
-</form>
-<!-- ANALYSIS RESULTS: Report summary, metric cards, findings, print/PDF action and limitations. -->
-<!-- WEBSITE ANALYSIS RESULTS -->
-<div aria-live="polite" class="analysis-results" hidden="" id="analysisResults">
-<div class="results-header">
-<div>
-<div class="eyebrow">WEBSITE INTELLIGENCE REPORT</div>
-<h2>
-              Analysis <span>overview.</span>
-</h2>
-<p id="analyzedWebsite">
-              Preparing your website analysis...
-            </p>
-</div>
-<div class="results-status" id="analysisStatus">
-            Ready
+
+<body class="cyber-grid-bg min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+  <!-- Toast Notification Container -->
+  <div class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"
+    id="toast-container"></div>
+  <!-- Mobile Navigation Overlay & Slide-out Drawer -->
+  <div class="fixed inset-0 bg-black/75 backdrop-blur-sm z-40 lg:hidden" id="mobile-nav-overlay"
+    onclick="toggleMobileNav(false)"></div>
+  <aside
+    class="fixed top-0 left-0 bottom-0 w-80 max-w-[85vw] bg-[#070b16] border-r border-indigo-500/25 z-50 flex flex-col justify-between lg:hidden"
+    id="mobile-nav-drawer">
+    <div>
+      <!-- Mobile Drawer Header -->
+      <div class="p-5 border-b border-indigo-500/20 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <img alt="AutoCyber logo" class="w-[50px] h-[50px] shrink-0" role="img"
+            src="main/client/autocyber-images/autocyber-logo.svg" />
+          <div>
+            <span class="font-extrabold text-lg tracking-tight text-white block leading-none">Auto<span
+                class="text-cyan-400">Cyber</span></span>
+            <span class="text-[11px] font-mono text-slate-400">v4.2 • Autonomous Core</span>
           </div>
-</div>
-<!-- RESULT CARDS -->
-<div class="results-grid">
-<article class="result-card">
-<span class="result-icon"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></span>
-<h3>SEO Analysis</h3>
-<strong id="seoScore">—</strong>
-<p id="seoSummary">
-              Search engine optimization signals
-            </p>
-</article>
-<article class="result-card">
-<span class="result-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
-<h3>Performance</h3>
-<strong id="performanceScore">—</strong>
-<p id="performanceSummary">
-              Website performance indicators
-            </p>
-</article>
-<article class="result-card">
-<span class="result-icon"><i class="fa-solid fa-cube" aria-hidden="true"></i></span>
-<h3>Security</h3>
-<strong id="securityScore">—</strong>
-<p id="securitySummary">
-              Basic website security signals
-            </p>
-</article>
-<article class="result-card">
-<span class="result-icon"><i class="fa-solid fa-circle-dot" aria-hidden="true"></i></span>
-<h3>Availability</h3>
-<strong id="availabilityStatus">—</strong>
-<p id="availabilitySummary">
-              Website availability information
-            </p>
-</article>
-</div>
-<!-- ANALYSIS FINDINGS -->
-<!-- FINDINGS PANEL: Detailed verified checks, browser limitations and recommendations. -->
-<div class="findings-panel">
-<h3>Analysis findings</h3>
-<div id="analysisFindings">Your verified checks, limitations and recommendations will appear here.</div>
-</div>
-<!-- PDF REPORT -->
-<div class="report-actions">
-<button disabled="" id="downloadReport" type="button">
-            Download PDF Report ↓
+        </div>
+        <button aria-label="Close mobile menu"
+          class="w-9 h-9 rounded-lg bg-slate-900 border border-indigo-500/30 text-slate-300 hover:text-cyan-400 flex items-center justify-center ac-gradient-stroke-white-hover"
+          onclick="toggleMobileNav(false)">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
+      <!-- Mobile Nav Links -->
+      <div class="p-4 space-y-1.5">
+        <p class="px-3 pb-1 text-[11px] font-mono uppercase tracking-wider text-slate-500">Core Modules</p>
+        <button
+          class="nav-item active w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-900/70"
+          data-route="home" onclick="navigateTo('home', true)">
+          <i aria-hidden="true" class="fa-solid fa-house w-5 text-center text-cyan-400"></i>
+          <span>Home</span>
+        </button>
+        <button
+          class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-900/70"
+          data-route="web" onclick="navigateTo('web', true)">
+          <i class="fa-solid fa-globe w-5 text-center text-cyan-400"></i>
+          <span>Web</span>
+        </button>
+        <button
+          class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-900/70"
+          data-route="cloud" onclick="navigateTo('cloud', true)">
+          <i class="fa-solid fa-cloud w-5 text-center text-indigo-400"></i>
+          <span>Cloud</span>
+        </button>
+        <button
+          class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-900/70"
+          data-route="security" onclick="navigateTo('security', true)">
+          <i class="fa-solid fa-shield-halved w-5 text-center text-fuchsia-400"></i>
+          <span>Security</span>
+        </button>
+        <button
+          class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-900/70"
+          data-route="about" onclick="navigateTo('about', true)">
+          <i class="fa-solid fa-circle-nodes w-5 text-center text-amber-400"></i>
+          <span>About</span>
+        </button>
+        <button type="button"
+          class="mobile-ai-nav w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300"
+          aria-label="Open AI Assistant chat support"
+          onclick="toggleMobileNav(false); document.getElementById('sidebar-ai-launcher')?.click();">
+          <span class="mobile-ai-nav-visual" aria-hidden="true">
+            <span class="sidebar-ai-orbit sidebar-ai-orbit-one"></span>
+            <span class="sidebar-ai-orbit sidebar-ai-orbit-two"></span>
+            <span class="sidebar-ai-glow"></span>
+            <img class="sidebar-ai-logo" src="main/client/autocyber-images/ai-assistant-logo.svg" alt="" />
+            <span class="sidebar-ai-node"></span>
+          </span>
+          <span class="mobile-ai-nav-label">AI Assistant</span>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Drawer Footer -->
+    <div class="p-4 border-t border-indigo-500/20 bg-slate-950/60">
+      <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Mesh Operational</span>
+        <span class="font-mono text-cyan-400">99.998% SLA</span>
+      </div>
+      <p class="text-[11px] text-slate-500">Onsite &amp; Remote Autonomous Engineering</p>
+    </div>
+  </aside>
+  <!-- Main Application Shell -->
+  <div class="flex flex-1 min-h-screen">
+    <!-- Desktop Collapsible Sidebar -->
+    <aside
+      class="hidden lg:flex flex-col justify-between bg-[#070b16]/95 border-r border-indigo-500/20 sticky top-0 h-screen z-30 shrink-0"
+      id="desktop-sidebar">
+      <div>
+        <!-- Sidebar Top Header -->
+        <div class="sidebar-header h-20 px-4 border-b border-indigo-500/20 flex items-center justify-between gap-2">
+          <a class="sidebar-brand-wrap flex items-center gap-3 min-w-0" href="#home"
+            onclick="event.preventDefault(); navigateTo('home')">
+            <img alt="AutoCyber logo" class="w-[50px] h-[50px] shrink-0" role="img"
+              src="main/client/autocyber-images/autocyber-logo.svg" />
+            <div class="sidebar-brand-text truncate">
+              <span class="font-extrabold text-lg tracking-tight text-white block leading-none">Auto<span
+                  class="text-cyan-400">Cyber</span></span>
+              <span class="text-[11px] font-mono text-slate-400">Enterprise Mesh</span>
+            </div>
+          </a>
+          <button aria-expanded="true" aria-label="Collapse sidebar" class="sidebar-collapse" id="sidebar-collapse-btn"
+            title="Collapse sidebar" type="button">
+            <svg aria-hidden="true" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <rect height="17.6" rx="3.1" stroke="currentColor" stroke-width="1.7" width="18.4" x="2.8" y="3.2"></rect>
+              <path d="M8.1 3.7V20.3" stroke="currentColor" stroke-width="1.7"></path>
+            </svg>
           </button>
-</div>
-<p class="results-disclaimer">Browser-only assessment. Cross-origin restrictions can prevent access to page content and headers. This is not a full SEO, performance, availability or security audit.</p>
-</div>
-</section>
-</div>
-<!-- CLOUD PAGE: Planned monitoring and infrastructure insight service cards. -->
-<div class="page-view" data-page="cloud" id="page-cloud">
-<section class="section wrap service-section" id="cloud">
-<div class="section-head">
-<div class="eyebrow">CLOUD INTELLIGENCE</div><h2>Cloud</h2>
-<p>Monitor availability and understand the health of the services and infrastructure your digital work depends on.</p>
-</div>
-<div class="cards">
-<article class="card featured"><div class="card-icon cyan"><i class="fa-solid fa-cloud" aria-hidden="true"></i></div><small>MONITORING WORKSPACE</small><h3>Cloud Monitoring</h3><p>Check service availability, analyze response times, review infrastructure metrics and document incidents.</p><a href="cloud/cloud.html">Open Cloud Monitoring ↗</a></article>
-<article class="card"><div class="card-icon"><i class="fa-solid fa-clock" aria-hidden="true"></i></div><small>PLANNED</small><h3>Uptime Monitoring</h3><p>Schedule availability checks and review uptime history for a monitored website.</p><span class="service-status">Coming soon</span></article>
-<article class="card"><div class="card-icon blue"><i class="fa-solid fa-circle-dot" aria-hidden="true"></i></div><small>PLANNED</small><h3>SSL &amp; DNS Monitoring</h3><p>Review certificate validity, expiration dates and DNS resolution signals.</p><span class="service-status">Coming soon</span></article>
-<article class="card"><div class="card-icon pink"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div><small>PLANNED</small><h3>Infrastructure Insights</h3><p>Bring service health indicators and operational observations into one view.</p><span class="service-status">Coming soon</span></article>
-</div>
-</section>
-</div>
-<!-- SECURITY PAGE: Six integrated SOC-Tools applications. -->
-<div class="page-view" data-page="security" id="page-security">
-<section class="section wrap service-section" id="security">
-<div class="section-head">
-<div class="eyebrow">SECURITY INTELLIGENCE</div><h2>Security</h2>
-<p>Explore practical cybersecurity utilities for threat intelligence, log analysis, vulnerability assessment, domain intelligence, cloud security and risk reporting.</p>
-</div>
-<div class="cards">
-<article class="card featured"><div class="card-icon pink"><i class="fa-solid fa-radar" aria-hidden="true"></i></div><small>THREAT INTELLIGENCE & LOG TRIAGE</small><h3>CTI Lite SIEM</h3><p>Match indicators of compromise against exported Windows event logs and review findings in a shareable JSON report.</p><p class="security-features">IOC matching · Windows logs · JSON report</p><a href="security/apps/cti-lite-siem/index.html">Open CTI Lite SIEM ↗</a></article>
-<article class="card"><div class="card-icon "><i class="fa-solid fa-wave-square" aria-hidden="true"></i></div><small>SECURITY MONITORING & DETECTION</small><h3>Log Analysis & Detection</h3><p>Analyze pasted authentication and web logs, apply lightweight detection rules, and build incident timelines.</p><p class="security-features">Brute force · Web logs · Timelines</p><a href="security/apps/log-analysis-detection/index.html">Open Log Analysis & Detection ↗</a></article>
-<article class="card"><div class="card-icon blue"><i class="fa-solid fa-bug" aria-hidden="true"></i></div><small>VULNERABILITY INTELLIGENCE</small><h3>Vulnerability Assessment Helpers</h3><p>Look up dependency vulnerabilities and CVEs, triage pasted Nmap output, and review HTTP security headers.</p><p class="security-features">OSV · NVD · Nmap · Headers</p><a href="security/apps/vulnerability-assessment/index.html">Open Vulnerability Assessment Helpers ↗</a></article>
-<article class="card"><div class="card-icon cyan"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></div><small>DOMAIN RECONNAISSANCE</small><h3>WHOIS & DNS Intelligence</h3><p>Collect DNS-over-HTTPS records and RDAP registration information for a domain or hostname.</p><p class="security-features">DNS · RDAP · JSON export</p><a href="security/apps/whois-dns-intelligence/index.html">Open WHOIS & DNS Intelligence ↗</a></article>
-<article class="card"><div class="card-icon cyan"><i class="fa-solid fa-cloud" aria-hidden="true"></i></div><small>CLOUD & APPLICATION SECURITY</small><h3>Cloud & DevSecOps Lite</h3><p>Run static, non-invasive checks on pasted IaC, secrets, CI/CD configurations, and IAM policies.</p><p class="security-features">Terraform · Kubernetes · CI/CD · IAM</p><a href="security/apps/cloud-devsecops-lite/index.html">Open Cloud & DevSecOps Lite ↗</a></article>
-<article class="card"><div class="card-icon blue"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div><small>RISK & SECURITY GOVERNANCE</small><h3>Security Reporting & Decision Support</h3><p>Score risks, prioritize vulnerabilities, and prepare consistent security decision-support summaries.</p><p class="security-features">Risk scoring · Prioritization · Reporting</p><a href="security/apps/security-reporting/index.html">Open Security Reporting & Decision Support ↗</a></article>
-</div>
-<p class="security-disclaimer">These are lightweight analyst-assistance utilities, not a replacement for an enterprise SIEM, EDR, vulnerability scanner or incident-response platform. Some features query public external APIs; review each tool's guidance before submitting sensitive data.</p>
-</section>
-</div>
-<!-- MARKETING PAGE: Planned search visibility, AI visibility and competitor insight cards. -->
-<div class="page-view" data-page="marketing" id="page-marketing">
-<section class="section wrap service-section" id="marketing">
-<div class="section-head">
-<div class="eyebrow">MARKETING INTELLIGENCE</div><h2>Marketing</h2>
-<p>Understand search presence, website engagement and opportunities to improve digital reach and growth.</p>
-</div>
-<div class="cards">
-<article aria-labelledby="marketing-analyzer-title" class="card featured" data-service="marketing-analyzer" id="marketing-analyzer"><div class="card-icon blue"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></div><small>AVAILABLE · BROWSER-BASED</small><h3 id="marketing-analyzer-title">Marketing Analyzer</h3><p>Analyze campaign performance, website engagement, search visibility, social results and conversion funnels with downloadable reports.</p><a href="marketing/marketing-analyzer/index.html">Open Marketing Analyzer ↗</a></article>
-<article class="card"><div class="card-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div><small>PLANNED</small><h3>Search Visibility</h3><p>Understand organic search queries, clicks, impressions and page performance when data is available.</p><span class="service-status">Coming soon</span></article>
-<article class="card"><div class="card-icon cyan"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></div><small>PLANNED</small><h3>AI Visibility Insights</h3><p>Explore brand presence in AI-powered discovery with clearly explained assessment methods.</p><span class="service-status">Coming soon</span></article>
-<article class="card"><div class="card-icon pink"><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i></div><small>PLANNED</small><h3>Competitor Insights</h3><p>Compare publicly observable website and search signals to identify potential opportunities.</p><span class="service-status">Coming soon</span></article>
-</div>
-</section>
-</div>
-<!-- ABOUT PAGE: Product purpose and the unified digital-intelligence vision. -->
-<div class="page-view" data-page="about" id="page-about">
-<section class="about wrap" id="about">
-<div class="about-symbol"><i class="fa-solid fa-cube" aria-hidden="true"></i></div>
-<div>
-<div class="eyebrow">BUILT FOR WHAT'S NEXT</div>
-<h2>
-          Make your next digital move
-          <br/>
-<span>with confidence.</span>
-</h2>
-<p>
-          AutoCyber is being developed as a unified platform for web, cloud,
-          security and marketing intelligence, with automation across its services.
-        </p>
-</div>
-</section>
-</div>
-</main>
-<!-- SITE FOOTER: Copyright, product identity and back-to-top navigation. -->
-<footer class="footer wrap">
-<a class="brand" href="#home"><span class="brand-icon"><i class="fa-solid fa-cube" aria-hidden="true"></i></span>Auto<span>Cyber</span></a>
-<span>© <b id="year"></b> AutoCyber. Built for a smarter digital future.</span>
-<a href="#home">Back to top ↑</a>
+        </div>
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary Sidebar Navigation" class="p-3.5 space-y-1.5">
+          <div class="sidebar-section-title px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider text-slate-500">
+            Architecture Views
+          </div>
+          <button
+            class="nav-item active w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-900/70"
+            data-route="home" onclick="navigateTo('home')" title="Home &amp; Web Assets">
+            <i aria-hidden="true" class="fa-solid fa-house w-5 text-center text-cyan-400 text-base"></i>
+            <span class="sidebar-label truncate">Home</span>
+          </button>
+          <button
+            class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-900/70"
+            data-route="web" onclick="navigateTo('web')" title="Web Engineering">
+            <i class="fa-solid fa-globe w-5 text-center text-cyan-400 text-base"></i>
+            <span class="sidebar-label truncate">Web</span>
+          </button>
+          <button
+            class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-900/70"
+            data-route="cloud" onclick="navigateTo('cloud')" title="Cloud Assets">
+            <i class="fa-solid fa-cloud w-5 text-center text-indigo-400 text-base"></i>
+            <span class="sidebar-label truncate">Cloud</span>
+          </button>
+          <button
+            class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-900/70"
+            data-route="security" onclick="navigateTo('security')" title="Security Assets">
+            <i class="fa-solid fa-shield-halved w-5 text-center text-fuchsia-400 text-base"></i>
+            <span class="sidebar-label truncate">Security</span>
+          </button>
+          <button
+            class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-900/70"
+            data-route="marketing" onclick="navigateTo('marketing')" title="Marketing Assets">
+            <i class="fa-solid fa-chart-line w-5 text-center text-orange-400 text-base"></i>
+            <span class="sidebar-label truncate">Marketing</span>
+          </button>
+          <button
+            class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-900/70"
+            data-route="about" onclick="navigateTo('about')" title="About AutoCyber">
+            <i class="fa-solid fa-circle-nodes w-5 text-center text-amber-400 text-base"></i>
+            <span class="sidebar-label truncate">About</span>
+          </button>
+        </nav>
+      </div>
+      <!-- Sidebar AI Assistant Card -->
+      <div class="p-3.5 sidebar-ai-wrap">
+        <button type="button" id="sidebar-ai-launcher" aria-label="Open AI Assistant chat support"
+          aria-haspopup="dialog" aria-expanded="false" class="sidebar-ai-card">
+          <div class="sidebar-ai-copy">
+            <span class="sidebar-ai-eyebrow">INTELLIGENT WORKFLOWS</span>
+            <strong>AI Assistant</strong>
+            <small>Chat support · Online</small>
+          </div>
+          <div aria-hidden="true" class="sidebar-ai-visual">
+            <span class="sidebar-ai-orbit sidebar-ai-orbit-one"></span>
+            <span class="sidebar-ai-orbit sidebar-ai-orbit-two"></span>
+            <span class="sidebar-ai-glow"></span>
+            <img class="sidebar-ai-logo" src="main/client/autocyber-images/ai-assistant-logo.svg" alt="" />
+            <span class="sidebar-ai-node"></span>
+          </div>
+        </button>
+      </div>
+      <!-- Sidebar Bottom Telemetry Card -->
+      <div class="p-3.5">
+        <div
+          class="sidebar-status-card rounded-2xl p-4 bg-gradient-to-br from-slate-900/90 to-[#0c1224] border border-indigo-500/25">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              Core Engine
+            </span>
+            <span class="text-[11px] font-mono text-cyan-400">ACTIVE</span>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-relaxed mb-3">
+            Autonomous &amp; AI - Web, Cloud, Security &amp; Marketing at Scale.
+          </p>
+        </div>
+      </div>
+    </aside>
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header / Mobile Ham Bar -->
+      <header
+        class="sticky top-0 z-20 h-20 lg:hidden bg-[#050811]/85 backdrop-blur-xl border-b border-indigo-500/20 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <!-- Left: Mobile Hamburger + Mobile Brand + Active Breadcrumb -->
+        <div class="flex items-center gap-3.5">
+          <button aria-expanded="false" aria-label="Toggle mobile navigation" class="mobile-ham-btn lg:hidden"
+            id="mobile-ham-button" onclick="toggleMobileNav()">
+            <span class="ham-line"></span>
+            <span class="ham-line"></span>
+            <span class="ham-line"></span>
+          </button>
+          <a class="flex lg:hidden items-center gap-2.5" href="#home"
+            onclick="event.preventDefault(); navigateTo('home')">
+            <img alt="AutoCyber logo" class="w-[45px] h-[45px] shrink-0" role="img"
+              src="main/client/autocyber-images/autocyber-logo.svg" />
+            <span class="font-extrabold text-lg tracking-tight text-white">Auto<span
+                class="text-cyan-400">Cyber</span></span>
+          </a>
+        </div>
+        <!-- Header actions removed from the home hero area -->
+      </header>
+      <!-- MAIN CONTENT VIEWPORT -->
+      <main class="flex-1 px-4 sm:px-6 lg:px-10 py-8 max-w-7xl w-full mx-auto">
+        <!-- PAGE 1: HOME (index.html & web/client/) -->
+        <section class="page-section active space-y-10" id="page-home">
+          <!-- Hero Showcase -->
+          <div class="cyber-panel rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none">
+            </div>
+            <div
+              class="absolute -bottom-24 -left-24 w-72 h-72 bg-fuchsia-500/10 rounded-full blur-3xl pointer-events-none">
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+              <div class="lg:col-span-7 space-y-6">
+                <div
+                  class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-mono">
+                  <i class="fa-solid fa-microchip"></i>
+                  <span>AUTOCYBER UNIFIED ENTERPRISE ARCHITECTURE</span>
+                </div>
+                <h1
+                  class="text-[1.3125rem] sm:text-[1.575rem] lg:text-[2.1rem] font-extrabold tracking-tight text-white leading-[1.15]">
+                  <span class="brand-gradient-text">Autonomous &amp; AI - Web, Cloud, Security &amp; Marketing at
+                    Scale.</span>
+                </h1>
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                  An integrated technology platform combining high-performance web infrastructure, multi-region cloud
+                  operations, comprehensive security solutions, and data-driven marketing operations.
+                </p>
+                <div class="home-hero-monitoring-actions flex flex-row flex-wrap items-center gap-2 sm:gap-3.5 pt-2">
+                  <button
+                    class="ac-gradient-stroke-white-hover px-3 sm:px-6 py-3.5 rounded-xl bg-slate-900/90 border border-indigo-500/35 text-xs sm:text-sm font-semibold text-slate-200 flex w-auto shrink-0 justify-center items-center gap-2.5 transition whitespace-nowrap"
+                    onclick="navigateTo('cloud')">
+                    <i class="fa-solid fa-shield-virus text-fuchsia-400"></i>
+                    <span>Cloud Security Analyzer</span>
+                  </button>
+                  <button
+                    class="ac-gradient-stroke-white-hover px-3 sm:px-6 py-3.5 rounded-xl bg-slate-900/90 border border-indigo-500/35 text-xs sm:text-sm font-semibold text-slate-200 flex w-auto shrink-0 justify-center items-center gap-2.5 transition whitespace-nowrap"
+                    onclick="navigateTo('marketing')">
+                    <i class="fa-solid fa-chart-line text-purple-400"></i>
+                    <span>Marketing Analyzer</span>
+                  </button>
+                </div>
+                <!-- Live Metrics Strip -->
+                <div class="grid grid-cols-3 gap-4 pt-4 border-t border-indigo-500/20">
+                  <div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-white font-mono">99.998%</div>
+                    <div class="text-xs text-slate-400 mt-0.5">Edge Uptime SLA</div>
+                  </div>
+                  <div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-cyan-400 font-mono">&lt; 14ms</div>
+                    <div class="text-xs text-slate-400 mt-0.5">Global Anycast Latency</div>
+                  </div>
+                  <div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-fuchsia-400 font-mono">2.4M/s</div>
+                    <div class="text-xs text-slate-400 mt-0.5">Threats Neutralized</div>
+                  </div>
+                </div>
+              </div>
+              <!-- Right Hero Centerpiece -->
+              <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                <div class="relative w-96 h-96 sm:w-[432px] sm:h-[432px] flex items-center justify-center">
+                  <div class="absolute inset-0 rounded-full border border-dashed border-cyan-400/30 logo-halo"></div>
+                  <div class="absolute inset-3 rounded-full border border-fuchsia-500/25"></div>
+                  <img alt="AutoCyber logo"
+                    class="w-[336px] h-[336px] sm:w-96 sm:h-96 drop-shadow-[0_0_28px_rgba(99,102,241,0.45)]" role="img"
+                    src="main/client/autocyber-images/autocyber-logo.svg" />
+                </div>
+                <div
+                  class="mt-4 px-4 py-2 rounded-xl bg-slate-950/90 border border-indigo-500/30 flex items-center gap-3 text-xs font-mono">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="text-slate-300">BRIDGE_NODE_SYNC:</span>
+                  <span class="text-cyan-400 font-semibold">VERIFIED</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Interactive Stack Provisioning Simulator (web/client/web.js) -->
+          <div class="cyber-panel rounded-3xl p-6 sm:p-8" id="instant-stack-provisioning">
+            <div
+              class="flex flex-col xl:flex-row xl:items-end justify-between gap-5 pb-6 border-b border-indigo-500/20">
+              <div class="max-w-2xl">
+                <div
+                  class="inline-flex items-center gap-2 rounded-full bg-cyan-500/10 border border-cyan-400/20 px-3 py-1 text-[10px] font-mono tracking-wider text-cyan-300">
+                  <i class="fa-solid fa-cubes-stacked"></i> INTERACTIVE DEPLOYMENT LAB <span class="text-slate-500">·
+                    PREVIEW</span></div>
+                <h3 class="text-xl sm:text-2xl font-bold text-white mt-3">Instant Stack Provisioning</h3>
+                <p class="text-sm text-slate-400 mt-2">Configure a deployment blueprint, execute the build sequence, and
+                  review the projected infrastructure rollout.</p>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2.5 xl:min-w-[560px]">
+                <label class="sr-only" for="deploy-stack-select">Choose deployment blueprint</label>
+                <select
+                  class="flex-1 min-w-[180px] bg-slate-950 border border-indigo-500/30 rounded-xl px-3.5 py-3 text-xs text-slate-200 focus:outline-none focus:border-cyan-400"
+                  id="deploy-stack-select">
+                  <option value="Full-Stack Autonomous Mesh">Full-Stack Autonomous Mesh</option>
+                  <option value="Zero-Trust Cloud Enclave">Zero-Trust Cloud Enclave</option>
+                  <option value="High-Conversion Edge Store">High-Conversion Edge Store</option>
+                  <option value="Cloud-Native Kubernetes Fabric">Cloud-Native Kubernetes Fabric</option>
+                </select>
+                <button type="button"
+                  class="ac-gradient-stroke-white-hover w-full sm:w-[160px] min-w-[160px] px-6 py-3 rounded-xl border border-indigo-400/30 bg-indigo-500/10 text-indigo-200 text-xs font-semibold flex items-center justify-center gap-2 whitespace-nowrap transition-colors"
+                  id="deploy-new-build-btn" aria-label="Reset build state and start a new build"><i
+                    class="fa-solid fa-rotate-left"></i><span>New Build</span></button>
+                <button
+                  class="deploy-build-gradient ac-gradient-stroke-white-hover w-full sm:w-[160px] min-w-[160px] px-5 py-3 rounded-xl text-xs font-semibold text-white flex items-center justify-center gap-2 whitespace-nowrap"
+                  id="run-deploy-btn" onclick="simulateWebDeployment()"><i class="fa-solid fa-play"></i><span>Execute
+                    Build</span></button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mt-5">
+              <div class="lg:col-span-7 rounded-2xl border border-indigo-500/20 bg-slate-950/55 p-4 sm:p-5">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="text-xs font-semibold text-white">Blueprint configuration</div><span
+                    class="text-[10px] font-mono text-cyan-300" id="deploy-blueprint-status">READY TO CONFIGURE</span>
+                </div>
+                <p class="text-sm text-slate-400 mt-2" id="deploy-blueprint-description">A resilient application mesh
+                  with distributed edge delivery, service routing, and automated recovery.</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4" id="deploy-blueprint-specs">
+                  <div class="rounded-xl bg-slate-900 border border-white/5 p-3">
+                    <div class="text-[10px] text-slate-500">TOPOLOGY</div>
+                    <div class="text-xs font-semibold text-cyan-200 mt-1" id="deploy-spec-topology">Mesh</div>
+                  </div>
+                  <div class="rounded-xl bg-slate-900 border border-white/5 p-3">
+                    <div class="text-[10px] text-slate-500">REGIONS</div>
+                    <div class="text-xs font-semibold text-white mt-1" id="deploy-spec-regions">3 regions</div>
+                  </div>
+                  <div class="rounded-xl bg-slate-900 border border-white/5 p-3">
+                    <div class="text-[10px] text-slate-500">EDGE NODES</div>
+                    <div class="text-xs font-semibold text-white mt-1" id="deploy-spec-nodes">42 PoPs</div>
+                  </div>
+                  <div class="rounded-xl bg-slate-900 border border-white/5 p-3">
+                    <div class="text-[10px] text-slate-500">SECURITY</div>
+                    <div class="text-xs font-semibold text-emerald-300 mt-1" id="deploy-spec-security">Advanced Defense
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-5">
+                  <div class="flex items-center justify-between text-[10px] font-mono text-slate-500"><span>DEPLOYMENT
+                      PIPELINE</span><span id="deploy-progress-label">0%</span></div>
+                  <div class="h-2 rounded-full bg-slate-800 overflow-hidden mt-2">
+                    <div class="h-full w-0 rounded-full deploy-progress-gradient transition-all duration-500"
+                      id="deploy-progress-bar"></div>
+                  </div>
+                  <div class="grid grid-cols-4 gap-2 mt-3" id="deploy-stage-list">
+                    <div class="deploy-stage is-current"><i class="fa-solid fa-sliders"></i><span>Configure</span></div>
+                    <div class="deploy-stage"><i class="fa-solid fa-box"></i><span>Package</span></div>
+                    <div class="deploy-stage"><i class="fa-solid fa-shield-halved"></i><span>Secure</span></div>
+                    <div class="deploy-stage"><i class="fa-solid fa-globe"></i><span>Distribute</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 rounded-2xl border border-indigo-500/20 bg-slate-950/55 p-4 sm:p-5">
+                <div class="flex items-center justify-between">
+                  <div class="text-xs font-semibold text-white">Infrastructure topology</div><span
+                    class="text-[10px] font-mono text-slate-500" id="deploy-topology-state">IDLE</span>
+                </div>
+                <div class="deploy-topology mt-4" aria-label="Illustrative deployment preview infrastructure topology">
+                  <div class="deploy-topology-core"><i class="fa-solid fa-cubes-stacked"></i><span>APP CORE</span></div>
+                  <div class="deploy-topology-line"></div>
+                  <div class="deploy-topology-nodes">
+                    <div><i class="fa-solid fa-cloud"></i><span>REGION 01</span></div>
+                    <div><i class="fa-solid fa-cloud"></i><span>REGION 02</span></div>
+                    <div><i class="fa-solid fa-cloud"></i><span>REGION 03</span></div>
+                  </div>
+                  <div class="deploy-topology-edge"><i class="fa-solid fa-globe"></i><span>GLOBAL EDGE NETWORK · 42
+                      PoPs</span></div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 mt-4">
+                  <div class="rounded-xl bg-slate-900/80 p-2.5 text-center">
+                    <div class="text-lg font-bold text-cyan-300 font-mono" id="deploy-metric-regions">03</div>
+                    <div class="text-[9px] text-slate-500">REGIONS</div>
+                  </div>
+                  <div class="rounded-xl bg-slate-900/80 p-2.5 text-center">
+                    <div class="text-lg font-bold text-indigo-300 font-mono" id="deploy-metric-nodes">42</div>
+                    <div class="text-[9px] text-slate-500">EDGE PoPs</div>
+                  </div>
+                  <div class="rounded-xl bg-slate-900/80 p-2.5 text-center">
+                    <div class="text-lg font-bold text-emerald-300 font-mono" id="deploy-metric-health">—</div>
+                    <div class="text-[9px] text-slate-500">HEALTH</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mt-4">
+              <div
+                class="lg:col-span-8 rounded-2xl bg-[#04070f] border border-indigo-500/20 p-4 font-mono text-[11px] sm:text-xs"
+                aria-live="polite">
+                <div class="flex items-center justify-between gap-3 mb-3">
+                  <div class="flex items-center gap-3"><span class="text-slate-300 font-semibold"><i
+                        class="fa-solid fa-terminal text-cyan-400 mr-2"></i>Build output</span><span
+                      class="text-[9px] tracking-wider text-slate-500" id="deploy-terminal-status">WAITING FOR
+                      EXECUTION</span></div><button type="button" id="deploy-terminal-clear"
+                    class="text-[10px] text-slate-400 hover:text-cyan-300 transition-colors"
+                    aria-label="Clear build output">CLEAR</button>
+                </div>
+                <div class="space-y-1.5 max-h-44 overflow-y-auto" id="deploy-terminal">
+                  <div class="text-slate-500">// AutoCyber simulator ready. Choose a blueprint and run a deployment
+                    preview.</div>
+                  <div class="text-emerald-400">✓ [init] Runtime modules loaded</div>
+                  <div class="text-cyan-400">✓ [edge] 42 global PoPs represented in preview</div>
+                </div>
+              </div>
+              <div
+                class="lg:col-span-4 rounded-2xl border border-indigo-500/20 bg-slate-950/55 p-4 flex flex-col justify-between gap-4"
+                id="deploy-result-card" aria-live="polite">
+                <div>
+                  <div class="text-[10px] font-mono tracking-wider text-slate-500">BUILD SUMMARY</div>
+                  <div class="text-base font-bold text-white mt-2" id="deploy-result-title">Awaiting build</div>
+                  <p class="text-xs text-slate-400 mt-1" id="deploy-result-copy">Your deployment preview report will
+                    appear here after execution.</p>
+                </div>
+                <div class="rounded-xl border border-amber-500/20 bg-amber-500/5 px-3 py-2.5">
+                  <div class="flex items-center gap-2 text-[10px] font-semibold text-amber-300"><i
+                      class="fa-solid fa-circle-info"></i> PREVIEW MODE</div>
+                  <p class="text-[10px] text-slate-500 mt-1">No cloud resources are created. Connect a provisioning
+                    server for live deployment.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- PAGE 2: WEB ENGINEERING (web/client/) -->
+        <section class="page-section space-y-8" id="page-web">
+          <div class="cyber-panel rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none">
+            </div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-8 space-y-5">
+                <div
+                  class="inline-flex items-center gap-2 rounded-full bg-cyan-500/10 border border-cyan-400/30 px-3.5 py-1.5 text-xs font-mono text-cyan-300">
+                  <i class="fa-solid fa-globe"></i><span>WEB-ASSETS / WEB ENGINEERING</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">Web Engineering
+                  <span class="brand-gradient-text">Workspace</span></h1>
+                <p class="text-slate-300 leading-relaxed max-w-2xl">Plan, inspect, and optimize the web experience with
+                  a unified workspace for website intelligence, performance, accessibility, and edge deployment.</p>
+                <!-- Hero action buttons removed; tool access is provided by the workspace cards below. -->
+              </div>
+              <div class="lg:col-span-4 cyber-panel rounded-2xl p-5">
+                <div class="flex items-center justify-between text-xs font-mono text-slate-400"><span>WEB
+                    RUNTIME</span><span class="web-runtime-ready text-emerald-400"><i class="web-runtime-ready-dot"
+                      aria-hidden="true"></i> READY</span></div>
+                <div class="mt-5 flex items-end gap-2"><span
+                    class="text-4xl font-extrabold text-cyan-300 font-mono">42</span><span
+                    class="text-xs text-slate-400 mb-1.5">edge locations configured</span></div>
+                <div class="web-runtime-progress-track h-2 rounded-full bg-slate-800 overflow-hidden mt-4"
+                  role="progressbar" aria-label="Edge network configuration indicator" aria-valuemin="0"
+                  aria-valuemax="100" aria-valuenow="92">
+                  <div class="web-runtime-progress-fill web-runtime-progress-full h-full w-[92%] rounded-full"></div>
+                </div>
+                <div class="flex justify-between mt-2 text-[10px] font-mono text-slate-500"><span>EDGE
+                    NETWORK</span><span>CONFIGURED</span></div>
+              </div>
+            </div>
+          </div>
+          
+          <section aria-label="Website Intelligence tools" class="relative">
+            <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-4" id="web-tool-grid" aria-label="Eight Web Engineering analysis tools">
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="website" onclick="selectWebTool('website')"><span class="text-[10px] font-mono tracking-wider text-cyan-400">WEBSITE INTELLIGENCE</span><span class="block text-xl sm:text-2xl font-bold text-white mt-2">Website Analyzer</span><span class="block text-xs text-slate-400 mt-2">Document structure · Technical signals · Resource inventory</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="performance" onclick="selectWebTool('performance')"><span class="text-[10px] font-mono tracking-wider text-cyan-400">RUNTIME EFFICIENCY</span><span class="block text-xl sm:text-2xl font-bold text-white mt-2">Performance Analyzer</span><span class="block text-xs text-slate-400 mt-2">Asset footprint · Render-blocking signals · Image hints</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="seo" onclick="selectWebTool('seo')"><span class="text-[10px] font-mono tracking-wider text-cyan-400">SEARCH VISIBILITY</span><span class="block text-xl sm:text-2xl font-bold text-cyan-300 mt-2">SEO Analyzer</span><span class="block text-xs text-slate-400 mt-2">Indexing signals · Canonical · Headings · Links</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="meta" onclick="selectWebTool('meta')"><span class="text-[10px] font-mono tracking-wider text-cyan-400">PAGE METADATA</span><span class="block text-xl sm:text-2xl font-bold text-white mt-2">Meta Tag Analyzer</span><span class="block text-xs text-slate-400 mt-2">Title · Description · Open Graph · Twitter Cards</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="schema" onclick="selectWebTool('schema')"><span class="text-[10px] font-mono tracking-wider text-indigo-300">STRUCTURED DATA</span><span class="block text-xl sm:text-2xl font-bold text-indigo-300 mt-2">Schema Markup Validator</span><span class="block text-xs text-slate-400 mt-2">JSON-LD parsing · Context · Type and graph review</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open validator</span></button>
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="sitemap" onclick="selectWebTool('sitemap')"><span class="text-[10px] font-mono tracking-wider text-fuchsia-300">CRAWL DISCOVERY</span><span class="block text-xl sm:text-2xl font-bold text-fuchsia-300 mt-2">Sitemap Analyzer</span><span class="block text-xs text-slate-400 mt-2">XML structure · URL entries · Sitemap indexes</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="robots" onclick="selectWebTool('robots')"><span class="text-[10px] font-mono tracking-wider text-fuchsia-300">CRAWL DIRECTIVES</span><span class="block text-xl sm:text-2xl font-bold text-white mt-2">Robots.txt Analyzer</span><span class="block text-xs text-slate-400 mt-2">User-agent groups · Allow / Disallow · Sitemap hints</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="accessibility" onclick="selectWebTool('accessibility')"><span class="text-[10px] font-mono tracking-wider text-emerald-300">INCLUSIVE EXPERIENCE</span><span class="block text-xl sm:text-2xl font-bold text-emerald-300 mt-2">Accessibility Checker</span><span class="block text-xs text-slate-400 mt-2">Image alternatives · Labels · Landmarks · Names</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open checker</span></button>
+            </div>
+            <section id="web-tool-workspace" class="web-tool-workspace relative z-10 mt-6 rounded-2xl border border-indigo-500/20 bg-slate-950/75 p-4 sm:p-6" aria-labelledby="web-tool-workspace-title" hidden>
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5"><div><div class="text-[10px] font-mono uppercase tracking-[0.2em] text-cyan-400" id="web-tool-kicker">WEB ENGINEERING TOOL</div><h3 id="web-tool-workspace-title" class="text-xl sm:text-2xl font-bold text-white mt-1">Website Analyzer</h3><p id="web-tool-description" class="text-sm text-slate-400 mt-2 max-w-3xl"></p></div><button type="button" class="web-tool-close ac-gradient-stroke-white-hover" onclick="closeWebToolWorkspace()" aria-label="Back To Web"><i class="fa-solid fa-arrow-left"></i><span class="hidden sm:inline">Back To Web</span></button></div>
+              <div class="rounded-xl border border-cyan-500/15 bg-slate-900/50 p-4 mb-4">
+                <label for="web-tool-url" class="block text-xs font-semibold text-slate-200 mb-2">Website or resource URL</label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input id="web-tool-url" type="url" inputmode="url" autocomplete="url" spellcheck="false" class="web-tool-url min-w-0 flex-1 rounded-xl border border-indigo-500/25 bg-[#050811] px-3 py-3 text-sm text-slate-100" placeholder="https://example.com" />
+                  <button type="button" class="web-tool-secondary ac-gradient-stroke-white-hover shrink-0" id="web-tool-url-clear" onclick="clearWebToolUrl()"><i class="fa-solid fa-broom mr-1.5"></i>Clear</button>
+                  <button type="button" class="web-tool-primary ac-gradient-stroke-white-hover shrink-0" id="web-tool-url-analyze" onclick="runWebToolUrlAnalysis()"><i class="fa-solid fa-globe mr-1.5"></i>Analyze URL</button>
+                </div>
+                <p class="text-[10px] text-slate-500 mt-2" id="web-tool-input-note">Enter a public URL. The browser requests it directly; the target server must permit cross-origin access (CORS). No proxy or paid API is used.</p>
+                <div id="web-tool-url-error" class="hidden mt-3 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 text-xs leading-relaxed text-amber-200" role="status" aria-live="polite"></div>
+                <div id="web-tool-url-results" class="web-tool-results space-y-4 mt-4" aria-live="polite"><div class="rounded-xl border border-indigo-500/15 bg-slate-900/50 p-4 text-sm text-slate-400">URL analysis results will appear here after you analyze a URL.</div></div>
+                <details id="web-tool-source-fallback" class="web-tool-source-fallback mt-4" open>
+                  <summary>Alternative input · Paste source or load a local file</summary>
+                  <div class="pt-3">
+                    <label for="web-tool-source" class="block text-xs font-semibold text-slate-300 mb-2" id="web-tool-source-label">Optional pasted source</label>
+                    <textarea id="web-tool-source" rows="9" spellcheck="false" class="web-tool-source w-full rounded-xl border border-indigo-500/25 bg-[#050811] p-3 text-xs sm:text-sm text-slate-200 font-mono" placeholder="Use this fallback if the website blocks browser access, or paste source content directly."></textarea>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-3">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <label class="web-tool-file-label" for="web-tool-file"><i class="fa-solid fa-file-arrow-up mr-1.5"></i>Load local file</label>
+                        <input type="file" id="web-tool-file" class="sr-only" accept=".html,.htm,.xml,.txt,text/html,application/xml,text/plain" />
+                        <span id="web-tool-file-name" class="text-[10px] text-slate-500">HTML / XML / TXT · 5 MB max</span>
+                      </div>
+                      <div class="flex flex-wrap gap-2">
+                        <button type="button" class="web-tool-secondary ac-gradient-stroke-white-hover" onclick="clearWebToolInput()"><i class="fa-solid fa-rotate-left mr-1.5"></i>Clear source</button>
+                        <button type="button" class="web-tool-primary ac-gradient-stroke-white-hover" onclick="runWebToolAnalysis()"><i class="fa-solid fa-magnifying-glass-chart mr-1.5"></i>Analyze source</button>
+                      </div>
+                    </div>
+                    <div id="web-tool-source-results" class="web-tool-results space-y-4 mt-4" aria-live="polite"><div class="rounded-xl border border-indigo-500/15 bg-slate-900/50 p-4 text-sm text-slate-400">Source analysis results will appear here after you analyze pasted or uploaded content.</div></div>
+                  </div>
+                </details>
+              </div>
+              <section id="web-tool-ai" class="web-tool-ai mt-5 rounded-xl border border-cyan-500/20 bg-slate-900/55 p-4" aria-labelledby="web-tool-ai-title"><div class="flex items-center gap-2 mb-2"><i class="fa-solid fa-wand-magic-sparkles text-cyan-300"></i><h4 id="web-tool-ai-title" class="text-sm font-bold text-white">AI Assistant · Starter Instructions</h4><span class="text-[9px] font-mono text-slate-500 ml-auto">COPY · PASTE IN ASSISTANT</span></div><p class="text-xs text-slate-400 mb-3">Run an analysis, copy a starter instruction, and paste it into AutoCyber Assistant. It will prepare a detailed prompt for use with an external AI platform.</p><div id="web-tool-prompts" class="space-y-3"><p class="text-xs text-slate-500">Prompts will appear after an analysis is completed.</p></div></section>
+            </section>
+          </section>
+        </section>
+        <!-- PAGE 3: CLOUD (cloud/client/) -->
+        <section class="page-section space-y-8" id="page-cloud">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Multi-Region Cloud Orchestrator</h1>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="cyber-panel rounded-2xl p-5">
+              <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
+                <span>Active vCPU Cores</span>
+                <i class="fa-solid fa-microchip text-cyan-400"></i>
+              </div>
+              <div class="text-2xl font-extrabold font-mono text-white" id="cloud-vcpu-count">128 vCPU</div>
+              <div class="w-full bg-slate-900 h-2 rounded-full mt-3 overflow-hidden">
+                <div
+                  class="bg-gradient-to-r from-cyan-400 to-indigo-500 h-full rounded-full transition-all duration-500"
+                  id="cloud-cpu-bar" style="width: 42%"></div>
+              </div>
+              <div class="text-[11px] text-slate-400 mt-1.5">42% utilization • Auto-scale armed</div>
+            </div>
+            <div class="cyber-panel rounded-2xl p-5">
+              <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
+                <span>NVMe Mesh Storage</span>
+                <i class="fa-solid fa-hard-drive text-indigo-400"></i>
+              </div>
+              <div class="text-2xl font-extrabold font-mono text-white">18.4 TB</div>
+              <div class="w-full bg-slate-900 h-2 rounded-full mt-3 overflow-hidden">
+                <div class="bg-gradient-to-r from-indigo-500 to-fuchsia-500 h-full rounded-full" style="width: 64%">
+                </div>
+              </div>
+              <div class="text-[11px] text-slate-400 mt-1.5">3x cross-region replication</div>
+            </div>
+            <div class="cyber-panel rounded-2xl p-5">
+              <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
+                <span>Global Throughput</span>
+                <i class="fa-solid fa-network-wired text-fuchsia-400"></i>
+              </div>
+              <div class="text-2xl font-extrabold font-mono text-white" id="cloud-throughput">48.6 Gbps</div>
+              <div class="text-[11px] text-emerald-400 mt-3 flex items-center gap-1.5">
+                <i class="fa-solid fa-arrow-trend-up"></i> +12.4% efficiency vs baseline
+              </div>
+            </div>
+            <div class="cyber-panel rounded-2xl p-5">
+              <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
+                <span>Autonomous Failover</span>
+                <i class="fa-solid fa-rotate text-orange-400"></i>
+              </div>
+              <div class="flex items-center justify-between mt-2">
+                <span class="text-lg font-bold text-emerald-400" id="autoscale-status-text">ENABLED</span>
+                <button aria-label="Toggle Auto-Scaling"
+                  class="w-12 h-6 rounded-full bg-cyan-500/30 border border-cyan-400 p-0.5 transition relative"
+                  id="autoscale-toggle" onclick="toggleAutoScale()">
+                  <span class="block w-4 h-4 rounded-full bg-cyan-400 translate-x-6 transition-transform"
+                    id="autoscale-knob"></span>
+                </button>
+              </div>
+              <div class="text-[11px] text-slate-400 mt-2.5">Self-healing pod recovery &lt; 400ms</div>
+            </div>
+          </div>
+          <div class="cyber-panel rounded-3xl p-6">
+            <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2.5">
+              <i class="fa-solid fa-server text-indigo-400"></i>
+              <span>Active Regional Clusters</span>
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="cloud-cluster-list"></div>
+          </div>
+        </section>
+        <!-- PAGE 4: SECURITY (security/client/) -->
+        <section class="page-section space-y-8" id="page-security">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Zero-Trust Autonomous SOC</h1>
+              <p class="text-xs text-slate-400 mt-1">Security posture, autonomous protection, and mitigated activity.</p>
+            </div>
+            <span class="security-demo-badge self-start sm:self-auto">
+              <i class="fa-solid fa-flask mr-1.5"></i>SIMULATION MODE · DEMONSTRATION DATA
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 security-dashboard-grid">
+            <!-- Card 1: Security posture overview -->
+            <div class="cyber-panel rounded-3xl p-6 flex flex-col items-center justify-between text-center security-posture-card">
+              <div class="w-full flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>THREAT POSTURE</span>
+                <span class="text-emerald-400 font-semibold">99.4 / 100</span>
+              </div>
+              <div class="relative w-48 h-48 my-6 rounded-full border border-fuchsia-500/30 bg-slate-950/90 flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-4 rounded-full border border-indigo-500/20"></div>
+                <div class="absolute inset-10 rounded-full border border-cyan-500/20"></div>
+                <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-cyan-400/25 radar-sweep origin-center"></div>
+                <div class="relative z-10 text-center">
+                  <i class="fa-solid fa-shield-halved text-3xl text-cyan-400 mb-1"></i>
+                  <div class="text-[11px] font-mono text-white" id="soc-scan-status">SHIELD ACTIVE</div>
+                </div>
+              </div>
+              <div class="w-full grid grid-cols-2 gap-3 text-left">
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-indigo-500/20">
+                  <div class="text-[11px] text-slate-400">Blocked Intrusion Attempts</div>
+                  <div class="text-lg font-extrabold font-mono text-fuchsia-400 mt-0.5" id="blocked-count">14,892</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-indigo-500/20">
+                  <div class="text-[11px] text-slate-400">Encryption Standard</div>
+                  <div class="text-lg font-extrabold font-mono text-cyan-400 mt-0.5">TLS 1.3 / PQ</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Defensive capabilities -->
+            <div class="cyber-panel rounded-3xl p-6 security-modules-card">
+              <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-sliders text-fuchsia-400"></i>
+                <span>Autonomous Defense Modules</span>
+              </h3>
+              <div class="grid grid-cols-1 gap-3.5" id="security-rules-grid"></div>
+            </div>
+
+            <!-- Card 3: Simulated security activity -->
+            <div class="cyber-panel rounded-3xl p-6 security-events-card">
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                  <i class="fa-solid fa-wave-square text-cyan-400"></i>
+                  <span>Live Mitigated Event Stream</span>
+                </h3>
+                <span class="text-[10px] font-mono text-cyan-300 whitespace-nowrap">DEMO FEED</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mb-3">Illustrative events and response outcomes.</p>
+              <div class="space-y-2 max-h-64 overflow-y-auto font-mono text-xs" id="threat-feed-list"></div>
+            </div>
+          </div>
+        </section>
+        <!-- PAGE 5: MARKETING (marketing/client/) -->
+        <section class="page-section space-y-8" id="page-marketing">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h1 class="marketing-hero-title text-xl sm:text-2xl font-extrabold text-white">Growth &amp; Attribution Command</h1>
+            <span class="inline-flex items-center self-start rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3 py-1.5 text-[10px] font-mono font-bold tracking-wider text-cyan-300">SIMULATION MODE · DEMONSTRATION DATA</span>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="marketing-hero-card marketing-roi-card lg:col-span-6 cyber-panel rounded-3xl p-6 sm:p-8 space-y-6">
+              <div>
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                  <i class="fa-solid fa-calculator text-orange-400"></i>
+                  <span>Predictive Growth &amp; ROI Simulator</span>
+                </h3>
+                <p class="text-xs text-slate-400 mt-1">Model monthly acquisition spend and AI-driven conversion uplift. Outputs recalculate as you adjust the controls.
+                </p>
+              </div>
+              <div class="space-y-5">
+                <div>
+                  <div class="flex justify-between text-xs font-medium mb-2">
+                    <span class="text-slate-300">Monthly Growth Spend</span>
+                    <span class="font-mono text-cyan-400 font-bold" id="mkt-spend-val">$25,000</span>
+                  </div>
+                  <input class="cyber-slider w-full" id="mkt-spend-slider" max="150000" min="5000"
+                    oninput="recalculateMarketingROI()" step="5000" type="range" value="25000" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-medium mb-2">
+                    <span class="text-slate-300">AI Funnel Optimization Level</span>
+                    <span class="font-mono text-fuchsia-400 font-bold" id="mkt-opt-val">3.4x Multiplier</span>
+                  </div>
+                  <input class="cyber-slider w-full" id="mkt-opt-slider" max="60" min="15"
+                    oninput="recalculateMarketingROI()" step="1" type="range" value="34" />
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-3 pt-4 border-t border-indigo-500/20">
+                <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-indigo-500/20">
+                  <div class="text-[11px] text-slate-400">Est. Pipeline</div>
+                  <div class="text-lg sm:text-xl font-extrabold font-mono text-white mt-1" id="mkt-pipeline-out">$85,000
+                  </div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-indigo-500/20">
+                  <div class="text-[11px] text-slate-400">Qualified Leads</div>
+                  <div class="text-lg sm:text-xl font-extrabold font-mono text-cyan-400 mt-1" id="mkt-leads-out">644
+                  </div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-indigo-500/20">
+                  <div class="text-[11px] text-slate-400">Net ROAS</div>
+                  <div class="text-lg sm:text-xl font-extrabold font-mono text-orange-400 mt-1" id="mkt-roas-out">340%
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="marketing-hero-card marketing-funnel-card lg:col-span-6 cyber-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                  <i class="fa-solid fa-filter-circle-dollar text-cyan-400"></i>
+                  <span>Autonomous Conversion Funnel</span>
+                </h3>
+                <p class="text-xs text-slate-400 mt-1">Illustrative funnel progression across acquisition, engagement, demos, and enterprise conversion.</p>
+              </div>
+              <div class="space-y-4 my-6">
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="text-slate-300 font-medium">1. Omnichannel Impressions</span>
+                    <span class="font-mono text-cyan-400">1,420,000 (100%)</span>
+                  </div>
+                  <div class="marketing-funnel-progress-track w-full h-3 rounded-full bg-slate-950 overflow-hidden" role="progressbar" aria-label="Omnichannel Impressions" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+                    <div class="marketing-funnel-progress-fill h-full rounded-full" style="width:100%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="text-slate-300 font-medium">2. Engaged Technical Visitors</span>
+                    <span class="font-mono text-indigo-400">312,400 (22.0%)</span>
+                  </div>
+                  <div class="marketing-funnel-progress-track w-full h-3 rounded-full bg-slate-950 overflow-hidden" role="progressbar" aria-label="Engaged Technical Visitors" aria-valuemin="0" aria-valuemax="100" aria-valuenow="22">
+                    <div class="marketing-funnel-progress-fill h-full rounded-full" style="width:22%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="text-slate-300 font-medium">3. Architecture Sandbox Demos</span>
+                    <span class="font-mono text-fuchsia-400">48,900 (3.44%)</span>
+                  </div>
+                  <div class="marketing-funnel-progress-track w-full h-3 rounded-full bg-slate-950 overflow-hidden" role="progressbar" aria-label="Architecture Sandbox Demos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="3.44">
+                    <div class="marketing-funnel-progress-fill h-full rounded-full" style="width:3.44%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="text-slate-300 font-medium">4. Enterprise Contracts Closed</span>
+                    <span class="font-mono text-amber-400">6,840 (0.48%)</span>
+                  </div>
+                  <div class="marketing-funnel-progress-track w-full h-3 rounded-full bg-slate-950 overflow-hidden" role="progressbar" aria-label="Enterprise Contracts Closed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0.48">
+                    <div class="marketing-funnel-progress-fill h-full rounded-full" style="width:0.48%"></div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="p-3.5 rounded-xl bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-between text-xs">
+                <span class="text-slate-300"><i class="fa-solid fa-wand-magic-sparkles text-amber-400 mr-2"></i>Simulated A/B
+                  Variant #09</span>
+                <span class="font-mono text-emerald-400">+28.6% Modeled Lift</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- PAGE 5: ABOUT (main/client/ & autocyber-images/) -->
+        <section class="page-section space-y-8" id="page-about">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Onsite &amp; Remote Cyber Collaboration</h1>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Card 1: autocyber-readme-main-banner.png Showcase -->
+            <div class="cyber-panel rounded-3xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-3">
+                  <span>main/client/autocyber-images/autocyber-readme-main-banner.png</span>
+                  <span class="text-cyan-400">BRAND IDENTITY</span>
+                </div>
+                <div class="rounded-2xl overflow-hidden border border-indigo-500/25 mb-4">
+                  <img alt="AutoCyber Main Banner" class="w-full h-36 object-cover"
+                    src="main/client/autocyber-images/autocyber-readme-main-banner.png" />
+                </div>
+                <div
+                  class="rounded-2xl bg-[#040711] border border-indigo-500/25 p-5 flex flex-col sm:flex-row items-center gap-4">
+                  <img alt="AutoCyber logo" class="w-20 h-20 shrink-0" role="img"
+                    src="main/client/autocyber-images/autocyber-logo.svg" />
+                  <div>
+                    <h3 class="text-lg font-extrabold text-white">AutoCyber Core Architecture</h3>
+                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                      Unified digital infrastructure bridging high-velocity web apps, resilient cloud fabrics,
+                      zero-trust security, and data-driven growth.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 flex flex-wrap gap-2 text-[11px] font-mono">
+                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">#00D4FF
+                  Cyan</span>
+                <span
+                  class="px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">#6366F1
+                  Indigo</span>
+                <span
+                  class="px-2.5 py-1 rounded-lg bg-fuchsia-500/10 text-fuchsia-300 border border-fuchsia-500/20">#D946EF
+                  Magenta</span>
+                <span
+                  class="px-2.5 py-1 rounded-lg bg-orange-500/10 text-orange-300 border border-orange-500/20">#F97316
+                  Orange</span>
+              </div>
+            </div>
+            <!-- Card 2: autocyber-collaboration-onsite-remote.png Showcase -->
+            <div class="cyber-panel rounded-3xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-3">
+                  <span>main/client/autocyber-images/autocyber-collaboration-onsite-remote.png</span>
+                  <span class="text-fuchsia-400">HYBRID MESH</span>
+                </div>
+                <div class="rounded-2xl overflow-hidden border border-indigo-500/25 mb-4">
+                  <img alt="AutoCyber Onsite and Remote Collaboration" class="w-full h-36 object-cover"
+                    src="main/client/autocyber-images/autocyber-collaboration-onsite-remote.png" />
+                </div>
+                <div class="rounded-2xl bg-[#040711] border border-indigo-500/25 p-5">
+                  <div class="grid grid-cols-3 items-center text-center gap-2">
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-cyan-500/25">
+                      <i class="fa-solid fa-building-shield text-xl text-cyan-400 mb-1.5"></i>
+                      <div class="text-xs font-bold text-white">Onsite Command</div>
+                      <div class="text-[10px] text-slate-400 mt-0.5">Air-Gapped Labs</div>
+                    </div>
+                    <div class="flex flex-col items-center justify-center">
+                      <div class="w-full h-0.5 bg-gradient-to-r from-cyan-400 via-fuchsia-500 to-orange-400 relative">
+                        <span
+                          class="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-slate-950 border border-indigo-500/40 text-[9px] font-mono text-cyan-300">E2EE</span>
+                      </div>
+                      <span class="text-[10px] font-mono text-slate-400 mt-3">Zero-Latency Sync</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-fuchsia-500/25">
+                      <i class="fa-solid fa-laptop-code text-xl text-fuchsia-400 mb-1.5"></i>
+                      <div class="text-xs font-bold text-white">Remote Pods</div>
+                      <div class="text-[10px] text-slate-400 mt-0.5">24/7 Global Follow-Sun</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="mt-4 text-xs text-slate-400 leading-relaxed">
+                Our hybrid engineering teams operate seamlessly across onsite security operations centers and
+                distributed global cloud pods.
+              </p>
+            </div>
+          </div>
+          <!-- Interactive Enterprise Consultation Form -->
+          <div class="cyber-panel rounded-3xl p-6 sm:p-8" id="consultation-form">
+            <div class="max-w-3xl">
+              <h3 class="text-xl font-bold text-white flex items-center gap-2.5">
+                <i class="fa-solid fa-paper-plane text-cyan-400"></i>
+                <span>Initialize an AutoCyber Architecture Briefing</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                Connect with our Web, Cloud, Security, and Growth architects for a tailored deployment blueprint.
+              </p>
+              <form class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6" onsubmit="handleConsultationSubmit(event)">
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Full Name</label>
+                  <input
+                    class="w-full rounded-xl bg-slate-950 border border-indigo-500/30 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400"
+                    placeholder="Alex Mercer" required="" type="text" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Work Email</label>
+                  <input
+                    class="w-full rounded-xl bg-slate-950 border border-indigo-500/30 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400"
+                    placeholder="alex@enterprise.io" required="" type="email" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Primary Division</label>
+                  <select
+                    class="w-full rounded-xl bg-slate-950 border border-indigo-500/30 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    <option>Full-Stack Web &amp; Cloud Mesh</option>
+                    <option>Zero-Trust Security &amp; SOC</option>
+                    <option>Algorithmic Growth &amp; Marketing</option>
+                    <option>Onsite &amp; Remote Dedicated Pod</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Deployment Model</label>
+                  <select
+                    class="w-full rounded-xl bg-slate-950 border border-indigo-500/30 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    <option>Hybrid (Onsite + Remote)</option>
+                    <option>100% Cloud-Native Remote</option>
+                    <option>On-Premise Air-Gapped</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Project Scope &amp; Objectives</label>
+                  <textarea
+                    class="w-full rounded-xl bg-slate-950 border border-indigo-500/30 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400"
+                    placeholder="Describe your target infrastructure, security compliance requirements, or growth goals..."
+                    required="" rows="3"></textarea>
+                </div>
+                <div class="sm:col-span-2 flex items-center justify-between gap-4 pt-2">
+                  <span class="text-xs text-slate-400"><i class="fa-solid fa-lock text-emerald-400 mr-1.5"></i>Encrypted
+                    end-to-end transmission</span>
+                  <button
+                    class="web-tool-secondary ac-gradient-stroke-white-hover px-6 py-3 rounded-xl text-sm font-semibold text-white flex items-center gap-2"
+                    type="submit">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span>Request Briefing</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+      <!-- Footer -->
+      <footer class="border-t border-indigo-500/20 bg-[#050811]/95 px-4 sm:px-6 lg:px-10 py-8 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="flex items-center gap-3.5">
+            <img alt="AutoCyber logo" class="w-[50px] h-[50px] shrink-0" role="img"
+              src="main/client/autocyber-images/autocyber-logo.svg" />
+            <div>
+              <span class="font-extrabold text-base text-white block">Auto<span
+                  class="text-cyan-400">Cyber</span></span>
+              <span class="text-xs text-slate-400">Web • Cloud • Security • Marketing • Enterprise Integration</span>
+            </div>
+          </div>
+          <div class="shrink-0 text-center text-xs text-slate-500">© AutoCyber Author</div>
+          <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400">
+            <button class="footer-nav-link hover:text-cyan-400 transition" onclick="navigateTo('home')">Home</button>
+            <button class="footer-nav-link hover:text-cyan-400 transition" onclick="navigateTo('web')">Web</button>
+            <button class="footer-nav-link hover:text-cyan-400 transition" onclick="navigateTo('cloud')">Cloud</button>
+            <button class="footer-nav-link hover:text-cyan-400 transition" onclick="navigateTo('security')">Security</button>
+            <button class="footer-nav-link hover:text-cyan-400 transition" onclick="navigateTo('marketing')">Marketing</button>
+            <button class="footer-nav-link hover:text-cyan-400 transition" onclick="navigateTo('about')">About</button>
+            <button type="button" class="footer-nav-link hover:text-cyan-400 transition" onclick="window.openAutoCyberAssistant('about')">AI Assistant</button>
+          </div>
+        </div>
 </footer>
-<!-- APPLICATION SCRIPT: Loads route handling, navigation interactions and website analysis logic. -->
-<script src="js/main.js" defer></script>
-
-<script>
-
-/* V41 — Accessible collapsed-sidebar tooltips, shared across AutoCyber sections. */
-(function(){
-  const selectors = [
-    '#site-sidebar .brand',
-    '#site-sidebar .sidebar-collapse',
-    '#site-sidebar .nav > a',
-    '#site-sidebar .top-cta',
-    '#toolkitSidebar .brand',
-    '#toolkitSidebar .sidebar-collapse',
-    '#toolkitSidebar .all-main-sections',
-    '#toolkitSidebar .parent-nav-link',
-    '#toolkitSidebar .nav-label',
-    '#toolkitSidebar .nav .nav-btn',
-    '#securitySidebar .brand',
-    '#securitySidebar .sidebar-collapse',
-    '#securitySidebar .all-main-sections',
-    '#securitySidebar .nav-label',
-    '#securitySidebar .nav .nav-btn',
-    '#acSecuritySidebar .ac-brand',
-    '#acSecuritySidebar .ac-sidebar-toggle',
-    '#acSecuritySidebar .ac-sidebar-main-menu',
-    '#acSecuritySidebar .ac-nav-label',
-    '#acSecuritySidebar .ac-nav .ac-nav-link'
-  ].join(',');
-  const annotate = root => {
-    if (!root || !root.querySelectorAll) return;
-    root.querySelectorAll(selectors).forEach(el => {
-      let label = (el.getAttribute('aria-label') || '').trim();
-      if (!label) {
-        const clone = el.cloneNode(true);
-        clone.querySelectorAll('i,svg,.nav-icon,.ac-nav-icon,.brand-icon,.ac-brand-mark').forEach(icon => icon.remove());
-        label = (clone.textContent || '').replace(/\s+/g,' ').trim();
-      }
-      if (!label && (el.classList.contains('brand') || el.classList.contains('ac-brand'))) label = 'AutoCyber';
-      if (el.classList.contains('sidebar-collapse') || el.classList.contains('ac-sidebar-toggle')) {
-        label = el.getAttribute('aria-expanded') === 'false' ? 'Expand sidebar' : 'Collapse sidebar';
-      }
-      if (label) {
-        el.setAttribute('data-tooltip', label);
-        if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', label);
-      }
-    });
-  };
-  const start = () => {
-    annotate(document);
-    ['#site-sidebar','#toolkitSidebar','#securitySidebar','#acSecuritySidebar'].forEach(sel => {
-      const node=document.querySelector(sel);
-      if(node) new MutationObserver(()=>annotate(node)).observe(node,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-label','aria-expanded']});
-    });
-  };
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true});
-  else start();
-})();
-
-</script>
+    </div>
+  </div>
+  <!-- REPOSITORY DIRECTORY TREE & MODULAR FILE INSPECTOR MODAL -->
+  <div class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4"
+    id="code-explorer-modal">
+    <div
+      class="bg-[#090e1c] border border-indigo-500/35 rounded-3xl max-w-5xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-indigo-500/25 flex items-center justify-between bg-slate-950/80">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-folder-tree text-cyan-400"></i>
+          <span class="font-bold text-sm text-white">AutoCyber Directory Architecture &amp; Asset Files</span>
+        </div>
+        <button aria-label="Close code explorer"
+          class="w-8 h-8 rounded-lg bg-slate-900 border border-indigo-500/30 text-slate-400 hover:text-white flex items-center justify-center"
+          onclick="closeCodeExplorer()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-12 flex-1 min-h-0 overflow-hidden">
+        <div
+          class="md:col-span-4 border-b md:border-b-0 md:border-r border-indigo-500/20 p-4 overflow-y-auto bg-[#060a14] font-mono text-xs space-y-1">
+          <div class="text-cyan-400 font-bold pb-1.5 flex items-center gap-2">
+            <i class="fa-solid fa-folder-open"></i> AutoCyber/
+          </div>
+          <div class="space-y-1 pl-2" id="repo-file-tree-list"></div>
+        </div>
+        <div class="md:col-span-8 flex flex-col min-h-0 bg-[#050811]">
+          <div class="px-4 py-2.5 border-b border-indigo-500/20 flex items-center justify-between bg-slate-950/60">
+            <span class="font-mono text-xs text-cyan-300" id="active-file-path">README.md</span>
+            <button
+              class="px-3 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/30 text-xs font-mono text-indigo-200 flex items-center gap-1.5 transition"
+              onclick="copyActiveFileCode()">
+              <i class="fa-regular fa-copy"></i>
+              <span>Copy File</span>
+            </button>
+          </div>
+          <pre class="p-4 font-mono text-xs text-slate-300 overflow-auto flex-1 leading-relaxed whitespace-pre-wrap"
+            id="active-file-content"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- External Modular JavaScript Controllers -->
+  <script src="main/client/main.js"></script>
+  <script src="main/client/ai.js"></script>
+  <script src="web/client/web.js"></script>
+  <script src="web/client/website-analyzer/website-analyzer-engine.js" defer></script>
+  <script src="web/client/performance-analyzer/performance-analyzer.js" defer></script>
+  <script src="web/client/seo-analyzer/seo-analyzer.js" defer></script>
+  <script src="web/client/meta-tag-analyzer/meta-tag-analyzer.js" defer></script>
+  <script src="web/client/schema-validator/schema-validator.js" defer></script>
+  <script src="web/client/sitemap-analyzer/sitemap-analyzer.js" defer></script>
+  <script src="web/client/robots-analyzer/robots-analyzer.js" defer></script>
+  <script src="web/client/accessibility-checker/accessibility-checker.js" defer></script>
+  <script src="web/client/web-tools.js" defer></script>
+  <script src="web/client/website-analyzer/website-analyzer.js" defer></script>
+  <script src="cloud/client/cloud.js"></script>
+  <script src="security/client/security.js"></script>
+  <script src="marketing/client/marketing.js"></script>
 </body>
+
 </html>

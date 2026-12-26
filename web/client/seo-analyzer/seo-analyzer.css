@@ -1,0 +1,7 @@
+/** Author: Mohammad Aminul Islam | AutoCyber seo tool styling hooks. */
+#web-tool-workspace[data-tool="seo"] {
+  --web-tool-accent: #6366F1;
+}
+#web-tool-workspace[data-tool="seo"] .web-tool-section-accent {
+  border-color: color-mix(in srgb, var(--web-tool-accent) 28%, transparent);
+}

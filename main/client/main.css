@@ -1,0 +1,770 @@
+/*
+ * Author: Mohammad Aminul Islam
+ * File: main.css
+ * Purpose: AutoCyber styles for this application area.
+ */
+/* --- [main/client/main.css] --- */
+:root {
+  --cyber-bg: #050811;
+  --cyber-surface: #0a0f1d;
+  --cyber-card: #0f1629;
+  --cyber-border: rgba(99, 102, 241, 0.22);
+  --cyber-cyan: #00D4FF;
+  --cyber-indigo: #6366F1;
+  --cyber-magenta: #D946EF;
+  --cyber-orange: #F97316;
+  --sidebar-width: 268px;
+  --sidebar-collapsed-width: 82px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--cyber-bg);
+  color: #e2e8f0;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050811;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6366F1;
+}
+
+/* Subtle Cyber Grid Background */
+.cyber-grid-bg {
+  background-image:
+    radial-gradient(circle at 18% 15%, rgba(0, 212, 255, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(217, 70, 239, 0.08) 0%, transparent 42%),
+    linear-gradient(to right, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+/* Glass Card & Gradient Border Accents */
+.cyber-panel {
+  background: linear-gradient(160deg, rgba(15, 22, 41, 0.92), rgba(10, 15, 29, 0.96));
+  border: 1px solid rgba(99, 102, 241, 0.22);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(12px);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.cyber-panel:hover {
+  border-color: rgba(0, 212, 255, 0.42);
+  box-shadow: 0 14px 36px -12px rgba(0, 212, 255, 0.14);
+}
+
+.brand-gradient-text {
+  background: linear-gradient(90deg, #00D4FF 0%, #6366F1 48%, #D946EF 80%, #F97316 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-gradient-btn {
+  background: linear-gradient(45deg, #00D9FF 0%, #00D9FF 16.665%, #00FF00 49.995%, #C83BFF 83.325%, #C83BFF 100%);
+  transition: all 0.25s ease;
+}
+
+/* Evenly distributed cyan, vivid green and magenta gradient for primary actions. */
+.brand-gradient-green-mid {
+  background-image: linear-gradient(45deg, #00D9FF 0%, #00D9FF 16.665%, #00FF00 49.995%, #C83BFF 83.325%, #C83BFF 100%);
+  background-size: 100% 100%;
+  transition: background-image 0.35s ease, filter 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+/* Reverse the gradient direction on hover/focus while retaining equal color bands. */
+.brand-gradient-green-mid:hover,
+.brand-gradient-green-mid:focus-visible {
+  background-image: linear-gradient(225deg, #00D9FF 0%, #00D9FF 16.665%, #00FF00 49.995%, #C83BFF 83.325%, #C83BFF 100%);
+}
+.brand-gradient-btn:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 0 24px rgba(99, 102, 241, 0.48);
+  transform: translateY(-1px);
+}
+
+/* Instant Stack Provisioning: AutoCyber three-color deployment progress gradient. */
+.deploy-progress-gradient {
+  background: linear-gradient(45deg, #00D9FF 0%, #00FF00 33.333%, #C83BFF 66.666%, #C83BFF 100%);
+}
+
+/* Web Engineering hero: deployment pipeline gradient and runtime status. */
+.web-runtime-progress-fill {
+  background: linear-gradient(90deg, #22D3EE 0%, #22D3EE 8%, #39E58C 50%, #A855F7 100%);
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.22);
+}
+/* Use these stages when the runtime percentage is updated dynamically. */
+.web-runtime-progress-cyan-green {
+  background: linear-gradient(90deg, #22D3EE 0%, #39E58C 100%);
+}
+.web-runtime-progress-green-violet {
+  background: linear-gradient(90deg, #39E58C 0%, #A855F7 100%);
+}
+.web-runtime-progress-full {
+  background: linear-gradient(90deg, #22D3EE 0%, #39E58C 50%, #A855F7 100%);
+}
+.web-runtime-ready {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.web-runtime-ready-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.42), 0 0 9px rgba(52, 211, 153, 0.48);
+  animation: web-runtime-ready-pulse 1s ease-in-out infinite;
+}
+@keyframes web-runtime-ready-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.42), 0 0 10px rgba(52, 211, 153, 0.48); }
+  50% { transform: scale(1.24); box-shadow: 0 0 0 10px rgba(52, 211, 153, 0.06), 0 0 18px rgba(52, 211, 153, 0.72); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .web-runtime-ready-dot { animation: none; }
+  .web-runtime-progress-fill { transition: none; }
+}
+
+/* Desktop Collapsible Sidebar */
+#desktop-sidebar {
+  width: var(--sidebar-width);
+  transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#desktop-sidebar.is-collapsed {
+  width: var(--sidebar-collapsed-width);
+}
+#desktop-sidebar.is-collapsed .sidebar-label,
+#desktop-sidebar.is-collapsed .sidebar-section-title,
+#desktop-sidebar.is-collapsed .sidebar-badge,
+#desktop-sidebar.is-collapsed .sidebar-brand-text {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  pointer-events: none;
+  display: none;
+}
+#desktop-sidebar.is-collapsed .nav-item {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+#desktop-sidebar.is-collapsed .sidebar-header {
+  justify-content: center;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+#desktop-sidebar.is-collapsed .sidebar-header {
+  height: auto;
+  min-height: 5rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.65rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+#desktop-sidebar.is-collapsed .sidebar-collapse {
+  order: 1;
+}
+#desktop-sidebar.is-collapsed .sidebar-brand-wrap {
+  display: flex;
+  order: 2;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+}
+#desktop-sidebar.is-collapsed .sidebar-brand-wrap img {
+  width: 50px;
+  height: 50px;
+}
+#desktop-sidebar.is-collapsed .sidebar-status-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 42px;
+  padding: 0.65rem;
+  opacity: 1;
+  overflow: visible;
+  pointer-events: auto;
+}
+#desktop-sidebar.is-collapsed .sidebar-status-card > div {
+  justify-content: center;
+  margin: 0;
+}
+#desktop-sidebar.is-collapsed .sidebar-status-card > div > span:first-child {
+  gap: 0;
+  font-size: 0;
+}
+#desktop-sidebar.is-collapsed .sidebar-status-card > div > span:last-child,
+#desktop-sidebar.is-collapsed .sidebar-status-card p {
+  display: none;
+}
+
+/* Sidebar Collapse Button Styling */
+.sidebar-collapse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: #94a3b8;
+  background: rgba(15, 22, 41, 0.9);
+  border: 1px solid rgba(99, 102, 241, 0.28);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+.sidebar-collapse:hover {
+  color: #94a3b8;
+  border-color: rgba(99, 102, 241, 0.28);
+  background: rgba(15, 22, 41, 0.9);
+  box-shadow: none;
+}
+.sidebar-collapse svg {
+  width: 19px;
+  height: 19px;
+  transition: transform 0.25s ease;
+}
+#desktop-sidebar.is-collapsed .sidebar-collapse svg {
+  transform: rotate(180deg);
+}
+
+/* Active Navigation Pill */
+.nav-item {
+  position: relative;
+  transition: all 0.2s ease;
+}
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(0, 212, 255, 0.14), rgba(99, 102, 241, 0.12));
+  color: #ffffff;
+  border: 1px solid rgba(0, 212, 255, 0.35);
+}
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #00D4FF, #D946EF);
+}
+
+/* Mobile Hamburger to Navigation Morphing Button */
+.mobile-ham-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(15, 22, 41, 0.95);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  z-index: 60;
+}
+.mobile-ham-btn:hover {
+  border-color: #00D4FF;
+  box-shadow: 0 0 16px rgba(0, 212, 255, 0.25);
+}
+.ham-line {
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #00D4FF, #D946EF);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease, width 0.25s ease;
+  transform-origin: center;
+}
+.mobile-ham-btn.is-open .ham-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.mobile-ham-btn.is-open .ham-line:nth-child(2) {
+  opacity: 0;
+  width: 0;
+}
+.mobile-ham-btn.is-open .ham-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile Navigation Drawer Transitions */
+#mobile-nav-overlay {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+#mobile-nav-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+#mobile-nav-drawer {
+  transform: translateX(-100%);
+  transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#mobile-nav-drawer.is-open {
+  transform: translateX(0);
+}
+
+/* Page View Transitions */
+.page-section {
+  display: none;
+  animation: fadeSlideUp 0.35s ease forwards;
+}
+.page-section.active {
+  display: block;
+}
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* Mobile AI Assistant navigation uses the same animated orbit visual as the desktop card. */
+.mobile-ai-nav {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 58px;
+  border: 1px solid rgba(190,160,255,.26);
+  background: linear-gradient(110deg,rgba(47,35,76,.62),rgba(17,25,48,.72));
+  transition: border-color .2s ease, background .2s ease;
+}
+.mobile-ai-nav:hover { border-color: rgba(190,160,255,.48); background: linear-gradient(110deg,rgba(57,42,91,.78),rgba(20,31,57,.84)); }
+.mobile-ai-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .5;
+  background: linear-gradient(105deg,transparent 20%,rgba(190,157,255,.12) 50%,transparent 80%);
+  background-size: 220% 100%;
+  animation: sidebar-ai-sheen 8s ease-in-out infinite;
+}
+.mobile-ai-nav-visual {
+  position: relative;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+.mobile-ai-nav-visual .sidebar-ai-orbit { width: 28px; height: 28px; }
+.mobile-ai-nav-visual .sidebar-ai-orbit-two { width: 32px; height: 19px; }
+.mobile-ai-nav-visual .sidebar-ai-glow { width: 27px; height: 27px; }
+.mobile-ai-nav-visual .sidebar-ai-spark { font-size: 18px; }
+.mobile-ai-nav-visual .sidebar-ai-node { top: 1px; right: 0; }
+.mobile-ai-nav-label { color: #f0eaff; font-weight: 650; }
+@media (prefers-reduced-motion: reduce) {
+  .mobile-ai-nav::before,.mobile-ai-nav-visual .sidebar-ai-glow,.mobile-ai-nav-visual .sidebar-ai-orbit,.mobile-ai-nav-visual .sidebar-ai-spark,.mobile-ai-nav-visual .sidebar-ai-node { animation: none !important; }
+}
+
+/* --- Sidebar-only AI Assistant card --- */
+/* Match the neighboring sidebar cards: wrapper spacing is provided by p-3.5. */
+.sidebar-ai-wrap { margin: 0; }
+.sidebar-ai-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 76px;
+  padding: 10px 11px 10px 13px;
+  overflow: hidden;
+  border: 1px solid rgba(190,160,255,.29);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 88% 50%,rgba(126,101,230,.2),transparent 42%),
+    linear-gradient(120deg,rgba(47,35,76,.94),rgba(17,25,48,.96));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04),0 8px 24px rgba(0,0,0,.15);
+}
+.sidebar-ai-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .55;
+  background: linear-gradient(105deg,transparent 20%,rgba(190,157,255,.12) 50%,transparent 80%);
+  background-size: 220% 100%;
+  animation: sidebar-ai-sheen 8s ease-in-out infinite;
+}
+.sidebar-ai-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+.sidebar-ai-eyebrow {
+  color: #bca1f6;
+  font-size: 7px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+.sidebar-ai-copy strong {
+  color: #f0eaff;
+  font-size: 12px;
+  line-height: 1.25;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.sidebar-ai-copy small {
+  color: #9990b5;
+  font-size: 10px;
+  line-height: 1.2;
+}
+.sidebar-ai-visual {
+  position: relative;
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+}
+.sidebar-ai-glow {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(143,112,255,.35);
+  filter: blur(13px);
+  animation: sidebar-ai-breathe 4s ease-in-out infinite;
+}
+.sidebar-ai-orbit {
+  position: absolute;
+  width: 43px;
+  height: 43px;
+  border: 1px solid rgba(196,169,255,.42);
+  border-radius: 50%;
+}
+.sidebar-ai-orbit-one { animation: sidebar-ai-orbit 12s linear infinite; }
+.sidebar-ai-orbit-two {
+  width: 49px;
+  height: 28px;
+  border-color: rgba(103,218,230,.36);
+  transform: rotate(55deg);
+  animation: sidebar-ai-orbit-reverse 15s linear infinite;
+}
+.sidebar-ai-spark {
+  position: relative;
+  z-index: 2;
+  color: #e0caff;
+  font-size: 23px;
+  line-height: 1;
+  text-shadow: 0 0 13px rgba(199,166,255,.9);
+  animation: sidebar-ai-float 3.8s ease-in-out infinite;
+}
+.sidebar-ai-node {
+  position: absolute;
+  top: 5px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #6ce0e8;
+  box-shadow: 0 0 9px #6ce0e8;
+  animation: sidebar-ai-pulse 2.5s ease-in-out infinite;
+}
+@keyframes sidebar-ai-sheen { 0%,100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+@keyframes sidebar-ai-breathe { 0%,100% { opacity: .45; transform: scale(.85); } 50% { opacity: .9; transform: scale(1.15); } }
+@keyframes sidebar-ai-orbit { to { transform: rotate(360deg); } }
+@keyframes sidebar-ai-orbit-reverse { to { transform: rotate(-305deg); } }
+@keyframes sidebar-ai-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes sidebar-ai-pulse { 0%,100% { opacity: .45; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.35); } }
+
+/* Match the sidebar's existing Core Engine card when collapsed. */
+#desktop-sidebar.is-collapsed .sidebar-ai-wrap { padding: 0 10px 10px; }
+#desktop-sidebar.is-collapsed .sidebar-ai-card {
+  justify-content: center;
+  min-height: 42px;
+  height: 42px;
+  padding: 4px;
+  border-radius: 12px;
+}
+#desktop-sidebar.is-collapsed .sidebar-ai-copy { display: none; }
+#desktop-sidebar.is-collapsed .sidebar-ai-visual { flex-basis: 32px; width: 32px; height: 32px; }
+#desktop-sidebar.is-collapsed .sidebar-ai-orbit { width: 27px; height: 27px; }
+#desktop-sidebar.is-collapsed .sidebar-ai-orbit-two { width: 31px; height: 18px; }
+#desktop-sidebar.is-collapsed .sidebar-ai-spark { font-size: 18px; }
+#desktop-sidebar.is-collapsed .sidebar-ai-glow { width: 25px; height: 25px; }
+
+@media (max-width: 1023px) {
+  .sidebar-ai-card { min-height: 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-ai-card::before,.sidebar-ai-glow,.sidebar-ai-orbit,.sidebar-ai-spark,.sidebar-ai-node { animation: none !important; }
+}
+
+
+/* Water-like vivid green hover treatment for selected primary actions. */
+/* Shared cyan-green-magenta reverse-gradient hover for selected secondary actions. */
+.ac-light-green-hover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: border-color .35s ease, box-shadow .4s ease, transform .35s ease;
+}
+.ac-light-green-hover::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background-image: linear-gradient(225deg, #00D9FF 0%, #00D9FF 16.665%, #00FF00 49.995%, #C83BFF 83.325%, #C83BFF 100%);
+  transition: opacity .35s ease;
+}
+.ac-light-green-hover:hover::before,
+.ac-light-green-hover:focus-visible::before { opacity: 1; }
+.ac-light-green-hover:hover,
+.ac-light-green-hover:focus-visible {
+  border-color: rgba(0, 255, 1, .85) !important;
+  color: #07131b !important;
+  box-shadow: 0 0 0 1px rgba(0,255,1,.2), 0 7px 24px rgba(0,255,1,.16);
+  transform: translateY(-1px);
+}
+.ac-light-green-hover > * { position: relative; z-index: 1; }
+.ac-light-green-hover:hover i,
+.ac-light-green-hover:focus-visible i { color: #07131b !important; }
+.ac-light-green-hover:focus-visible { outline: 2px solid #8bff8b; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .ac-light-green-hover, .ac-light-green-hover::before { transition: none !important; }
+}
+
+/* Apply the homepage secondary-button hover treatment consistently across the app.
+   Primary gradient buttons and navigation/hamburger controls retain their own hover behavior. */
+button:not(.brand-gradient-btn):not(.mobile-ham-btn):not(.nav-item):not(.sidebar-collapse):not(.ac-light-green-hover):not(#sidebar-ai-launcher):not(.ac-gradient-stroke-white-hover):not(.web-tool-card):not(.footer-nav-link) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: border-color .35s ease, box-shadow .4s ease, transform .35s ease, color .35s ease;
+}
+button:not(.brand-gradient-btn):not(.mobile-ham-btn):not(.nav-item):not(.sidebar-collapse):not(.ac-light-green-hover):not(#sidebar-ai-launcher):not(.ac-gradient-stroke-white-hover):not(.web-tool-card):not(.footer-nav-link)::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background-image: linear-gradient(225deg, #00D9FF 0%, #00D9FF 16.665%, #00FF00 49.995%, #C83BFF 83.325%, #C83BFF 100%);
+  transition: opacity .35s ease;
+}
+button:not(.brand-gradient-btn):not(.mobile-ham-btn):not(.nav-item):not(.sidebar-collapse):not(.ac-light-green-hover):not(#sidebar-ai-launcher):not(.ac-gradient-stroke-white-hover):not(.web-tool-card):not(.footer-nav-link):hover::before,
+button:not(.brand-gradient-btn):not(.mobile-ham-btn):not(.nav-item):not(.sidebar-collapse):not(.ac-light-green-hover):not(#sidebar-ai-launcher):not(.ac-gradient-stroke-white-hover):not(.web-tool-card):not(.footer-nav-link):focus-visible::before { opacity: 1; }
+button:not(.brand-gradient-btn):not(.mobile-ham-btn):not(.nav-item):not(.sidebar-collapse):not(.ac-light-green-hover):not(#sidebar-ai-launcher):not(.ac-gradient-stroke-white-hover):not(.web-tool-card):not(.footer-nav-link):hover,
+button:not(.brand-gradient-btn):not(.mobile-ham-btn):not(.nav-item):not(.sidebar-collapse):not(.ac-light-green-hover):not(#sidebar-ai-launcher):not(.ac-gradient-stroke-white-hover):not(.web-tool-card):not(.footer-nav-link):focus-visible {
+  border-color: rgba(0, 255, 1, .85) !important;
+  color: #07131b !important;
+  box-shadow: 0 0 0 1px rgba(0,255,1,.2), 0 7px 24px rgba(0,255,1,.16);
+  transform: translateY(-1px);
+}
+button:not(.brand-gradient-btn):not(.mobile-ham-btn):not(.nav-item):not(.sidebar-collapse):not(.ac-light-green-hover):not(#sidebar-ai-launcher):not(.ac-gradient-stroke-white-hover):not(.web-tool-card):not(.footer-nav-link) > * { position: relative; z-index: 1; }
+button:not(.brand-gradient-btn):not(.mobile-ham-btn):not(.nav-item):not(.sidebar-collapse):not(.ac-light-green-hover):not(#sidebar-ai-launcher):not(.ac-gradient-stroke-white-hover):not(.web-tool-card):not(.footer-nav-link):hover i,
+button:not(.brand-gradient-btn):not(.mobile-ham-btn):not(.nav-item):not(.sidebar-collapse):not(.ac-light-green-hover):not(#sidebar-ai-launcher):not(.ac-gradient-stroke-white-hover):not(.web-tool-card):not(.footer-nav-link):focus-visible i { color: #07131b !important; }
+button:not(.brand-gradient-btn):not(.mobile-ham-btn):not(.nav-item):not(.sidebar-collapse):not(.ac-light-green-hover):not(#sidebar-ai-launcher):not(.ac-gradient-stroke-white-hover):not(.web-tool-card):not(.footer-nav-link):focus-visible { outline: 2px solid #8bff8b; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  button:not(.brand-gradient-btn):not(.mobile-ham-btn):not(.nav-item):not(.sidebar-collapse):not(#sidebar-ai-launcher):not(.footer-nav-link) { transition: none !important; }
+  button:not(.brand-gradient-btn):not(.mobile-ham-btn):not(.nav-item):not(.sidebar-collapse):not(#sidebar-ai-launcher):not(.footer-nav-link)::before { transition: none !important; }
+}
+
+
+/* Home hero monitoring actions: 40% compact sizing */
+.home-hero-monitoring-actions > button {
+  padding: 0.525rem 0.9rem !important;
+  font-size: 0.6rem !important;
+  gap: 0.375rem !important;
+  border-radius: 0.45rem !important;
+  line-height: 1.2 !important;
+}
+.home-hero-monitoring-actions > button > i {
+  font-size: 0.65rem !important;
+}
+@media (min-width: 640px) {
+  .home-hero-monitoring-actions > button {
+    padding: 0.525rem 0.9rem !important;
+    font-size: 0.6rem !important;
+  }
+}
+
+
+/* Instant Stack Execute Build: use the same dark button fill and gradient-stroke hover as its sibling controls. */
+.deploy-build-gradient.ac-gradient-stroke-white-hover {
+  background-image: none !important;
+  background-color: rgba(99, 102, 241, 0.10) !important;
+  color: #e0e7ff;
+}
+
+/* Shared gradient-stroke hover: preserve button fill; turn foreground white. */
+.ac-gradient-stroke-white-hover {
+  position: relative !important;
+  isolation: isolate;
+  overflow: visible !important;
+  border: 1px solid transparent !important;
+  background-clip: padding-box !important;
+  transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease, color .3s ease;
+}
+.ac-gradient-stroke-white-hover::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background-image: linear-gradient(90deg, #C83BFF 0%, #00D9FF 50%, #00FF00 100%);
+  background-size: 100% 100%;
+  background-position: 0% 50%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 1;
+  pointer-events: none;
+  transition: background-position .9s linear;
+  z-index: 2;
+}
+.ac-gradient-stroke-white-hover:hover::after,
+.ac-gradient-stroke-white-hover:focus-visible::after {
+  /* Reverse the color sequence on the fixed border; no frame rotation. */
+  background-image: linear-gradient(90deg, #00FF00 0%, #00D9FF 50%, #C83BFF 100%);
+}
+.ac-gradient-stroke-white-hover:hover,
+.ac-gradient-stroke-white-hover:focus-visible {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 0 12px rgba(0,217,255,.16), 0 0 18px rgba(0,255,0,.12), 0 0 22px rgba(200,59,255,.12);
+  transform: translateY(-1px);
+}
+.ac-gradient-stroke-white-hover:hover *,
+.ac-gradient-stroke-white-hover:focus-visible * {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+.ac-gradient-stroke-white-hover:focus-visible { outline: 2px solid rgba(0,217,255,.75); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .ac-gradient-stroke-white-hover,
+  .ac-gradient-stroke-white-hover::after { transition: none !important; }
+}
+
+/* Home hero monitoring actions: stack one button per row on mobile only. */
+@media (max-width: 639px) {
+  .home-hero-monitoring-actions {
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    overflow-x: visible !important;
+    width: 100%;
+  }
+  .home-hero-monitoring-actions > button {
+    width: 100% !important;
+    flex: 0 0 auto !important;
+  }
+}
+
+
+/* Supplied brand mark replacing the AI Assistant sparkle symbol. */
+.sidebar-ai-logo {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(0,212,255,.24));
+}
+.mobile-ai-nav-visual .sidebar-ai-logo {
+  width: 27px;
+  height: 27px;
+}
+
+/* Footer navigation: underline only, using the existing cyan hover text color. */
+footer .footer-nav-link {
+  position: relative;
+  text-decoration: none;
+}
+footer .footer-nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -.28rem;
+  left: 0;
+  height: 1px;
+  background: #22d3ee;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .22s ease;
+}
+footer .footer-nav-link:hover::after,
+footer .footer-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+
+/* Footer navigation hover underline: equal 33.33% Orchid, Cyan and Green segments. */
+footer .footer-nav-link::after,
+.footer-nav-link::after {
+  height: 2px;
+  background: linear-gradient(90deg, #C83BFF 0%, #C83BFF 33.33%, #00D9FF 33.33%, #00D9FF 66.66%, #00FF00 66.66%, #00FF00 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .28s ease;
+}
+footer .footer-nav-link:hover::after,
+footer .footer-nav-link:focus-visible::after,
+.footer-nav-link:hover::after,
+.footer-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .web-tool-card-action::after,
+  footer .footer-nav-link::after,
+  .footer-nav-link::after {
+    transition: none !important;
+  }
+}
+
+/* Footer navigation underline: reversed three-color hover. */
+.footer-nav-link::after {
+  background: linear-gradient(90deg, #C83BFF 0%, #C83BFF 33.33%, #00D9FF 33.33%, #00D9FF 66.66%, #00FF00 66.66%, #00FF00 100%) !important;
+  transition: transform .28s ease, background .22s ease;
+}
+footer .footer-nav-link:hover::after,
+footer .footer-nav-link:focus-visible::after,
+.footer-nav-link:hover::after,
+.footer-nav-link:focus-visible::after {
+  background: linear-gradient(90deg, #00FF00 0%, #00FF00 33.33%, #00D9FF 33.33%, #00D9FF 66.66%, #C83BFF 66.66%, #C83BFF 100%) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .web-tool-card-action::after,
+  .footer-nav-link::after { transition: none !important; }
+}

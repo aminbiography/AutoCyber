@@ -1,0 +1,14 @@
+/*
+ * Author: Mohammad Aminul Islam
+ * File: cloud.css
+ * Purpose: AutoCyber styles for this application area.
+ */
+/* --- [cloud/client/cloud.css] --- */
+.cluster-node-card {
+  border: 1px solid rgba(99, 102, 241, 0.28);
+  background: rgba(10, 15, 29, 0.9);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.cluster-node-card:hover {
+  border-color: rgba(0, 212, 255, 0.45);
+}

@@ -1,0 +1,122 @@
+/*
+ * Author: Mohammad Aminul Islam
+ * File: security.css
+ * Purpose: AutoCyber styles for this application area.
+ */
+/* --- [security/client/security.css] --- */
+@keyframes radarSweep {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.radar-sweep {
+  animation: radarSweep 4s linear infinite;
+}
+
+
+/* Security SOC dashboard: balanced posture, defense, and event-stream cards. */
+.security-demo-badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(34, 211, 238, .28);
+  border-radius: 999px;
+  padding: .45rem .7rem;
+  color: #8be9f7;
+  background: rgba(8, 145, 178, .10);
+  font: 700 9px/1.4 "JetBrains Mono", monospace;
+  letter-spacing: .06em;
+}
+.security-dashboard-grid > .cyber-panel {
+  min-width: 0;
+  height: 100%;
+}
+.security-posture-card {
+  min-height: 100%;
+}
+.security-modules-card,
+.security-events-card {
+  min-height: 100%;
+}
+#security-rules-grid > div {
+  min-height: 76px;
+}
+#security-rules-grid > div > div {
+  min-width: 0;
+}
+#security-rules-grid > div > div > div:first-child {
+  overflow-wrap: anywhere;
+}
+#threat-feed-list > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: .35rem .6rem;
+}
+#threat-feed-list > div > span:nth-child(2) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#threat-feed-list > div > span:nth-child(3) {
+  grid-column: 1;
+  font-size: 10px;
+}
+#threat-feed-list > div > span:nth-child(4) {
+  grid-column: 2;
+  justify-self: start;
+}
+@media (max-width: 1023px) {
+  .security-dashboard-grid > .cyber-panel {
+    min-height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .security-posture-card .radar-sweep {
+    animation: none;
+  }
+}
+
+
+/* Compact Security SOC cards: approximately 30% less vertical footprint. */
+.security-dashboard-grid {
+  align-items: stretch;
+}
+.security-dashboard-grid > .cyber-panel {
+  padding: 18px !important;
+}
+.security-posture-card > .relative.w-48.h-48 {
+  width: 8.5rem !important;
+  height: 8.5rem !important;
+  margin-top: .5rem !important;
+  margin-bottom: .5rem !important;
+}
+.security-posture-card > .w-full.grid {
+  gap: .5rem !important;
+}
+.security-posture-card > .w-full.grid > div {
+  padding: .55rem !important;
+}
+.security-posture-card > .w-full.grid > div > div:last-child {
+  font-size: 1rem !important;
+  line-height: 1.35 !important;
+}
+.security-modules-card > h3 {
+  margin-bottom: .65rem !important;
+}
+#security-rules-grid {
+  gap: .5rem !important;
+}
+#security-rules-grid > div {
+  min-height: 0 !important;
+  padding: .5rem !important;
+}
+.security-events-card > div:first-child {
+  margin-bottom: .5rem !important;
+}
+.security-events-card > p {
+  margin-bottom: .5rem !important;
+}
+#threat-feed-list {
+  gap: .4rem !important;
+}
+#threat-feed-list > div {
+  padding: .5rem !important;
+}

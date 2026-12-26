@@ -1,0 +1,7 @@
+/** Author: Mohammad Aminul Islam | AutoCyber schema tool styling hooks. */
+#web-tool-workspace[data-tool="schema"] {
+  --web-tool-accent: #F59E0B;
+}
+#web-tool-workspace[data-tool="schema"] .web-tool-section-accent {
+  border-color: color-mix(in srgb, var(--web-tool-accent) 28%, transparent);
+}

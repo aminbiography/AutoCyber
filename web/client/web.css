@@ -1,0 +1,104 @@
+/*
+ * Author: Mohammad Aminul Islam
+ * File: web.css
+ * Purpose: AutoCyber styles for this application area.
+ */
+/* --- [web/client/web.css] --- */
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.logo-halo {
+  animation: slowSpin 36s linear infinite;
+}
+
+
+/* Web Engineering workspace */
+.web-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  color: #cbd5e1;
+  font-size: .875rem;
+  line-height: 1.55;
+}
+.web-check-list li i {
+  margin-top: .2rem;
+  flex: 0 0 auto;
+}
+#web-audit-url {
+  color-scheme: dark;
+}
+#web-audit-result {
+  min-height: 84px;
+}
+
+/* Instant Stack Provisioning simulator */
+.deploy-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .35rem;
+  padding: .65rem .25rem;
+  border: 1px solid rgba(99,102,241,.14);
+  border-radius: .7rem;
+  background: rgba(15,23,42,.65);
+  color: #64748b;
+  font: 600 9px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-align: center;
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+.deploy-stage i { font-size: 12px; }
+.deploy-stage.is-current { color: #67e8f9; border-color: rgba(34,211,238,.45); background: rgba(8,145,178,.1); }
+.deploy-stage.is-complete { color: #6ee7b7; border-color: rgba(16,185,129,.35); background: rgba(16,185,129,.08); }
+.deploy-topology {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 175px;
+  padding: .25rem .25rem .1rem;
+}
+.deploy-topology-core {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .65rem 1rem;
+  border: 1px solid rgba(34,211,238,.4);
+  border-radius: .8rem;
+  background: rgba(8,145,178,.1);
+  color: #a5f3fc;
+  font: 700 9px ui-monospace, SFMono-Regular, Menlo, monospace;
+  box-shadow: 0 0 22px rgba(34,211,238,.08);
+}
+.deploy-topology-line { width: 1px; height: 22px; background: linear-gradient(#22d3ee,rgba(99,102,241,.25)); }
+.deploy-topology-nodes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .55rem; width: 100%; }
+.deploy-topology-nodes > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .35rem;
+  padding: .7rem .25rem;
+  border: 1px solid rgba(99,102,241,.25);
+  border-radius: .7rem;
+  background: rgba(30,41,59,.55);
+  color: #a5b4fc;
+  font: 600 8px ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.deploy-topology-nodes i { font-size: 14px; }
+.deploy-topology-edge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  width: 100%;
+  margin-top: .65rem;
+  padding: .55rem .4rem;
+  border: 1px dashed rgba(34,211,238,.3);
+  border-radius: .65rem;
+  color: #67e8f9;
+  font: 600 8px ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .04em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .deploy-stage { transition: none; }
+}

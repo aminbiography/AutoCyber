@@ -1,0 +1,100 @@
+/*
+ * Author: Mohammad Aminul Islam
+ * File: marketing.css
+ * Purpose: AutoCyber styles for this application area.
+ */
+/* --- [marketing/client/marketing.css] --- */
+input[type="range"].cyber-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(30, 41, 59, 0.9);
+  height: 6px;
+  border-radius: 999px;
+}
+input[type="range"].cyber-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #00D9FF 0%, #00D9FF 16.665%, #00FF00 49.995%, #C83BFF 83.325%, #C83BFF 100%);
+  cursor: pointer;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
+}
+
+
+/* Compact Marketing hero: reduce both dashboard cards' vertical footprint by ~30%. */
+#page-marketing .marketing-hero-title {
+  line-height: 1.2;
+}
+#page-marketing .marketing-hero-card {
+  padding: 18px !important;
+  min-height: 0;
+}
+#page-marketing .marketing-hero-card h3 {
+  font-size: .95rem !important;
+  line-height: 1.3 !important;
+}
+#page-marketing .marketing-hero-card > div:first-child p {
+  margin-top: .25rem !important;
+  line-height: 1.45 !important;
+}
+#page-marketing .marketing-roi-card {
+  gap: .85rem !important;
+}
+#page-marketing .marketing-roi-card .space-y-5 {
+  gap: .8rem !important;
+}
+#page-marketing .marketing-roi-card .grid.grid-cols-3 {
+  padding-top: .7rem !important;
+  gap: .55rem !important;
+}
+#page-marketing .marketing-roi-card .grid.grid-cols-3 > div {
+  padding: .6rem !important;
+}
+#page-marketing .marketing-roi-card .grid.grid-cols-3 > div > div:last-child {
+  font-size: 1rem !important;
+  line-height: 1.25 !important;
+}
+#page-marketing .marketing-funnel-card .space-y-4 {
+  gap: .7rem !important;
+  margin-top: .85rem !important;
+  margin-bottom: .85rem !important;
+}
+#page-marketing .marketing-funnel-card .h-3 {
+  height: .55rem !important;
+}
+#page-marketing .marketing-funnel-card > div:last-child {
+  padding: .65rem !important;
+}
+@media (max-width: 639px) {
+  #page-marketing .marketing-hero-card {
+    padding: 16px !important;
+  }
+  #page-marketing .marketing-roi-card .grid.grid-cols-3 > div {
+    padding: .5rem !important;
+  }
+  #page-marketing .marketing-roi-card .grid.grid-cols-3 > div > div:last-child {
+    font-size: .9rem !important;
+  }
+}
+
+
+/* Brand-gradient conversion bars: all stages share Green → Cyan → Orchid. */
+#page-marketing .marketing-funnel-progress-track {
+  position: relative;
+  background: rgba(2, 6, 23, .92);
+  border: 1px solid rgba(148, 163, 184, .12);
+}
+#page-marketing .marketing-funnel-progress-fill {
+  min-width: 0;
+  background: linear-gradient(90deg, #00FF00 0%, #00D9FF 50%, #C83BFF 100%);
+  box-shadow: 0 0 9px rgba(0, 217, 255, .22);
+  transition: width 900ms cubic-bezier(.22, 1, .36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  #page-marketing .marketing-funnel-progress-fill {
+    transition: none;
+  }
+}

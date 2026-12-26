@@ -1,0 +1,7 @@
+/** Author: Mohammad Aminul Islam | AutoCyber robots tool styling hooks. */
+#web-tool-workspace[data-tool="robots"] {
+  --web-tool-accent: #F97316;
+}
+#web-tool-workspace[data-tool="robots"] .web-tool-section-accent {
+  border-color: color-mix(in srgb, var(--web-tool-accent) 28%, transparent);
+}

@@ -1,0 +1,147 @@
+/**
+ * Author: Mohammad Aminul Islam
+ * File: website-analyzer.css
+ * Purpose: Dedicated styles for the internal Website Analyzer workspace.
+ */
+#web-audit-url {
+  color-scheme: dark;
+}
+#web-audit-result {
+  min-height: 84px;
+}
+#web-audit-file:focus-visible + span,
+#web-audit-result button:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #web-audit-result * {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* Website Analyzer actions: use a three-colour gradient stroke on hover.
+   Keep the button fill transparent/unchanged and preserve its dimensions. */
+#web-audit-submit,
+#web-audit-refresh {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(99, 102, 241, .35);
+  transition: border-color .35s ease, box-shadow .4s ease, transform .35s ease;
+}
+#web-audit-submit::before,
+#web-audit-refresh::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(110deg, #00D9FF 0%, #00FF00 50%, #C83BFF 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity .35s ease;
+}
+#web-audit-submit:hover::before,
+#web-audit-submit:focus-visible::before,
+#web-audit-refresh:hover::before,
+#web-audit-refresh:focus-visible::before { opacity: 1; }
+#web-audit-submit:hover,
+#web-audit-submit:focus-visible,
+#web-audit-refresh:hover,
+#web-audit-refresh:focus-visible {
+  border-color: transparent !important;
+  box-shadow: 0 0 0 1px rgba(0, 217, 255, .12), 0 0 14px rgba(0, 255, 0, .12);
+  transform: translateY(-1px);
+}
+#web-audit-submit > *,
+#web-audit-refresh > * { position: relative; z-index: 1; }
+/* Force the foreground (including icon-font glyphs and SVG artwork) to white
+   on hover/focus while leaving the three-colour gradient stroke unchanged. */
+#web-audit-submit:hover,
+#web-audit-submit:focus-visible,
+#web-audit-refresh:hover,
+#web-audit-refresh:focus-visible {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+#web-audit-submit:hover *,
+#web-audit-submit:focus-visible *,
+#web-audit-refresh:hover *,
+#web-audit-refresh:focus-visible * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+#web-audit-submit:hover i,
+#web-audit-submit:hover i::before,
+#web-audit-submit:focus-visible i,
+#web-audit-submit:focus-visible i::before,
+#web-audit-refresh:hover i,
+#web-audit-refresh:hover i::before,
+#web-audit-refresh:focus-visible i,
+#web-audit-refresh:focus-visible i::before {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+#web-audit-submit:hover svg,
+#web-audit-submit:focus-visible svg,
+#web-audit-refresh:hover svg,
+#web-audit-refresh:focus-visible svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+#web-audit-submit:hover svg *,
+#web-audit-submit:focus-visible svg *,
+#web-audit-refresh:hover svg *,
+#web-audit-refresh:focus-visible svg * {
+  stroke: #ffffff !important;
+  fill: #ffffff !important;
+}
+#web-audit-submit:focus-visible,
+#web-audit-refresh:hover,
+#web-audit-refresh:focus-visible {
+  color: #fff !important;
+}
+#web-audit-submit:hover *,
+#web-audit-submit:focus-visible *,
+#web-audit-refresh:hover *,
+#web-audit-refresh:focus-visible * {
+  color: #fff !important;
+}
+#web-audit-submit:hover svg,
+#web-audit-submit:focus-visible svg,
+#web-audit-refresh:hover svg,
+#web-audit-refresh:focus-visible svg {
+  color: #fff !important;
+  stroke: currentColor !important;
+}
+#web-audit-submit:hover svg [fill]:not([fill="none"]),
+#web-audit-submit:focus-visible svg [fill]:not([fill="none"]),
+#web-audit-refresh:hover svg [fill]:not([fill="none"]),
+#web-audit-refresh:focus-visible svg [fill]:not([fill="none"]) {
+  fill: #fff !important;
+}
+#web-audit-submit:focus-visible,
+#web-audit-refresh:focus-visible { outline: 2px solid #8bff8b; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  #web-audit-submit, #web-audit-refresh,
+  #web-audit-submit::before, #web-audit-refresh::before { transition: none !important; }
+}
+
+/* Explicitly target the label span: text nodes cannot be selected directly,
+   and utility/button hover rules may otherwise override inherited color. */
+#web-audit-submit:hover .web-audit-button-label,
+#web-audit-submit:focus-visible .web-audit-button-label,
+#web-audit-refresh:hover .web-audit-button-label,
+#web-audit-refresh:focus-visible .web-audit-button-label {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}

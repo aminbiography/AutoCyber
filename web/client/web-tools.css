@@ -1,0 +1,272 @@
+/** Author: Mohammad Aminul Islam | File: web-tools.css | Eight-tool Web Engineering workspace. */
+.web-tool-card {
+  display: flex;
+  min-height: 174px;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid rgba(99, 102, 241, .20);
+  background: linear-gradient(145deg, rgba(15, 23, 42, .88), rgba(7, 12, 26, .92));
+  transition: none;
+}
+.web-tool-card:focus-visible {
+  outline: 2px solid rgba(34, 211, 238, .55);
+  outline-offset: 3px;
+}
+.web-tool-card-action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: auto;
+  padding-top: 1.1rem;
+  color: #67e8f9;
+  font-size: .68rem;
+  font-weight: 650;
+  letter-spacing: .02em;
+}
+.web-tool-card-action::after {
+  position: absolute;
+  right: 0;
+  bottom: -.18rem;
+  left: 0;
+  height: 1px;
+  background: #63f5a5;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .22s ease;
+}
+.web-tool-card:hover .web-tool-card-action::after,
+.web-tool-card:focus-visible .web-tool-card-action::after {
+  transform: scaleX(1);
+}
+.web-tool-workspace[hidden] { display: none !important; }
+.web-tool-source {
+  min-height: 190px;
+  resize: vertical;
+  line-height: 1.6;
+  outline: none;
+}
+.web-tool-source:focus-visible {
+  border-color: rgba(34, 211, 238, .7);
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, .10);
+}
+.web-tool-primary,
+.web-tool-secondary,
+.web-tool-file-label,
+.web-tool-copy,
+.web-tool-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  border: 1px solid rgba(99, 102, 241, .32);
+  border-radius: .7rem;
+  padding: .62rem .85rem;
+  color: #dbeafe;
+  background: rgba(15, 23, 42, .9);
+  font-size: .72rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: border-color .25s ease, box-shadow .25s ease, color .25s ease, transform .25s ease;
+}
+.web-tool-primary {
+  color: #06111d;
+  border-color: transparent;
+  background: linear-gradient(100deg, #00d9ff, #63f5a5 52%, #b96bff);
+}
+.web-tool-primary:hover,
+.web-tool-primary:focus-visible,
+.web-tool-secondary:hover,
+.web-tool-secondary:focus-visible,
+.web-tool-file-label:hover,
+.web-tool-file-label:focus-visible,
+.web-tool-copy:hover,
+.web-tool-copy:focus-visible,
+.web-tool-close:hover,
+.web-tool-close:focus-visible {
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 0 0 1px rgba(0, 217, 255, .25), 0 0 16px rgba(0, 255, 120, .12);
+  outline: 2px solid rgba(34, 211, 238, .35);
+  outline-offset: 2px;
+  transform: translateY(-1px);
+}
+.web-tool-file-label { color: #a5f3fc; }
+.web-tool-copy { padding: .42rem .65rem; font-size: .65rem; white-space: nowrap; }
+.web-tool-close { width: 2.35rem; height: 2.35rem; padding: 0; flex: 0 0 auto; }
+.web-tool-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+  padding: .72rem 0;
+  border-top: 1px solid rgba(51, 65, 85, .48);
+}
+.web-tool-check-row:first-of-type { border-top: 0; }
+@media (max-width: 639px) {
+  #web-tool-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .web-tool-card { min-height: 145px; }
+  .web-tool-source { min-height: 165px; }
+  .web-tool-primary, .web-tool-secondary, .web-tool-file-label { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .web-tool-card, .web-tool-primary, .web-tool-secondary, .web-tool-file-label, .web-tool-copy, .web-tool-close { transition: none !important; }
+}
+
+
+/* Dedicated analyzer view remains inside the normal AutoCyber page shell.
+   Sidebar navigation, page header and the shared footer stay available. */
+body.web-tool-route-active {
+  overflow-x: hidden;
+}
+body.web-tool-route-active #page-web > .cyber-panel:first-child {
+  display: none !important;
+}
+body.web-tool-route-active #website-seo-analyzer-title,
+body.web-tool-route-active #web-tool-grid {
+  display: none !important;
+}
+body.web-tool-route-active #web-tool-workspace {
+  position: relative !important;
+  display: block !important;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto !important;
+  padding: clamp(1rem, 2.5vw, 2rem) !important;
+  border: 1px solid rgba(99, 102, 241, .2) !important;
+  border-radius: 1.25rem !important;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(0, 212, 255, .09), transparent 38%),
+    radial-gradient(ellipse at 92% 90%, rgba(99, 102, 241, .10), transparent 40%),
+    rgba(2, 6, 23, .72) !important;
+  overflow: visible;
+}
+body.web-tool-route-active #web-tool-workspace > * {
+  width: 100%;
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+}
+.web-tool-card {
+  cursor: pointer;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.web-tool-url {
+  min-height: 46px;
+  outline: none;
+}
+.web-tool-url:focus-visible {
+  border-color: rgba(34, 211, 238, .72);
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, .12);
+}
+.web-tool-source-fallback summary {
+  color: #94a3b8;
+  font-size: .72rem;
+  cursor: pointer;
+  user-select: none;
+}
+.web-tool-source-fallback summary:hover { color: #cbd5e1; }
+.web-tool-close { min-width: 2.35rem; white-space: nowrap; }
+@media (max-width: 639px) {
+  body.web-tool-route-active #web-tool-workspace { padding: 1rem !important; }
+}
+
+
+/* Website Analyzer primary actions: match the Instant Stack New Build /
+   Execute Build gradient-stroke border and hover treatment. */
+#web-tool-workspace .web-tool-close.ac-gradient-stroke-white-hover,
+#web-tool-workspace #web-tool-url-analyze.ac-gradient-stroke-white-hover,
+#web-tool-workspace .web-tool-secondary.ac-gradient-stroke-white-hover,
+#web-tool-workspace .web-tool-primary.ac-gradient-stroke-white-hover {
+  background-image: none !important;
+  background-color: rgba(99, 102, 241, 0.10) !important;
+  color: #e0e7ff;
+}
+
+
+/* Back To Web: balanced label padding and alignment with the analyzer heading. */
+#web-tool-workspace .web-tool-close {
+  width: auto;
+  height: auto;
+  min-height: 2.5rem;
+  min-width: 2.5rem;
+  padding: .65rem 1rem;
+  margin-top: .15rem;
+}
+@media (max-width: 639px) {
+  #web-tool-workspace .web-tool-close {
+    margin-top: 0;
+    padding: .65rem .8rem;
+  }
+}
+
+
+/* Analyzer card action underline: equal one-third Orchid, Cyan and Green segments. */
+.web-tool-card-action::after {
+  height: 2px;
+  background: linear-gradient(90deg, #C83BFF 0%, #C83BFF 33.33%, #00D9FF 33.33%, #00D9FF 66.66%, #00FF00 66.66%, #00FF00 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .28s ease;
+}
+.web-tool-card:hover .web-tool-card-action::after,
+.web-tool-card:focus-visible .web-tool-card-action::after {
+  transform: scaleX(1);
+}
+
+/* Open Analyzer / Validator / Checker underline: reversed three-color hover. */
+.web-tool-card-action::after {
+  background: linear-gradient(90deg, #C83BFF 0%, #C83BFF 33.33%, #00D9FF 33.33%, #00D9FF 66.66%, #00FF00 66.66%, #00FF00 100%) !important;
+  transition: transform .28s ease, background .22s ease;
+}
+.web-tool-card:hover .web-tool-card-action::after,
+.web-tool-card:focus-visible .web-tool-card-action::after {
+  background: linear-gradient(90deg, #00FF00 0%, #00FF00 33.33%, #00D9FF 33.33%, #00D9FF 66.66%, #C83BFF 66.66%, #C83BFF 100%) !important;
+}
+
+
+/* Point users from the URL access warning to the alternative source input below. */
+#web-tool-url-error:not(.hidden)::after {
+  content: "↓  Alternative input below";
+  display: block;
+  margin-top: .65rem;
+  padding-top: .55rem;
+  border-top: 1px solid rgba(251, 191, 36, .16);
+  color: #fcd34d;
+  font-size: .68rem;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: .025em;
+}
+
+
+/* URL row: reserve space for Clear and Analyze actions while keeping the URL field flexible. */
+@media (min-width: 640px) {
+  #web-tool-workspace #web-tool-url { flex: 1 1 0%; min-width: 0; }
+  #web-tool-workspace #web-tool-url-clear,
+  #web-tool-workspace #web-tool-url-analyze { flex: 0 0 auto; }
+}
+
+
+/* Website Analyzer starter-instruction section stays visible before and after analysis. */
+#web-tool-ai {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+}
+#web-tool-ai[hidden] {
+  display: block !important;
+}
+#web-tool-prompts {
+  display: grid;
+  gap: .75rem;
+}
+.web-tool-starter-card {
+  display: block;
+  min-width: 0;
+}
+.web-tool-starter-card .web-tool-copy {
+  flex: 0 0 auto;
+}

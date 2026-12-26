@@ -1,0 +1,7 @@
+/** Author: Mohammad Aminul Islam | AutoCyber accessibility tool styling hooks. */
+#web-tool-workspace[data-tool="accessibility"] {
+  --web-tool-accent: #A3E635;
+}
+#web-tool-workspace[data-tool="accessibility"] .web-tool-section-accent {
+  border-color: color-mix(in srgb, var(--web-tool-accent) 28%, transparent);
+}

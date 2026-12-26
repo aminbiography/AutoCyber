@@ -7,7 +7,7 @@
 
 # AutoCyber  
 
-[![AutoCyber Main Banner](assets/images/autocyber-readme-main-banner.png)](https://aminbiography.github.io/AutoCyber/)
+[![AutoCyber Main Banner](main/client/autocyber-images/autocyber-readme-main-banner.png)](https://aminbiography.github.io/AutoCyber/)
 
 ### AI-Powered Technology & Digital SaaS Innovation Platform
 
@@ -266,7 +266,7 @@ AutoCyber/
 ## Collaboration Opportunities
 
 <!-- Clickable Collaboration Banner -->
-[![AutoCyber Global Collaboration – Collaborate With Us](assets/images/autocyber-collaboration-onsite-remote.png)](https://aminbiography.com/)
+[![AutoCyber Global Collaboration – Collaborate With Us](main/client/autocyber-images/autocyber-collaboration-onsite-remote.png)](https://aminbiography.com/)
 
 We welcome individuals who have relevant skills, innovative ideas and a genuine interest in collaborative development.
 

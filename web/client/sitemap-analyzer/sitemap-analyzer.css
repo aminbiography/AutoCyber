@@ -1,0 +1,7 @@
+/** Author: Mohammad Aminul Islam | AutoCyber sitemap tool styling hooks. */
+#web-tool-workspace[data-tool="sitemap"] {
+  --web-tool-accent: #14B8A6;
+}
+#web-tool-workspace[data-tool="sitemap"] .web-tool-section-accent {
+  border-color: color-mix(in srgb, var(--web-tool-accent) 28%, transparent);
+}
