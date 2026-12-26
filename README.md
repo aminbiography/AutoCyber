@@ -73,107 +73,165 @@ The structure may evolve as development progresses and new requirements emerge.
 ```
 AutoCyber/
 │
-├── apps/
-│   ├── web/                         # Next.js frontend
-│   │   ├── app/
-│   │   │   ├── (public)/
-│   │   │   │   ├── page.js
-│   │   │   │   ├── pricing/
-│   │   │   │   └── about/
-│   │   │   ├── (dashboard)/
-│   │   │   │   ├── dashboard/
-│   │   │   │   ├── marketing/
-│   │   │   │   ├── cloud/
-│   │   │   │   ├── security/
-│   │   │   │   └── business/
-│   │   │   ├── login/
-│   │   │   ├── register/
-│   │   │   ├── layout.js
-│   │   │   └── globals.css
-│   │   │
-│   │   ├── components/
-│   │   │   ├── ui/
-│   │   │   ├── layout/
-│   │   │   ├── dashboard/
-│   │   │   ├── charts/
-│   │   │   └── forms/
-│   │   │
-│   │   ├── features/
-│   │   │   ├── website-analyzer/
-│   │   │   ├── marketing/
-│   │   │   ├── cloud/
-│   │   │   └── security/
-│   │   │
-│   │   ├── services/
-│   │   │   ├── api-client.js
-│   │   │   └── mock-api.js
-│   │   │
-│   │   ├── hooks/
-│   │   ├── lib/
-│   │   ├── public/
-│   │   ├── package.json
-│   │   └── jsconfig.json
-│   │
-│   └── api/                         # Python FastAPI backend
-│       ├── app/
-│       │   ├── main.py
-│       │   ├── core/
-│       │   │   ├── config.py
-│       │   │   ├── security.py
-│       │   │   └── database.py
-│       │   │
-│       │   ├── api/
-│       │   │   └── v1/
-│       │   │       ├── router.py
-│       │   │       └── endpoints/
-│       │   │
-│       │   ├── modules/
-│       │   │   ├── users/
-│       │   │   ├── organizations/
-│       │   │   ├── assets/
-│       │   │   ├── analyzer/
-│       │   │   ├── marketing/
-│       │   │   ├── cloud/
-│       │   │   ├── security/
-│       │   │   └── reports/
-│       │   │
-│       │   ├── services/
-│       │   ├── integrations/
-│       │   ├── models/
-│       │   └── schemas/
-│       │
-│       ├── tests/
-│       ├── requirements.txt
-│       └── Dockerfile
-│
-├── packages/
-│   └── api-contracts/
-│
-├── infrastructure/
-│   ├── docker/
-│   └── deployment/
-│
-├── docs/
-│   ├── architecture/
-│   ├── api/
-│   ├── database/
-│   ├── security/
-│   └── roadmap/
-│
-├── tests/
-│   └── end-to-end/
-│
-├── .github/
-│   └── workflows/
-│       ├── frontend-checks.yml
-│       └── backend-checks.yml
-│
+├── index.html                         # Single website entry point
+├── README.md                          # Main project documentation
+├── LICENSE
 ├── .gitignore
 ├── .env.example
-├── docker-compose.yml
-├── README.md
-├── CONTRIBUTING.md
-└── LICENSE
+│
+├── main/                              # Main website and shared frontend
+│   ├── client/
+│   │   ├── components/
+│   │   ├── autocyber-images/
+│   │   ├── icons/
+│   │   ├── ai.css
+│   │   ├── ai.js
+│   │   ├── main.css
+│   │   ├── main.js
+│   │   └── tailwind-config.js
+│   │
+│   └── config/
+│       ├── navigation.js
+│       └── workspace-config.js
+│
+├── web/                               # Web Engineering
+│   ├── client/
+│   │   ├── components/
+│   │   ├── web-images/
+│   │   ├── web.css
+│   │   └── web.js
+│   │
+│   ├── server/
+│   │   ├── services/
+│   │   │   ├── website-analyzer/
+│   │   │   ├── performance-analyzer/
+│   │   │   ├── seo-analyzer/
+│   │   │   ├── accessibility-checker/
+│   │   │   ├── sitemap-analyzer/
+│   │   │   ├── schema-validator/
+│   │   │   ├── http-header-analyzer/
+│   │   │   └── responsive-design-checker/
+│   │   │
+│   │   └── README.md
+│   │
+│   └── README.md
+│
+├── cloud/                             # Cloud Orchestration
+│   ├── client/
+│   │   ├── components/
+│   │   ├── cloud-images/
+│   │   ├── cloud.css
+│   │   └── cloud.js
+│   │
+│   ├── server/
+│   │   ├── services/
+│   │   │   ├── cloud-cost-estimator/
+│   │   │   ├── infrastructure-planner/
+│   │   │   ├── deployment-blueprint/
+│   │   │   ├── dockerfile-builder/
+│   │   │   ├── kubernetes-generator/
+│   │   │   ├── subnet-calculator/
+│   │   │   ├── cloud-readiness-checker/
+│   │   │   └── capacity-planner/
+│   │   │
+│   │   └── README.md
+│   │
+│   └── README.md
+│
+├── security/                          # Security Operations
+│   ├── client/
+│   │   ├── components/
+│   │   ├── security-images/
+│   │   ├── security.css
+│   │   └── security.js
+│   │
+│   ├── server/
+│   │   ├── services/
+│   │   │   ├── security-headers-analyzer/
+│   │   │   ├── ssl-configuration-checker/
+│   │   │   ├── csp-generator/
+│   │   │   ├── password-strength-analyzer/
+│   │   │   ├── file-integrity-checker/
+│   │   │   ├── jwt-analyzer/
+│   │   │   └── vulnerability-assessment/
+│   │   │
+│   │   └── README.md
+│   │
+│   └── README.md
+│
+├── marketing/                         # Growth & Marketing
+│   ├── client/
+│   │   ├── components/
+│   │   ├── marketing-images/
+│   │   ├── marketing.css
+│   │   └── marketing.js
+│   │
+│   ├── server/
+│   │   ├── services/
+│   │   │   ├── campaign-planner/
+│   │   │   ├── seo-strategy/
+│   │   │   ├── conversion-analyzer/
+│   │   │   ├── audience-insights/
+│   │   │   ├── content-optimizer/
+│   │   │   └── roi-analyzer/
+│   │   │
+│   │   └── README.md
+│   │
+│   └── README.md
+│
+├── server-shared/                     # Shared backend functionality
+│   ├── authentication/
+│   ├── authorization/
+│   ├── database/
+│   ├── logging/
+│   ├── utilities/
+│   ├── validation/
+│   ├── error-handling/
+│   ├── middleware/
+│   ├── notifications/
+│   └── README.md
+│
+├── server-infrastructure/             # Backend infrastructure
+│   ├── deployment/
+│   ├── gateway/
+│   ├── monitoring/
+│   ├── queues/
+│   ├── cache/
+│   ├── security/
+│   ├── backup/
+│   └── README.md
+│
+├── api/                               # API definitions and contracts
+│   ├── routes/
+│   ├── schemas/
+│   ├── documentation/
+│   └── README.md
+│
+├── database/                          # Database management
+│   ├── migrations/
+│   ├── seeds/
+│   ├── schemas/
+│   └── README.md
+│
+├── tests/                             # Quality assurance
+│   ├── unit/
+│   ├── integration/
+│   ├── frontend/
+│   ├── security/
+│   └── README.md
+│
+├── docs/                              # Technical documentation
+│   ├── architecture/
+│   ├── api/
+│   ├── deployment/
+│   ├── development/
+│   └── README.md
+│
+└── deployment/                        # Deployment configurations
+    ├── docker/
+    ├── environments/
+    ├── scripts/
+    └── README.md
 ```
 
 ## **Present Directory Structure**
@@ -181,82 +239,79 @@ AutoCyber/
 ```
 AutoCyber/
 │
-├── assets/
-│   └── images/
-│       ├── autocyber-collaboration-onsite-remote.png
-│       └── autocyber-readme-main-banner.png
+├── index.html
+│
+├── main/
+│   └── client/
+│       ├── autocyber-images/
+│       │   ├── ai-assistant-logo.svg
+│       │   ├── autocyber-collaboration-onsite-remote.png
+│       │   ├── autocyber-logo.svg
+│       │   └── autocyber-readme-main-banner.png
+│       │
+│       ├── ai.css
+│       ├── ai.js
+│       ├── main.css
+│       ├── main.js
+│       └── tailwind-config.js
+│
+├── web/
+│   ├── README.md
+│   └── client/
 │
 ├── cloud/
-│   ├── cloud.html
-│   ├── script.js
-│   └── styles.css
-│
-├── css/
-│   └── style.css
-│
-├── js/
-│   └── main.js
-│
-├── marketing/
-│   └── marketing-analyzer/
-│       ├── index.html
-│       ├── script.js
-│       └── styles.css
+│   ├── client/
+│   │   ├── cloud.css
+│   │   └── cloud.js
+│   │
+│   ├── server/
+│   └── README.md
 │
 ├── security/
-│   ├── apps/
-│   │   ├── cloud-devsecops-lite/
-│   │   │   ├── README.md
-│   │   │   ├── index.html
-│   │   │   ├── script.js
-│   │   │   └── styles.css
-│   │   │
-│   │   ├── cti-lite-siem/
-│   │   │   ├── README.md
-│   │   │   ├── SOC-LITE-SIEM-README.md
-│   │   │   ├── index.html
-│   │   │   ├── script.js
-│   │   │   └── styles.css
-│   │   │
-│   │   ├── log-analysis-detection/
-│   │   │   ├── README.md
-│   │   │   ├── index.html
-│   │   │   ├── script.js
-│   │   │   └── styles.css
-│   │   │
-│   │   ├── security-reporting/
-│   │   │   ├── README.md
-│   │   │   ├── index.html
-│   │   │   ├── script.js
-│   │   │   └── styles.css
-│   │   │
-│   │   ├── vulnerability-assessment/
-│   │   │   ├── README.md
-│   │   │   ├── index.html
-│   │   │   ├── script.js
-│   │   │   └── styles.css
-│   │   │
-│   │   └── whois-dns-intelligence/
-│   │       ├── CTI-WHOIS-DNS-APP-README.md
-│   │       ├── README.md
-│   │       ├── index.html
-│   │       ├── script.js
-│   │       └── styles.css
+│   ├── client/
+│   │   ├── security.css
+│   │   └── security.js
 │   │
-│   ├── index.html
-│   ├── landing.css
-│   ├── overview.html
-│   ├── script.js
-│   └── styles.css
+│   ├── server/
+│   └── README.md
 │
-├── tools/
-│   └── text-seo-toolkit/
-│       ├── README.md
-│       └── index.html
+├── marketing/
+│   ├── client/
+│   │   ├── marketing.css
+│   │   └── marketing.js
+│   │
+│   ├── server/
+│   └── README.md
 │
-├── .gitignore
-├── README.md
-└── index.html
+├── server-shared/
+│   ├── authentication/
+│   │   └── .gitkeep
+│   │
+│   ├── logging/
+│   │   └── .gitkeep
+│   │
+│   ├── utilities/
+│   │   └── .gitkeep
+│   │
+│   ├── validation/
+│   │   └── .gitkeep
+│   │
+│   └── README.md
+│
+└── server-infrastructure/
+    ├── deployment/
+    │   └── .gitkeep
+    │
+    ├── gateway/
+    │   └── .gitkeep
+    │
+    ├── monitoring/
+    │   └── .gitkeep
+    │
+    ├── queues/
+    │   └── .gitkeep
+    │
+    └── README.md
 ```
 
 **Architecture Note:** This is a proposed development structure, not a representation of fully implemented modules. Actual implementation and architectural decisions will evolve with the project.
