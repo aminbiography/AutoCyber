@@ -1122,9 +1122,21 @@
         button.disabled = true;
         status.textContent = 'Sending your message…';
         try {
-          const response = await fetch('main/server/contact/submit.php', { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' }, credentials: 'same-origin' });
-          const result = await response.json();
-          if (!response.ok || !result.success) throw new Error(result.message || 'Your message could not be sent. Please try again.');
+          const endpoint = new URL('main/server/contact/submit.php', window.location.href);
+          endpoint.hash = '';
+          const response = await fetch(endpoint.href, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' }, credentials: 'same-origin' });
+          const responseText = await response.text();
+          let result;
+          try {
+            result = JSON.parse(responseText);
+          } catch (_) {
+            const looksLikeHtml = /<!doctype\s+html|<html[\s>]/i.test(responseText);
+            if (looksLikeHtml) {
+              throw new Error('The server returned an HTML page instead of the expected JSON response. Check that PHP is enabled and that main/server/contact/submit.php is deployed at the correct path.');
+            }
+            throw new Error('The server returned an invalid response. Please check the PHP endpoint and server error log.');
+          }
+          if (!response.ok || !result.success) throw new Error(result.message || `Your message could not be sent (HTTP ${response.status}). Please try again.`);
           form.reset();
           status.textContent = result.message || 'Thank you. Your message has been sent.';
         } catch (error) {
