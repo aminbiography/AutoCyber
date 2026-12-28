@@ -73,165 +73,420 @@ The structure may evolve as development progresses and new requirements emerge.
 ```
 AutoCyber/
 │
-├── index.html                         # Single website entry point
-├── README.md                          # Main project documentation
+├── index.html
+├── README.md
 ├── LICENSE
 ├── .gitignore
-├── .env.example
+├── .editorconfig
 │
-├── main/                              # Main website and shared frontend
+│
+├── main/
+│   │
 │   ├── client/
-│   │   ├── components/
-│   │   ├── autocyber-images/
-│   │   ├── icons/
-│   │   ├── ai.css
-│   │   ├── ai.js
-│   │   ├── main.css
 │   │   ├── main.js
-│   │   └── tailwind-config.js
-│   │
-│   └── config/
-│       ├── navigation.js
-│       └── workspace-config.js
-│
-├── web/                               # Web Engineering
-│   ├── client/
+│   │   ├── main.css
+│   │   │
+│   │   ├── navigation/
+│   │   │   ├── navigation.js
+│   │   │   ├── navigation.css
+│   │   │   └── route-manager.js
+│   │   │
+│   │   ├── layout/
+│   │   │   ├── header/
+│   │   │   ├── sidebar/
+│   │   │   ├── footer/
+│   │   │   └── workspace/
+│   │   │
 │   │   ├── components/
-│   │   ├── web-images/
+│   │   │   ├── buttons/
+│   │   │   ├── cards/
+│   │   │   ├── forms/
+│   │   │   ├── modals/
+│   │   │   ├── notifications/
+│   │   │   ├── tables/
+│   │   │   └── status-indicators/
+│   │   │
+│   │   ├── ai-assistant/
+│   │   │   ├── assistant.js
+│   │   │   ├── assistant.css
+│   │   │   ├── prompt-builder.js
+│   │   │   ├── prompt-builder.css
+│   │   │   ├── context-manager.js
+│   │   │   └── response-handler.js
+│   │   │
+│   │   ├── utilities/
+│   │   │   ├── dom.js
+│   │   │   ├── events.js
+│   │   │   ├── formatters.js
+│   │   │   └── download-manager.js
+│   │   │
+│   │   └── autocyber-images/
+│   │
+│   │
+│   ├── server-shared/
+│   │   │
+│   │   ├── authentication/
+│   │   │   ├── authentication.php
+│   │   │   ├── session-manager.php
+│   │   │   └── README.md
+│   │   │
+│   │   ├── contact/
+│   │   │   ├── submit.php
+│   │   │   ├── config.php
+│   │   │   └── README.md
+│   │   │
+│   │   ├── validation/
+│   │   │   ├── input-validator.php
+│   │   │   └── request-validator.php
+│   │   │
+│   │   ├── logging/
+│   │   │   ├── logger.php
+│   │   │   └── audit-logger.php
+│   │   │
+│   │   ├── utilities/
+│   │   │   ├── response-handler.php
+│   │   │   ├── error-handler.php
+│   │   │   └── security-utilities.php
+│   │   │
+│   │   └── configuration/
+│   │       ├── environment.php
+│   │       └── application.php
+│   │
+│   │
+│   └── server-infrastructure/
+│       │
+│       ├── gateway/
+│       │   ├── api-gateway/
+│       │   ├── request-routing/
+│       │   └── rate-limiting/
+│       │
+│       ├── deployment/
+│       │   ├── environments/
+│       │   ├── deployment-config/
+│       │   └── release-management/
+│       │
+│       ├── monitoring/
+│       │   ├── health-checks/
+│       │   ├── metrics/
+│       │   └── alerting/
+│       │
+│       └── queues/
+│           ├── job-queues/
+│           └── task-scheduler/
+│
+│
+├── web/
+│   │
+│   ├── client/
+│   │   ├── web.js
 │   │   ├── web.css
-│   │   └── web.js
-│   │
-│   ├── server/
-│   │   ├── services/
-│   │   │   ├── website-analyzer/
-│   │   │   ├── performance-analyzer/
-│   │   │   ├── seo-analyzer/
-│   │   │   ├── accessibility-checker/
-│   │   │   ├── sitemap-analyzer/
-│   │   │   ├── schema-validator/
-│   │   │   ├── http-header-analyzer/
-│   │   │   └── responsive-design-checker/
+│   │   ├── web-tools.js
+│   │   ├── web-tools.css
 │   │   │
-│   │   └── README.md
+│   │   ├── website-analyzer/
+│   │   │   ├── index.html
+│   │   │   ├── analyzer.js
+│   │   │   ├── analyzer.css
+│   │   │   ├── metadata/
+│   │   │   ├── document-inspector/
+│   │   │   ├── resource-inventory/
+│   │   │   └── reports/
+│   │   │
+│   │   ├── performance-analyzer/
+│   │   │   ├── index.html
+│   │   │   ├── analyzer.js
+│   │   │   ├── analyzer.css
+│   │   │   └── reports/
+│   │   │
+│   │   ├── seo-analyzer/
+│   │   │   ├── index.html
+│   │   │   ├── analyzer.js
+│   │   │   ├── analyzer.css
+│   │   │   └── reports/
+│   │   │
+│   │   ├── meta-tag-analyzer/
+│   │   │   ├── index.html
+│   │   │   ├── analyzer.js
+│   │   │   ├── analyzer.css
+│   │   │   └── reports/
+│   │   │
+│   │   ├── schema-markup-validator/
+│   │   │   ├── index.html
+│   │   │   ├── validator.js
+│   │   │   ├── validator.css
+│   │   │   └── validation-rules/
+│   │   │
+│   │   ├── sitemap-analyzer/
+│   │   │   ├── index.html
+│   │   │   ├── analyzer.js
+│   │   │   ├── analyzer.css
+│   │   │   └── sitemap-parser/
+│   │   │
+│   │   ├── robots-txt-analyzer/
+│   │   │   ├── index.html
+│   │   │   ├── analyzer.js
+│   │   │   ├── analyzer.css
+│   │   │   └── directive-parser/
+│   │   │
+│   │   └── accessibility-checker/
+│   │       ├── index.html
+│   │       ├── checker.js
+│   │       ├── checker.css
+│   │       └── accessibility-rules/
 │   │
-│   └── README.md
+│   └── server/
+│       ├── website-analysis/
+│       ├── performance-analysis/
+│       ├── seo-analysis/
+│       ├── metadata-analysis/
+│       └── report-generation/
 │
-├── cloud/                             # Cloud Orchestration
+│
+├── cloud/
+│   │
 │   ├── client/
-│   │   ├── components/
-│   │   ├── cloud-images/
+│   │   ├── cloud.js
 │   │   ├── cloud.css
-│   │   └── cloud.js
+│   │   │
+│   │   ├── infrastructure-planning/
+│   │   │   ├── index.html
+│   │   │   ├── planning.js
+│   │   │   ├── planning.css
+│   │   │   ├── blueprint-engine.js
+│   │   │   ├── configuration-engine.js
+│   │   │   ├── resource-planner.js
+│   │   │   ├── cost-estimator.js
+│   │   │   ├── architecture-visualizer.js
+│   │   │   ├── deployment-simulator.js
+│   │   │   ├── security-validator.js
+│   │   │   └── blueprint-generator.js
+│   │   │
+│   │   ├── deployment-simulator/
+│   │   │   ├── index.html
+│   │   │   ├── simulator.js
+│   │   │   ├── simulator.css
+│   │   │   ├── build-engine.js
+│   │   │   ├── pipeline-engine.js
+│   │   │   └── preview-renderer.js
+│   │   │
+│   │   ├── infrastructure-monitor/
+│   │   │   ├── index.html
+│   │   │   ├── monitor.js
+│   │   │   └── monitor.css
+│   │   │
+│   │   ├── resource-manager/
+│   │   │   ├── index.html
+│   │   │   ├── manager.js
+│   │   │   └── manager.css
+│   │   │
+│   │   ├── network-manager/
+│   │   │   ├── index.html
+│   │   │   ├── manager.js
+│   │   │   └── manager.css
+│   │   │
+│   │   └── cloud-security/
+│   │       ├── index.html
+│   │       ├── security.js
+│   │       └── security.css
 │   │
 │   ├── server/
-│   │   ├── services/
-│   │   │   ├── cloud-cost-estimator/
-│   │   │   ├── infrastructure-planner/
-│   │   │   ├── deployment-blueprint/
-│   │   │   ├── dockerfile-builder/
-│   │   │   ├── kubernetes-generator/
-│   │   │   ├── subnet-calculator/
-│   │   │   ├── cloud-readiness-checker/
-│   │   │   └── capacity-planner/
-│   │   │
-│   │   └── README.md
+│   │   ├── infrastructure/
+│   │   ├── provisioning/
+│   │   ├── deployment/
+│   │   ├── resource-management/
+│   │   ├── monitoring/
+│   │   ├── networking/
+│   │   └── orchestration/
 │   │
-│   └── README.md
+│   ├── providers/
+│   │   ├── aws/
+│   │   ├── azure/
+│   │   ├── google-cloud/
+│   │   └── provider-neutral/
+│   │
+│   ├── templates/
+│   │   ├── terraform/
+│   │   ├── opentofu/
+│   │   ├── docker/
+│   │   └── kubernetes/
+│   │
+│   └── documentation/
+│       ├── architecture/
+│       ├── providers/
+│       └── deployment/
 │
-├── security/                          # Security Operations
+│
+├── security/
+│   │
 │   ├── client/
-│   │   ├── components/
-│   │   ├── security-images/
+│   │   ├── security.js
 │   │   ├── security.css
-│   │   └── security.js
+│   │   │
+│   │   ├── security-dashboard/
+│   │   │   ├── index.html
+│   │   │   ├── dashboard.js
+│   │   │   └── dashboard.css
+│   │   │
+│   │   ├── vulnerability-scanner/
+│   │   │   ├── index.html
+│   │   │   ├── scanner.js
+│   │   │   └── scanner.css
+│   │   │
+│   │   ├── security-header-analyzer/
+│   │   │   ├── index.html
+│   │   │   ├── analyzer.js
+│   │   │   └── analyzer.css
+│   │   │
+│   │   ├── ssl-tls-analyzer/
+│   │   │   ├── index.html
+│   │   │   ├── analyzer.js
+│   │   │   └── analyzer.css
+│   │   │
+│   │   ├── configuration-auditor/
+│   │   │   ├── index.html
+│   │   │   ├── auditor.js
+│   │   │   └── auditor.css
+│   │   │
+│   │   └── threat-intelligence/
+│   │       ├── index.html
+│   │       ├── intelligence.js
+│   │       └── intelligence.css
 │   │
 │   ├── server/
-│   │   ├── services/
-│   │   │   ├── security-headers-analyzer/
-│   │   │   ├── ssl-configuration-checker/
-│   │   │   ├── csp-generator/
-│   │   │   ├── password-strength-analyzer/
-│   │   │   ├── file-integrity-checker/
-│   │   │   ├── jwt-analyzer/
-│   │   │   └── vulnerability-assessment/
-│   │   │
-│   │   └── README.md
+│   │   ├── scanning/
+│   │   ├── vulnerability-analysis/
+│   │   ├── threat-detection/
+│   │   ├── incident-management/
+│   │   ├── security-monitoring/
+│   │   └── audit/
 │   │
-│   └── README.md
+│   └── rules/
+│       ├── security-policies/
+│       ├── vulnerability-rules/
+│       └── compliance-rules/
 │
-├── marketing/                         # Growth & Marketing
+│
+├── marketing/
+│   │
 │   ├── client/
-│   │   ├── components/
-│   │   ├── marketing-images/
+│   │   ├── marketing.js
 │   │   ├── marketing.css
-│   │   └── marketing.js
+│   │   ├── keyword-research/
+│   │   ├── content-analyzer/
+│   │   ├── competitor-analysis/
+│   │   ├── campaign-planner/
+│   │   ├── social-media-analyzer/
+│   │   ├── conversion-optimizer/
+│   │   ├── analytics-dashboard/
+│   │   └── marketing-reports/
 │   │
 │   ├── server/
-│   │   ├── services/
-│   │   │   ├── campaign-planner/
-│   │   │   ├── seo-strategy/
-│   │   │   ├── conversion-analyzer/
-│   │   │   ├── audience-insights/
-│   │   │   ├── content-optimizer/
-│   │   │   └── roi-analyzer/
-│   │   │
-│   │   └── README.md
+│   │   ├── analytics/
+│   │   ├── campaign-management/
+│   │   ├── reporting/
+│   │   └── integrations/
 │   │
-│   └── README.md
+│   └── resources/
+│       ├── templates/
+│       └── reference-data/
 │
-├── server-shared/                     # Shared backend functionality
-│   ├── authentication/
-│   ├── authorization/
-│   ├── database/
-│   ├── logging/
-│   ├── utilities/
-│   ├── validation/
-│   ├── error-handling/
-│   ├── middleware/
-│   ├── notifications/
-│   └── README.md
 │
-├── server-infrastructure/             # Backend infrastructure
+├── integrations/
+│   │
+│   ├── ai/
+│   │   ├── providers/
+│   │   │   ├── openai/
+│   │   │   ├── google-gemini/
+│   │   │   ├── anthropic/
+│   │   │   └── other-providers/
+│   │   │
+│   │   ├── adapters/
+│   │   ├── provider-registry/
+│   │   ├── request-manager/
+│   │   ├── response-normalizer/
+│   │   ├── context-management/
+│   │   └── model-capabilities/
+│   │
+│   ├── cloud/
+│   │   ├── aws/
+│   │   ├── azure/
+│   │   ├── google-cloud/
+│   │   └── provider-adapters/
+│   │
+│   ├── communication/
+│   │   ├── email/
+│   │   ├── whatsapp/
+│   │   └── notifications/
+│   │
+│   └── external-services/
+│       ├── analytics/
+│       ├── monitoring/
+│       └── other-services/
+│
+│
+├── automation/
+│   │
+│   ├── client/
+│   │   ├── workflow-builder/
+│   │   ├── task-manager/
+│   │   └── automation-dashboard/
+│   │
+│   ├── server/
+│   │   ├── workflow-engine/
+│   │   ├── task-executor/
+│   │   ├── event-handler/
+│   │   ├── scheduler/
+│   │   └── execution-monitor/
+│   │
+│   └── workflows/
+│       ├── web-analysis/
+│       ├── infrastructure/
+│       ├── security/
+│       └── marketing/
+│
+│
+├── documentation/
+│   ├── architecture/
+│   ├── development/
+│   ├── installation/
 │   ├── deployment/
-│   ├── gateway/
-│   ├── monitoring/
-│   ├── queues/
-│   ├── cache/
-│   ├── security/
-│   ├── backup/
-│   └── README.md
+│   ├── user-guides/
+│   ├── api/
+│   └── technical-reference/
 │
-├── api/                               # API definitions and contracts
-│   ├── routes/
-│   ├── schemas/
-│   ├── documentation/
-│   └── README.md
 │
-├── database/                          # Database management
-│   ├── migrations/
-│   ├── seeds/
-│   ├── schemas/
-│   └── README.md
+├── configuration/
+│   ├── application/
+│   ├── environment/
+│   ├── providers/
+│   ├── integrations/
+│   └── security/
 │
-├── tests/                             # Quality assurance
+│
+├── tests/
 │   ├── unit/
 │   ├── integration/
-│   ├── frontend/
+│   ├── functional/
 │   ├── security/
-│   └── README.md
+│   ├── performance/
+│   └── end-to-end/
 │
-├── docs/                              # Technical documentation
-│   ├── architecture/
-│   ├── api/
-│   ├── deployment/
+│
+├── scripts/
 │   ├── development/
-│   └── README.md
+│   ├── build/
+│   ├── validation/
+│   ├── packaging/
+│   └── maintenance/
 │
-└── deployment/                        # Deployment configurations
-    ├── docker/
-    ├── environments/
-    ├── scripts/
-    └── README.md
+│
+└── deployment/
+    ├── github-pages/
+    ├── shared-hosting/
+    ├── vps/
+    ├── containers/
+    ├── cloud/
+    └── release/
 ```
 
 ## **Present Directory Structure**
