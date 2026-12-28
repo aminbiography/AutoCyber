@@ -61,7 +61,6 @@
           <div>
             <span class="font-extrabold text-lg tracking-tight text-white block leading-none">Auto<span
                 class="text-cyan-400">Cyber</span></span>
-            <span class="text-[11px] font-mono text-slate-400">v4.2 • Autonomous Core</span>
           </div>
         </div>
         <button aria-label="Close mobile menu"
@@ -72,7 +71,6 @@
       </div>
       <!-- Mobile Nav Links -->
       <div class="p-4 space-y-1.5">
-        <p class="px-3 pb-1 text-[11px] font-mono uppercase tracking-wider text-slate-500">Core Modules</p>
         <button
           class="nav-item active w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-900/70"
           data-route="home" onclick="navigateTo('home', true)">
@@ -144,7 +142,6 @@
             <div class="sidebar-brand-text truncate">
               <span class="font-extrabold text-lg tracking-tight text-white block leading-none">Auto<span
                   class="text-cyan-400">Cyber</span></span>
-              <span class="text-[11px] font-mono text-slate-400">Enterprise Mesh</span>
             </div>
           </a>
           <button aria-expanded="true" aria-label="Collapse sidebar" class="sidebar-collapse" id="sidebar-collapse-btn"
@@ -157,9 +154,6 @@
         </div>
         <!-- Primary Navigation -->
         <nav aria-label="Primary Sidebar Navigation" class="p-3.5 space-y-1.5">
-          <div class="sidebar-section-title px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider text-slate-500">
-            Architecture Views
-          </div>
           <button
             class="nav-item active w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-900/70"
             data-route="home" onclick="navigateTo('home')" title="Home &amp; Web Assets">
@@ -981,40 +975,41 @@
               <p class="text-xs font-bold tracking-[0.22em] uppercase text-cyan-400 mb-3">Feedback &amp; contact</p>
               <h2 id="about-contact-title" class="text-2xl sm:text-3xl font-extrabold text-white">Connect With AutoCyber</h2>
               <p class="text-sm sm:text-base text-slate-300 leading-relaxed mt-3">Have feedback, an idea, or a question? Share a suggestion, report an issue, or contact our team. Your input helps us improve the AutoCyber platform.</p>
+              <p class="text-xs text-slate-400 mt-3"><span class="text-cyan-400" aria-hidden="true">*</span> Indicates a required field.</p>
             </div>
             <form id="about-contact-form" class="grid grid-cols-1 sm:grid-cols-2 gap-5" novalidate>
-              <div class="sm:col-span-2">
-                <label for="ac-contact-type" class="block text-sm font-semibold text-slate-200 mb-2">Message category</label>
+              <div>
+                <label for="ac-contact-type" class="block text-sm font-semibold text-slate-200 mb-2">Message category <span class="text-cyan-400" aria-hidden="true">*</span></label>
                 <select id="ac-contact-type" name="category" required class="w-full rounded-xl border border-slate-600 bg-slate-900/80 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-cyan-400">
                   <option value="Feedback">Feedback</option><option value="Suggestion or feature request">Suggestion or feature request</option><option value="Issue report">Report an issue</option><option value="General inquiry">General inquiry</option><option value="Business or partnership inquiry">Business or partnership inquiry</option>
                 </select>
               </div>
               <div>
-                <label for="ac-contact-name" class="block text-sm font-semibold text-slate-200 mb-2">Your name</label>
+                <label for="ac-contact-name" class="block text-sm font-semibold text-slate-200 mb-2">Your name <span class="text-cyan-400" aria-hidden="true">*</span></label>
                 <input id="ac-contact-name" name="name" autocomplete="name" maxlength="100" required class="w-full rounded-xl border border-slate-600 bg-slate-900/80 text-white px-4 py-3 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400" placeholder="Enter your name">
               </div>
               <div>
-                <label for="ac-contact-email" class="block text-sm font-semibold text-slate-200 mb-2">Email address</label>
+                <label for="ac-contact-email" class="block text-sm font-semibold text-slate-200 mb-2">Email address <span class="text-cyan-400" aria-hidden="true">*</span></label>
                 <input id="ac-contact-email" name="email" type="email" autocomplete="email" maxlength="254" required class="w-full rounded-xl border border-slate-600 bg-slate-900/80 text-white px-4 py-3 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400" placeholder="you@example.com">
               </div>
-              <div class="sm:col-span-2">
-                <label for="ac-contact-whatsapp" class="block text-sm font-semibold text-slate-200 mb-2">WhatsApp number <span class="text-slate-400 font-normal">(optional, include country code)</span></label>
-                <input id="ac-contact-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" class="w-full rounded-xl border border-slate-600 bg-slate-900/80 text-white px-4 py-3 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400" placeholder="e.g. +880 1XXXXXXXXX">
-                <p class="text-xs text-slate-400 mt-2">Providing a number does not verify ownership. WhatsApp verification can be added later through an approved WhatsApp Business or OTP provider.</p>
+              <div>
+                <label for="ac-contact-whatsapp" class="block text-sm font-semibold text-slate-200 mb-2">WhatsApp number <span class="text-cyan-400" aria-hidden="true">*</span></label>
+                <input id="ac-contact-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" required class="w-full rounded-xl border border-slate-600 bg-slate-900/80 text-white px-4 py-3 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400" placeholder="+CountryCode PhoneNumber">
               </div>
               <div class="sm:col-span-2">
-                <label for="ac-contact-subject" class="block text-sm font-semibold text-slate-200 mb-2">Subject</label>
+                <label for="ac-contact-subject" class="block text-sm font-semibold text-slate-200 mb-2">Subject <span class="text-cyan-400" aria-hidden="true">*</span></label>
                 <input id="ac-contact-subject" name="subject" maxlength="160" required class="w-full rounded-xl border border-slate-600 bg-slate-900/80 text-white px-4 py-3 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400" placeholder="What is your message about?">
               </div>
               <div class="sm:col-span-2">
-                <label for="ac-contact-message" class="block text-sm font-semibold text-slate-200 mb-2">Your message</label>
+                <label for="ac-contact-message" class="block text-sm font-semibold text-slate-200 mb-2">Your message <span class="text-cyan-400" aria-hidden="true">*</span></label>
                 <textarea id="ac-contact-message" name="message" rows="5" maxlength="5000" required class="w-full rounded-xl border border-slate-600 bg-slate-900/80 text-white px-4 py-3 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400" placeholder="Write your feedback, suggestion, or inquiry..."></textarea>
               </div>
               <div class="hidden" aria-hidden="true"><label for="ac-contact-website">Leave this field empty</label><input id="ac-contact-website" name="website" tabindex="-1" autocomplete="off"></div>
-              <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center gap-4">
-                <button id="ac-contact-submit" type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-semibold text-slate-950 bg-cyan-400 hover:bg-cyan-300 transition focus:outline-none focus:ring-2 focus:ring-cyan-200"><i class="fa-solid fa-paper-plane"></i> Send message</button>
-                <p id="ac-contact-status" class="text-sm text-slate-300" role="status" aria-live="polite"></p>
+              <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center gap-3">
+                <button id="ac-contact-submit" type="submit" class="web-tool-secondary ac-gradient-stroke-white-hover"><i class="fa-solid fa-paper-plane mr-1.5"></i>Send message</button>
+                <button id="ac-contact-refresh" type="button" class="web-tool-secondary ac-gradient-stroke-white-hover"><i class="fa-solid fa-rotate-left mr-1.5"></i>Reset</button>
               </div>
+              <p id="ac-contact-status" class="sm:col-span-2 text-sm text-slate-300" role="status" aria-live="polite" aria-atomic="true"></p>
             </form>
           </section>
         </section>
@@ -1116,13 +1111,19 @@
       if (!form) return;
       const status = document.getElementById('ac-contact-status');
       const button = document.getElementById('ac-contact-submit');
+      const refreshButton = document.getElementById('ac-contact-refresh');
+      const setStatus = (message, kind = 'info') => {
+        status.textContent = message;
+        status.className = 'sm:col-span-2 text-sm ' + (kind === 'success' ? 'text-emerald-300' : kind === 'error' ? 'text-rose-300' : 'text-slate-300');
+      };
+      refreshButton?.addEventListener('click', () => { form.reset(); setStatus(''); });
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
         if (!form.reportValidity()) return;
         button.disabled = true;
-        status.textContent = 'Sending your message…';
+        setStatus('Sending your message…', 'info');
         try {
-          const endpoint = new URL('main/main/main/server-shared/contact/submit.php', window.location.href);
+          const endpoint = new URL('main/server-shared/contact/submit.php', window.location.href);
           endpoint.hash = '';
           const response = await fetch(endpoint.href, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' }, credentials: 'same-origin' });
           const responseText = await response.text();
@@ -1132,15 +1133,15 @@
           } catch (_) {
             const looksLikeHtml = /<!doctype\s+html|<html[\s>]/i.test(responseText);
             if (looksLikeHtml) {
-              throw new Error('The server returned an HTML page instead of the expected JSON response. Check that PHP is enabled and that main/main/main/server-shared/contact/submit.php is deployed at the correct path.');
+              throw new Error('The server returned an HTML page instead of the expected JSON response. Check that PHP is enabled and that main/server-shared/contact/submit.php is deployed at the correct path.');
             }
             throw new Error('The server returned an invalid response. Please check the PHP endpoint and server error log.');
           }
           if (!response.ok || !result.success) throw new Error(result.message || `Your message could not be sent (HTTP ${response.status}). Please try again.`);
           form.reset();
-          status.textContent = result.message || 'Thank you. Your message has been sent.';
+          setStatus(result.message || 'Thank you. Your message has been sent.', 'success');
         } catch (error) {
-          status.textContent = error.message || 'Unable to send your message. Please try again later.';
+          setStatus(error.message || 'Unable to send your message. Please try again later.', 'error');
         } finally { button.disabled = false; }
       });
     })();

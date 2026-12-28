@@ -50,7 +50,7 @@ $allowed = ['Feedback', 'Suggestion or feature request', 'Issue report', 'Genera
 if (!in_array($category, $allowed, true)) respond(422, false, 'Please select a valid message category.');
 if ($name === '' || strlen($name) > 400) respond(422, false, 'Please enter a name of 1–100 characters.');
 if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 254) respond(422, false, 'Please enter a valid email address.');
-if ($whatsapp !== '' && !preg_match('/^[+0-9() .-]{7,25}$/', $whatsapp)) respond(422, false, 'Please enter a valid WhatsApp number, including country code, or leave it blank.');
+if ($whatsapp === '' || !preg_match('/^\+?[0-9() .-]{7,25}$/', $whatsapp)) respond(422, false, 'Please enter a valid WhatsApp number with its country code.');
 if ($subject === '' || strlen($subject) > 640) respond(422, false, 'Please enter a subject of 1–160 characters.');
 if ($message === '' || strlen($message) > 20000) respond(422, false, 'Please enter a message of 1–5,000 characters.');
 

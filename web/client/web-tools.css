@@ -75,16 +75,16 @@
   border-color: transparent;
   background: linear-gradient(100deg, #00d9ff, #63f5a5 52%, #b96bff);
 }
-.web-tool-primary:hover,
-.web-tool-primary:focus-visible,
-.web-tool-secondary:hover,
-.web-tool-secondary:focus-visible,
+.web-tool-primary:hover:not(.ac-gradient-stroke-white-hover),
+.web-tool-primary:focus-visible:not(.ac-gradient-stroke-white-hover),
+.web-tool-secondary:hover:not(.ac-gradient-stroke-white-hover),
+.web-tool-secondary:focus-visible:not(.ac-gradient-stroke-white-hover),
 .web-tool-file-label:hover,
 .web-tool-file-label:focus-visible,
 .web-tool-copy:hover,
 .web-tool-copy:focus-visible,
-.web-tool-close:hover,
-.web-tool-close:focus-visible {
+.web-tool-close:hover:not(.ac-gradient-stroke-white-hover),
+.web-tool-close:focus-visible:not(.ac-gradient-stroke-white-hover) {
   color: #fff;
   border-color: transparent;
   box-shadow: 0 0 0 1px rgba(0, 217, 255, .25), 0 0 16px rgba(0, 255, 120, .12);
@@ -203,10 +203,10 @@ body.web-tool-route-active #web-tool-workspace > * {
 }
 
 
-/* Analyzer card action underline: equal one-third Orchid, Cyan and Green segments. */
+/* Web workspace action underline: thin, continuous reversed gradient on hover only. */
 .web-tool-card-action::after {
-  height: 2px;
-  background: linear-gradient(90deg, #C83BFF 0%, #C83BFF 33.33%, #00D9FF 33.33%, #00D9FF 66.66%, #00FF00 66.66%, #00FF00 100%);
+  height: 1px;
+  background: linear-gradient(90deg, #00FF00 0%, #00D9FF 50%, #C83BFF 100%);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform .28s ease;
@@ -214,16 +214,6 @@ body.web-tool-route-active #web-tool-workspace > * {
 .web-tool-card:hover .web-tool-card-action::after,
 .web-tool-card:focus-visible .web-tool-card-action::after {
   transform: scaleX(1);
-}
-
-/* Open Analyzer / Validator / Checker underline: reversed three-color hover. */
-.web-tool-card-action::after {
-  background: linear-gradient(90deg, #C83BFF 0%, #C83BFF 33.33%, #00D9FF 33.33%, #00D9FF 66.66%, #00FF00 66.66%, #00FF00 100%) !important;
-  transition: transform .28s ease, background .22s ease;
-}
-.web-tool-card:hover .web-tool-card-action::after,
-.web-tool-card:focus-visible .web-tool-card-action::after {
-  background: linear-gradient(90deg, #00FF00 0%, #00FF00 33.33%, #00D9FF 33.33%, #00D9FF 66.66%, #C83BFF 66.66%, #C83BFF 100%) !important;
 }
 
 

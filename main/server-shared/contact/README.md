@@ -12,4 +12,4 @@ Deployment requirements:
 4. Keep this directory server-side; never publish SMTP passwords or API credentials in client-side files.
 5. If the site is deployed below a URL subdirectory, preserve the relative folder structure so the endpoint remains reachable at `main/main/main/server-shared/contact/submit.php` relative to the root-level `index.html`.
 
-The WhatsApp field is optional contact information only. This form does not verify number ownership. Real WhatsApp verification requires a WhatsApp Business Platform integration or a separate approved OTP provider.
+A WhatsApp number is required as a contact field and is included in the notification email. The form collects the number but does not independently verify ownership or initiate a live call.

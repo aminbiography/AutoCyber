@@ -255,15 +255,65 @@ body {
   color: #ffffff;
   border: 1px solid rgba(0, 212, 255, 0.35);
 }
-.nav-item.active::before {
+/* Sidebar navigation: slim vertical gradient accent on hover, focus, and active state. */
+.nav-item::before {
   content: '';
   position: absolute;
   left: 0;
   top: 20%;
   height: 60%;
-  width: 3px;
+  width: 2px;
   border-radius: 0 4px 4px 0;
-  background: linear-gradient(180deg, #00D4FF, #D946EF);
+  background: linear-gradient(180deg, #00FF00 0%, #00D9FF 50%, #C83BFF 100%);
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform .24s ease, opacity .18s ease;
+}
+.nav-item:hover::before,
+.nav-item:focus-visible::before,
+.nav-item.active::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+/* Mobile navigation drawer: match the slim vertical Green -> Cyan -> Orchid accent
+   at the leading edge of each navigation label row. */
+#mobile-nav-drawer .nav-item {
+  position: relative;
+  overflow: hidden;
+}
+#mobile-nav-drawer .nav-item::before {
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 1px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #00FF00 0%, #00D9FF 50%, #C83BFF 100%);
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform .24s ease, opacity .18s ease;
+}
+#mobile-nav-drawer .nav-item:hover::before,
+#mobile-nav-drawer .nav-item:focus-visible::before,
+#mobile-nav-drawer .nav-item.active::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+/* When another mobile item is hovered, temporarily suppress the active
+   item's accent so only the item under the pointer receives the hover marker. */
+#mobile-nav-drawer:has(.nav-item:hover) .nav-item.active:not(:hover)::before {
+  opacity: 0;
+  transform: scaleY(0);
+}
+/* Keep mobile hover feedback focused on the vertical accent, not a second
+   filled row that can look like a second selected navigation item. */
+#mobile-nav-drawer .nav-item:hover {
+  background-color: transparent !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #mobile-nav-drawer .nav-item::before { transition: none !important; }
 }
 
 /* Mobile Hamburger to Navigation Morphing Button */
@@ -720,34 +770,20 @@ button:not(.brand-gradient-btn):not(.mobile-ham-btn):not(.nav-item):not(.sidebar
   height: 27px;
 }
 
-/* Footer navigation: underline only, using the existing cyan hover text color. */
+/* Footer navigation: thin, continuous Green -> Cyan -> Orchid underline on hover only. */
 footer .footer-nav-link {
   position: relative;
   text-decoration: none;
 }
-footer .footer-nav-link::after {
+footer .footer-nav-link::after,
+.footer-nav-link::after {
   position: absolute;
   right: 0;
   bottom: -.28rem;
   left: 0;
   height: 1px;
-  background: #22d3ee;
+  background: linear-gradient(90deg, #00FF00 0%, #00D9FF 50%, #C83BFF 100%);
   content: "";
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform .22s ease;
-}
-footer .footer-nav-link:hover::after,
-footer .footer-nav-link:focus-visible::after {
-  transform: scaleX(1);
-}
-
-
-/* Footer navigation hover underline: equal 33.33% Orchid, Cyan and Green segments. */
-footer .footer-nav-link::after,
-.footer-nav-link::after {
-  height: 2px;
-  background: linear-gradient(90deg, #C83BFF 0%, #C83BFF 33.33%, #00D9FF 33.33%, #00D9FF 66.66%, #00FF00 66.66%, #00FF00 100%);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform .28s ease;
@@ -759,25 +795,6 @@ footer .footer-nav-link:focus-visible::after,
   transform: scaleX(1);
 }
 @media (prefers-reduced-motion: reduce) {
-  .web-tool-card-action::after,
   footer .footer-nav-link::after,
-  .footer-nav-link::after {
-    transition: none !important;
-  }
-}
-
-/* Footer navigation underline: reversed three-color hover. */
-.footer-nav-link::after {
-  background: linear-gradient(90deg, #C83BFF 0%, #C83BFF 33.33%, #00D9FF 33.33%, #00D9FF 66.66%, #00FF00 66.66%, #00FF00 100%) !important;
-  transition: transform .28s ease, background .22s ease;
-}
-footer .footer-nav-link:hover::after,
-footer .footer-nav-link:focus-visible::after,
-.footer-nav-link:hover::after,
-.footer-nav-link:focus-visible::after {
-  background: linear-gradient(90deg, #00FF00 0%, #00FF00 33.33%, #00D9FF 33.33%, #00D9FF 66.66%, #C83BFF 66.66%, #C83BFF 100%) !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .web-tool-card-action::after,
   .footer-nav-link::after { transition: none !important; }
 }
