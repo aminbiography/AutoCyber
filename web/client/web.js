@@ -58,7 +58,7 @@ function clearDeploymentOutput() {
   appendDeploymentLog(terminal, '// Build output cleared by user.', 'text-slate-500');
 }
 
-function resetDeploymentBuild() {
+function resetDeploymentBuild(showNotification = true) {
   const runButton = document.getElementById('run-deploy-btn');
   if (!runButton || runButton.disabled) return; // Do not interrupt an active simulation.
   const select = document.getElementById('deploy-stack-select');
@@ -89,7 +89,28 @@ function resetDeploymentBuild() {
   runButton.disabled = false;
   runButton.classList.remove('opacity-60', 'cursor-wait');
   appendDeploymentLog(document.getElementById('deploy-terminal'), '========== NEW BUILD SESSION · READY ==========','text-cyan-300');
-  if (typeof showToast === 'function') showToast('Build reset', 'Ready to configure a new simulated build. Previous output was preserved.', 'cyan');
+  if (showNotification && typeof showToast === 'function') showToast('Build reset', 'Ready to configure a new simulated build. Previous output was preserved.', 'cyan');
+}
+
+function resetDeploymentSimulator() {
+  const runButton = document.getElementById('run-deploy-btn');
+  if (!runButton || runButton.disabled) return; // Never interrupt an active simulation.
+
+  const select = document.getElementById('deploy-stack-select');
+  if (select) {
+    select.selectedIndex = 0;
+    select.disabled = false;
+  }
+
+  resetDeploymentBuild(false);
+  updateDeploymentBlueprint();
+
+  const terminal = document.getElementById('deploy-terminal');
+  if (terminal) {
+    terminal.innerHTML = '';
+    appendDeploymentLog(terminal, '// Simulator reset. Select a blueprint to begin.', 'text-slate-500');
+  }
+  if (typeof showToast === 'function') showToast('Simulator reset', 'The blueprint selection and build results have been restored to their initial state.', 'cyan');
 }
 
 function simulateWebDeployment() {

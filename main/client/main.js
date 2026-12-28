@@ -8,6 +8,7 @@ const ROUTE_META = {
   home: { asset: 'main/client/', title: 'AutoCyber Home' },
   web: { asset: 'web/client/', title: 'Web Engineering' },
   cloud: { asset: 'cloud/client/', title: 'Cloud Infrastructure' },
+  'cloud-planning': { asset: 'cloud/client/infrastructure-planning/', title: 'Local Infrastructure Planning' },
   security: { asset: 'security/client/', title: 'Zero-Trust Security' },
   marketing: { asset: 'marketing/client/', title: 'Growth & Marketing' },
   about: { asset: 'main/client/', title: 'About AutoCyber' }

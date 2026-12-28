@@ -260,3 +260,28 @@ body.web-tool-route-active #web-tool-workspace > * {
 .web-tool-starter-card .web-tool-copy {
   flex: 0 0 auto;
 }
+
+/* Cloud overview cards reuse the Web Intelligence card presentation and hover language. */
+#page-cloud .web-tool-card {
+  min-height: 174px;
+  transition: border-color .22s ease, background .22s ease;
+}
+#page-cloud .web-tool-card:hover,
+#page-cloud .web-tool-card:focus-within {
+  border-color: rgba(34, 211, 238, .48);
+}
+
+/* Cloud planning action matches the Web Analyzer / Validator action hover underline. */
+#page-cloud .web-tool-card-action::after {
+  height: 1px;
+  background: linear-gradient(90deg, #00FF00 0%, #00D9FF 50%, #C83BFF 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .28s ease;
+}
+#page-cloud .web-tool-card-action:hover::after,
+#page-cloud .web-tool-card-action:focus-visible::after,
+#page-cloud .web-tool-card:hover .web-tool-card-action::after,
+#page-cloud .web-tool-card:focus-within .web-tool-card-action::after {
+  transform: scaleX(1);
+}
