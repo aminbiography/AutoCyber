@@ -1,0 +1,1 @@
+(function(g){g.AutoCyberCostEstimator={estimate:(c,r)=>{const compute=r.vcpu*0.035*730,memory=r.memory*0.004*730,storage=r.storage*0.10,transfer=c.transfer*c.regions*0.08,regional=c.regions*18,security=c.security==='zero'?45:c.security==='hardened'?25:8;return compute+memory+storage+transfer+regional+security;}};})(window);

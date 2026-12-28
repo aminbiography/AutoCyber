@@ -1,0 +1,1 @@
+(function(g){g.AutoCyberBlueprintGenerator={download:(name,content,type)=>{const b=new Blob([content],{type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}};})(window);

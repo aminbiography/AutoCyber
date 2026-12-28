@@ -12,3 +12,6 @@
 .cluster-node-card:hover {
   border-color: rgba(0, 212, 255, 0.45);
 }
+
+/* Interactive Infrastructure Planning Lab */
+.infra-input{display:block;width:100%;margin-top:7px;padding:10px 11px;border-radius:10px;border:1px solid rgba(99,102,241,.3);background:#070c18;color:#e2e8f0;font-size:12px;outline:none}.infra-input:focus{border-color:#00d9ff;box-shadow:0 0 0 2px rgba(0,217,255,.09)}.infra-capability{padding:13px;border:1px solid rgba(99,102,241,.2);border-radius:13px;background:rgba(8,13,27,.72);display:flex;flex-direction:column;gap:5px}.infra-capability b{font-size:12px;color:#e2e8f0}.infra-capability span{font-size:11px;line-height:1.5;color:#94a3b8}.infra-export{padding:8px 11px;border:1px solid rgba(0,217,255,.3);border-radius:9px;color:#cffafe;background:rgba(0,217,255,.06);font-size:11px;font-weight:600}.infra-export:hover{border-color:#00d9ff;color:#fff}

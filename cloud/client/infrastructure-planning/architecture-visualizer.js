@@ -1,0 +1,1 @@
+(function(g){g.AutoCyberArchitectureVisualizer={describe:c=>`${c.blueprint.replace(/-/g,' ')} architecture: application workloads across ${c.regions} region(s), with ${c.zones} availability zone(s) per region. ${c.compute} instance(s) per region connect to ${c.storage} GB of planned storage and the configured network transfer allowance.`};})(window);

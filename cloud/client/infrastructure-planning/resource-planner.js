@@ -1,0 +1,1 @@
+(function(g){g.AutoCyberResourcePlanner={calculate:c=>({vcpu:c.compute*c.vcpu*c.regions,memory:c.compute*c.memory*c.regions,storage:c.storage*c.regions,zones:c.regions*c.zones,instances:c.compute*c.regions})};})(window);

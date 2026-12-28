@@ -177,12 +177,9 @@ body {
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
 }
-#desktop-sidebar.is-collapsed .sidebar-collapse {
-  order: 1;
-}
 #desktop-sidebar.is-collapsed .sidebar-brand-wrap {
   display: flex;
-  order: 2;
+  order: 1;
   justify-content: center;
   width: 100%;
   margin: 0;
@@ -190,6 +187,9 @@ body {
 #desktop-sidebar.is-collapsed .sidebar-brand-wrap img {
   width: 50px;
   height: 50px;
+}
+#desktop-sidebar.is-collapsed .sidebar-collapse {
+  order: 2;
 }
 #desktop-sidebar.is-collapsed .sidebar-status-card {
   display: flex;
@@ -321,6 +321,19 @@ body {
 }
 #mobile-nav-drawer.is-open {
   transform: translateX(0);
+}
+
+/* Home page: let the banner fill the available main area while preserving
+   the standard 32px top and bottom spacing on desktop and mobile. */
+#page-home.page-section.active {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+#page-home > .cyber-panel {
+  flex: 1 0 auto;
+  margin-bottom: 0;
 }
 
 /* Page View Transitions */

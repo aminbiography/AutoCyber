@@ -138,7 +138,7 @@
         <!-- Sidebar Top Header -->
         <div class="sidebar-header h-20 px-4 border-b border-indigo-500/20 flex items-center justify-between gap-2">
           <a class="sidebar-brand-wrap flex items-center gap-3 min-w-0" href="#home"
-            onclick="event.preventDefault(); navigateTo('home')">
+            onclick="event.preventDefault(); navigateTo('home')" title="AutoCyber Home" aria-label="AutoCyber Home">
             <img alt="AutoCyber logo" class="w-[50px] h-[50px] shrink-0" role="img"
               src="main/client/autocyber-images/autocyber-logo.svg" />
             <div class="sidebar-brand-text truncate">
@@ -201,7 +201,7 @@
       <!-- Sidebar AI Assistant Card -->
       <div class="p-3.5 sidebar-ai-wrap">
         <button type="button" id="sidebar-ai-launcher" aria-label="Open AI Assistant chat support"
-          aria-haspopup="dialog" aria-expanded="false" class="sidebar-ai-card">
+          title="AI Assistant" aria-haspopup="dialog" aria-expanded="false" class="sidebar-ai-card">
           <div class="sidebar-ai-copy">
             <span class="sidebar-ai-eyebrow">INTELLIGENT WORKFLOWS</span>
             <strong>AI Assistant</strong>
@@ -238,14 +238,8 @@
       <!-- Top Header / Mobile Ham Bar -->
       <header
         class="sticky top-0 z-20 h-20 lg:hidden bg-[#050811]/85 backdrop-blur-xl border-b border-indigo-500/20 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-        <!-- Left: Mobile Hamburger + Mobile Brand + Active Breadcrumb -->
-        <div class="flex items-center gap-3.5">
-          <button aria-expanded="false" aria-label="Toggle mobile navigation" class="mobile-ham-btn lg:hidden"
-            id="mobile-ham-button" onclick="toggleMobileNav()">
-            <span class="ham-line"></span>
-            <span class="ham-line"></span>
-            <span class="ham-line"></span>
-          </button>
+        <!-- Left: Mobile Brand | Right: Mobile Hamburger -->
+        <div class="flex w-full items-center justify-between gap-3.5">
           <a class="flex lg:hidden items-center gap-2.5" href="#home"
             onclick="event.preventDefault(); navigateTo('home')">
             <img alt="AutoCyber logo" class="w-[45px] h-[45px] shrink-0" role="img"
@@ -253,6 +247,12 @@
             <span class="font-extrabold text-lg tracking-tight text-white">Auto<span
                 class="text-cyan-400">Cyber</span></span>
           </a>
+          <button aria-expanded="false" aria-label="Toggle mobile navigation" class="mobile-ham-btn lg:hidden"
+            id="mobile-ham-button" onclick="toggleMobileNav()">
+            <span class="ham-line"></span>
+            <span class="ham-line"></span>
+            <span class="ham-line"></span>
+          </button>
         </div>
         <!-- Header actions removed from the home hero area -->
       </header>
@@ -280,8 +280,7 @@
                     Scale.</span>
                 </h1>
                 <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-                  An integrated technology platform combining high-performance web infrastructure, multi-region cloud
-                  operations, comprehensive security solutions, and data-driven marketing operations.
+                  AutoCyber is a workflow-oriented technology platform that provides task-focused tools for repeatable work across web, cloud, security, and marketing, helping users achieve immediate results. It also generates structured reports from tool results and supports the creation of contextual prompts, enabling users to leverage those results for deeper interpretation, analysis, and guidance through leading AI platforms.
                 </p>
                 <div class="home-hero-monitoring-actions flex flex-row flex-wrap items-center gap-2 sm:gap-3.5 pt-2">
                   <button
@@ -331,6 +330,261 @@
               </div>
             </div>
           </div>
+        </section>
+
+        <!-- PAGE 2: WEB ENGINEERING (web/client/) -->
+        <section class="page-section space-y-8" id="page-web">
+          <div class="cyber-panel rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none">
+            </div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-8 space-y-5">
+                <div
+                  class="inline-flex items-center gap-2 rounded-full bg-cyan-500/10 border border-cyan-400/30 px-3.5 py-1.5 text-xs font-mono text-cyan-300">
+                  <i class="fa-solid fa-globe"></i><span>WEB-ASSETS / WEB ENGINEERING</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">Web Engineering
+                  <span class="brand-gradient-text">Workspace</span></h1>
+                <p class="text-slate-300 leading-relaxed max-w-2xl">Plan, inspect, and optimize the web experience with
+                  a unified workspace for website intelligence, performance, accessibility, and edge deployment.</p>
+                <!-- Hero action buttons removed; tool access is provided by the workspace cards below. -->
+              </div>
+              <div class="lg:col-span-4 cyber-panel rounded-2xl p-5">
+                <div class="flex items-center justify-between text-xs font-mono text-slate-400"><span>WEB
+                    RUNTIME</span><span class="web-runtime-ready text-emerald-400"><i class="web-runtime-ready-dot"
+                      aria-hidden="true"></i> READY</span></div>
+                <div class="mt-5 flex items-end gap-2"><span
+                    class="text-4xl font-extrabold text-cyan-300 font-mono">42</span><span
+                    class="text-xs text-slate-400 mb-1.5">edge locations configured</span></div>
+                <div class="web-runtime-progress-track h-2 rounded-full bg-slate-800 overflow-hidden mt-4"
+                  role="progressbar" aria-label="Edge network configuration indicator" aria-valuemin="0"
+                  aria-valuemax="100" aria-valuenow="92">
+                  <div class="web-runtime-progress-fill web-runtime-progress-full h-full w-[92%] rounded-full"></div>
+                </div>
+                <div class="flex justify-between mt-2 text-[10px] font-mono text-slate-500"><span>EDGE
+                    NETWORK</span><span>CONFIGURED</span></div>
+              </div>
+            </div>
+          </div>
+          
+          <section aria-label="Website Intelligence tools" class="relative">
+            <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-4" id="web-tool-grid" aria-label="Eight Web Engineering analysis tools">
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="website" onclick="selectWebTool('website')"><span class="text-[10px] font-mono tracking-wider text-cyan-400">WEBSITE INTELLIGENCE</span><span class="block text-xl sm:text-2xl font-bold text-white mt-2">Website Analyzer</span><span class="block text-xs text-slate-400 mt-2">Document structure · Technical signals · Resource inventory</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="performance" onclick="selectWebTool('performance')"><span class="text-[10px] font-mono tracking-wider text-cyan-400">RUNTIME EFFICIENCY</span><span class="block text-xl sm:text-2xl font-bold text-white mt-2">Performance Analyzer</span><span class="block text-xs text-slate-400 mt-2">Asset footprint · Render-blocking signals · Image hints</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="seo" onclick="selectWebTool('seo')"><span class="text-[10px] font-mono tracking-wider text-cyan-400">SEARCH VISIBILITY</span><span class="block text-xl sm:text-2xl font-bold text-cyan-300 mt-2">SEO Analyzer</span><span class="block text-xs text-slate-400 mt-2">Indexing signals · Canonical · Headings · Links</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="meta" onclick="selectWebTool('meta')"><span class="text-[10px] font-mono tracking-wider text-cyan-400">PAGE METADATA</span><span class="block text-xl sm:text-2xl font-bold text-white mt-2">Meta Tag Analyzer</span><span class="block text-xs text-slate-400 mt-2">Title · Description · Open Graph · Twitter Cards</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="schema" onclick="selectWebTool('schema')"><span class="text-[10px] font-mono tracking-wider text-indigo-300">STRUCTURED DATA</span><span class="block text-xl sm:text-2xl font-bold text-indigo-300 mt-2">Schema Markup Validator</span><span class="block text-xs text-slate-400 mt-2">JSON-LD parsing · Context · Type and graph review</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open validator</span></button>
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="sitemap" onclick="selectWebTool('sitemap')"><span class="text-[10px] font-mono tracking-wider text-fuchsia-300">CRAWL DISCOVERY</span><span class="block text-xl sm:text-2xl font-bold text-fuchsia-300 mt-2">Sitemap Analyzer</span><span class="block text-xs text-slate-400 mt-2">XML structure · URL entries · Sitemap indexes</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="robots" onclick="selectWebTool('robots')"><span class="text-[10px] font-mono tracking-wider text-fuchsia-300">CRAWL DIRECTIVES</span><span class="block text-xl sm:text-2xl font-bold text-white mt-2">Robots.txt Analyzer</span><span class="block text-xs text-slate-400 mt-2">User-agent groups · Allow / Disallow · Sitemap hints</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="accessibility" onclick="selectWebTool('accessibility')"><span class="text-[10px] font-mono tracking-wider text-emerald-300">INCLUSIVE EXPERIENCE</span><span class="block text-xl sm:text-2xl font-bold text-emerald-300 mt-2">Accessibility Checker</span><span class="block text-xs text-slate-400 mt-2">Image alternatives · Labels · Landmarks · Names</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open checker</span></button>
+            </div>
+            <section id="web-tool-workspace" class="web-tool-workspace relative z-10 mt-6 rounded-2xl border border-indigo-500/20 bg-slate-950/75 p-4 sm:p-6" aria-labelledby="web-tool-workspace-title" hidden>
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5"><div><div class="text-[10px] font-mono uppercase tracking-[0.2em] text-cyan-400" id="web-tool-kicker">WEB ENGINEERING TOOL</div><h3 id="web-tool-workspace-title" class="text-xl sm:text-2xl font-bold text-white mt-1">Website Analyzer</h3><p id="web-tool-description" class="text-sm text-slate-400 mt-2 max-w-3xl"></p></div><button type="button" class="web-tool-close ac-gradient-stroke-white-hover" onclick="closeWebToolWorkspace()" aria-label="Back To Web"><i class="fa-solid fa-arrow-left"></i><span class="hidden sm:inline">Back To Web</span></button></div>
+              <div class="rounded-xl border border-cyan-500/15 bg-slate-900/50 p-4 mb-4">
+                <label for="web-tool-url" class="block text-xs font-semibold text-slate-200 mb-2">Website or resource URL</label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input id="web-tool-url" type="url" inputmode="url" autocomplete="url" spellcheck="false" class="web-tool-url min-w-0 flex-1 rounded-xl border border-indigo-500/25 bg-[#050811] px-3 py-3 text-sm text-slate-100" placeholder="https://example.com" />
+                  <button type="button" class="web-tool-secondary ac-gradient-stroke-white-hover shrink-0" id="web-tool-url-clear" onclick="clearWebToolUrl()"><i class="fa-solid fa-broom mr-1.5"></i>Clear</button>
+                  <button type="button" class="web-tool-primary ac-gradient-stroke-white-hover shrink-0" id="web-tool-url-analyze" onclick="runWebToolUrlAnalysis()"><i class="fa-solid fa-globe mr-1.5"></i>Analyze URL</button>
+                </div>
+                <p class="text-[10px] text-slate-500 mt-2" id="web-tool-input-note">Enter a public URL. The browser requests it directly; the target server must permit cross-origin access (CORS). No proxy or paid API is used.</p>
+                <div id="web-tool-url-error" class="hidden mt-3 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 text-xs leading-relaxed text-amber-200" role="status" aria-live="polite"></div>
+                <div id="web-tool-url-results" class="web-tool-results space-y-4 mt-4" aria-live="polite"><div class="rounded-xl border border-indigo-500/15 bg-slate-900/50 p-4 text-sm text-slate-400">URL analysis results will appear here after you analyze a URL.</div></div>
+                <details id="web-tool-source-fallback" class="web-tool-source-fallback mt-4" open>
+                  <summary>Alternative input · Paste source or load a local file</summary>
+                  <div class="pt-3">
+                    <label for="web-tool-source" class="block text-xs font-semibold text-slate-300 mb-2" id="web-tool-source-label">Optional pasted source</label>
+                    <textarea id="web-tool-source" rows="9" spellcheck="false" class="web-tool-source w-full rounded-xl border border-indigo-500/25 bg-[#050811] p-3 text-xs sm:text-sm text-slate-200 font-mono" placeholder="Use this fallback if the website blocks browser access, or paste source content directly."></textarea>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-3">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <label class="web-tool-file-label" for="web-tool-file"><i class="fa-solid fa-file-arrow-up mr-1.5"></i>Load local file</label>
+                        <input type="file" id="web-tool-file" class="sr-only" accept=".html,.htm,.xml,.txt,text/html,application/xml,text/plain" />
+                        <span id="web-tool-file-name" class="text-[10px] text-slate-500">HTML / XML / TXT · 5 MB max</span>
+                      </div>
+                      <div class="flex flex-wrap gap-2">
+                        <button type="button" class="web-tool-secondary ac-gradient-stroke-white-hover" onclick="clearWebToolInput()"><i class="fa-solid fa-rotate-left mr-1.5"></i>Clear source</button>
+                        <button type="button" class="web-tool-primary ac-gradient-stroke-white-hover" onclick="runWebToolAnalysis()"><i class="fa-solid fa-magnifying-glass-chart mr-1.5"></i>Analyze source</button>
+                      </div>
+                    </div>
+                    <div id="web-tool-source-results" class="web-tool-results space-y-4 mt-4" aria-live="polite"><div class="rounded-xl border border-indigo-500/15 bg-slate-900/50 p-4 text-sm text-slate-400">Source analysis results will appear here after you analyze pasted or uploaded content.</div></div>
+                  </div>
+                </details>
+              </div>
+              <section id="web-tool-ai" class="web-tool-ai mt-5 rounded-xl border border-cyan-500/20 bg-slate-900/55 p-4" aria-labelledby="web-tool-ai-title"><div class="flex items-center gap-2 mb-2"><i class="fa-solid fa-wand-magic-sparkles text-cyan-300"></i><h4 id="web-tool-ai-title" class="text-sm font-bold text-white">AI Assistant · Starter Instructions</h4><span class="text-[9px] font-mono text-slate-500 ml-auto">COPY · PASTE IN ASSISTANT</span></div><p class="text-xs text-slate-400 mb-3">Run an analysis, copy a starter instruction, and paste it into AutoCyber Assistant. It will prepare a detailed prompt for use with an external AI platform.</p><div id="web-tool-prompts" class="space-y-3"><p class="text-xs text-slate-500">Prompts will appear after an analysis is completed.</p></div></section>
+            </section>
+          </section>
+        </section>
+        <!-- PAGE 3: CLOUD (cloud/client/) -->
+        <section class="page-section space-y-8" id="page-cloud">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Multi-Region Cloud Orchestrator</h1>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="cyber-panel rounded-2xl p-5">
+              <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
+                <span>Active vCPU Cores</span>
+                <i class="fa-solid fa-microchip text-cyan-400"></i>
+              </div>
+              <div class="text-2xl font-extrabold font-mono text-white" id="cloud-vcpu-count">184 vCPU</div>
+              <div class="w-full bg-slate-900 h-2 rounded-full mt-3 overflow-hidden">
+                <div
+                  class="bg-gradient-to-r from-cyan-400 to-indigo-500 h-full rounded-full transition-all duration-500"
+                  id="cloud-cpu-bar" style="width: 42%"></div>
+              </div>
+              <div class="text-[11px] text-slate-400 mt-1.5">42% utilization • Auto-scale armed</div>
+            </div>
+            <div class="cyber-panel rounded-2xl p-5">
+              <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
+                <span>NVMe Mesh Storage</span>
+                <i class="fa-solid fa-hard-drive text-indigo-400"></i>
+              </div>
+              <div class="text-2xl font-extrabold font-mono text-white">18.4 TB</div>
+              <div class="w-full bg-slate-900 h-2 rounded-full mt-3 overflow-hidden">
+                <div class="bg-gradient-to-r from-indigo-500 to-fuchsia-500 h-full rounded-full" style="width: 64%">
+                </div>
+              </div>
+              <div class="text-[11px] text-slate-400 mt-1.5">3x cross-region replication</div>
+            </div>
+            <div class="cyber-panel rounded-2xl p-5">
+              <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
+                <span>Global Throughput</span>
+                <i class="fa-solid fa-network-wired text-fuchsia-400"></i>
+              </div>
+              <div class="text-2xl font-extrabold font-mono text-white" id="cloud-throughput">48.6 Gbps</div>
+              <div class="text-[11px] text-emerald-400 mt-3 flex items-center gap-1.5">
+                <i class="fa-solid fa-arrow-trend-up"></i> +12.4% efficiency vs baseline
+              </div>
+            </div>
+            <div class="cyber-panel rounded-2xl p-5">
+              <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
+                <span>Autonomous Failover</span>
+                <i class="fa-solid fa-rotate text-orange-400"></i>
+              </div>
+              <div class="flex items-center justify-between mt-2">
+                <span class="text-lg font-bold text-emerald-400" id="autoscale-status-text">ENABLED</span>
+                <button aria-label="Toggle Auto-Scaling"
+                  class="w-12 h-6 rounded-full bg-cyan-500/30 border border-cyan-400 p-0.5 transition relative"
+                  id="autoscale-toggle" onclick="toggleAutoScale()">
+                  <span class="block w-4 h-4 rounded-full bg-cyan-400 translate-x-6 transition-transform"
+                    id="autoscale-knob"></span>
+                </button>
+              </div>
+              <div class="text-[11px] text-slate-400 mt-2.5">Self-healing pod recovery &lt; 400ms</div>
+            </div>
+          </div>
+          <!-- Cloud workspace tool cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <button type="button" onclick="document.getElementById('infrastructure-planning-lab').scrollIntoView({behavior:'smooth',block:'start'})"
+              class="cyber-panel rounded-2xl p-5 sm:p-6 text-left group border border-indigo-500/20 hover:border-cyan-400/50 transition-all">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-[10px] font-mono tracking-widest text-cyan-300">INFRASTRUCTURE DESIGN / CONFIGURATION</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-slate-500 group-hover:text-cyan-300"></i>
+              </div>
+              <div class="flex items-center gap-3 mt-4">
+                <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center">
+                  <i class="fa-solid fa-diagram-project text-cyan-300 text-lg"></i>
+                </div>
+                <h2 class="text-lg sm:text-xl font-bold text-white">Interactive Infrastructure Planning Lab</h2>
+              </div>
+              <p class="text-sm text-slate-400 mt-3">Design cloud architectures, configure infrastructure resources, estimate deployment costs, validate configurations, and generate implementation-ready deployment blueprints.</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="text-[10px] font-mono rounded-full px-3 py-1.5 border border-emerald-400/20 bg-emerald-400/5 text-emerald-300">LOCAL PLANNING</span>
+                <span class="text-[10px] font-mono rounded-full px-3 py-1.5 border border-slate-500/20 text-slate-400">NO SERVER CONNECTION</span>
+              </div>
+            </button>
+            <button type="button" onclick="document.getElementById('instant-stack-provisioning').scrollIntoView({behavior:'smooth',block:'start'})"
+              class="cyber-panel rounded-2xl p-5 sm:p-6 text-left group border border-indigo-500/20 hover:border-fuchsia-400/50 transition-all">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-[10px] font-mono tracking-widest text-fuchsia-300">DEPLOYMENT SIMULATION / PREVIEW</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-slate-500 group-hover:text-fuchsia-300"></i>
+              </div>
+              <div class="flex items-center gap-3 mt-4">
+                <div class="w-11 h-11 rounded-xl bg-fuchsia-500/10 border border-fuchsia-400/20 flex items-center justify-center">
+                  <i class="fa-solid fa-cubes-stacked text-fuchsia-300 text-lg"></i>
+                </div>
+                <h2 class="text-lg sm:text-xl font-bold text-white">Deployment Preview Simulator</h2>
+              </div>
+              <p class="text-sm text-slate-400 mt-3">Explore deployment blueprints, simulate infrastructure rollout stages, and review projected topology and simulated build outcomes.</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="text-[10px] font-mono rounded-full px-3 py-1.5 border border-cyan-400/20 bg-cyan-400/5 text-cyan-300">SIMULATION MODE</span>
+                <span class="text-[10px] font-mono rounded-full px-3 py-1.5 border border-slate-500/20 text-slate-400">NO LIVE PROVISIONING</span>
+              </div>
+            </button>
+          </div>
+<!-- Interactive Infrastructure Planning Lab · frontend-only planning workspace -->
+          <div class="cyber-panel rounded-3xl p-6 sm:p-8 mt-5" id="infrastructure-planning-lab">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-indigo-500/20">
+              <div class="max-w-3xl">
+                <div class="text-[10px] font-mono tracking-widest text-cyan-300">INFRASTRUCTURE DESIGN / CONFIGURATION</div>
+                <h3 class="text-xl font-bold text-white mt-2">Interactive Infrastructure Planning Lab</h3>
+                <p class="text-sm text-slate-400 mt-2">Choose an architecture and define its resource profile. AutoCyber will produce a local estimate, configuration checks, and downloadable planning artifacts. No cloud resources are provisioned.</p>
+              </div>
+              <span class="text-[10px] font-mono rounded-full px-3 py-2 border border-amber-400/25 bg-amber-400/5 text-amber-300">LOCAL PLANNING · NO SERVER CONNECTION</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mt-5">
+              <div class="lg:col-span-7 rounded-2xl border border-indigo-500/20 bg-slate-950/55 p-4 sm:p-5">
+                <div class="text-xs font-semibold text-white mb-4">Infrastructure configuration</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="text-xs text-slate-300">Deployment blueprint
+                    <select id="infra-blueprint" class="infra-input"><option value="single">Single-region application</option><option value="multi" selected>Multi-region application</option><option value="micro">Microservices architecture</option><option value="serverless">Serverless application</option><option value="edge">Global edge application</option></select>
+                  </label>
+                  <label class="text-xs text-slate-300">Cloud provider
+                    <select id="infra-provider" class="infra-input"><option>AWS</option><option>Microsoft Azure</option><option>Google Cloud</option><option>Provider-neutral</option></select>
+                  </label>
+                  <label class="text-xs text-slate-300">Regions
+                    <select id="infra-regions" class="infra-input"><option value="1">1 region</option><option value="2">2 regions</option><option value="3" selected>3 regions</option><option value="4">4 regions</option></select>
+                  </label>
+                  <label class="text-xs text-slate-300">Availability zones per region
+                    <select id="infra-zones" class="infra-input"><option value="1">1 zone</option><option value="2" selected>2 zones</option><option value="3">3 zones</option></select>
+                  </label>
+                  <label class="text-xs text-slate-300">Compute instances
+                    <input id="infra-compute" class="infra-input" type="number" min="1" max="500" value="3" />
+                  </label>
+                  <label class="text-xs text-slate-300">vCPU per instance
+                    <select id="infra-vcpu" class="infra-input"><option value="2">2 vCPU</option><option value="4" selected>4 vCPU</option><option value="8">8 vCPU</option><option value="16">16 vCPU</option></select>
+                  </label>
+                  <label class="text-xs text-slate-300">Memory per instance
+                    <select id="infra-memory" class="infra-input"><option value="4">4 GB</option><option value="8" selected>8 GB</option><option value="16">16 GB</option><option value="32">32 GB</option></select>
+                  </label>
+                  <label class="text-xs text-slate-300">Storage
+                    <input id="infra-storage" class="infra-input" type="number" min="10" max="100000" value="250" />
+                  </label>
+                  <label class="text-xs text-slate-300">Estimated monthly data transfer (GB)
+                    <input id="infra-transfer" class="infra-input" type="number" min="0" max="10000000" value="1000" />
+                  </label>
+                  <label class="text-xs text-slate-300">Security profile
+                    <select id="infra-security" class="infra-input"><option value="baseline">Baseline</option><option value="hardened" selected>Hardened</option><option value="zero">Zero-trust oriented</option></select>
+                  </label>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-5">
+                  <button id="infra-calculate" type="button" class="deploy-build-gradient ac-gradient-stroke-white-hover px-4 py-2.5 rounded-xl text-xs font-semibold text-white">Calculate plan</button>
+                  <button id="infra-validate" type="button" class="ac-gradient-stroke-white-hover px-4 py-2.5 rounded-xl text-xs font-semibold text-white">Validate configuration</button>
+                  <button id="infra-reset" type="button" class="ac-gradient-stroke-white-hover px-4 py-2.5 rounded-xl text-xs font-semibold text-white">Reset</button>
+                </div>
+              </div>
+              <div class="lg:col-span-5 rounded-2xl border border-indigo-500/20 bg-slate-950/55 p-4 sm:p-5" aria-live="polite">
+                <div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold text-white">Planning summary</span><span id="infra-plan-status" class="text-[10px] font-mono text-cyan-300">AWAITING INPUT</span></div>
+                <div class="grid grid-cols-2 gap-2 mt-4">
+                  <div class="rounded-xl bg-slate-900 p-3"><div class="text-[10px] text-slate-500">TOTAL vCPU</div><div id="infra-total-vcpu" class="text-lg font-bold text-cyan-300 mt-1">—</div></div>
+                  <div class="rounded-xl bg-slate-900 p-3"><div class="text-[10px] text-slate-500">TOTAL MEMORY</div><div id="infra-total-memory" class="text-lg font-bold text-white mt-1">—</div></div>
+                  <div class="rounded-xl bg-slate-900 p-3"><div class="text-[10px] text-slate-500">STORAGE</div><div id="infra-total-storage" class="text-lg font-bold text-white mt-1">—</div></div>
+                  <div class="rounded-xl bg-slate-900 p-3"><div class="text-[10px] text-slate-500">REGIONAL ZONES</div><div id="infra-total-zones" class="text-lg font-bold text-white mt-1">—</div></div>
+                </div>
+                <div class="mt-4 rounded-xl border border-cyan-400/15 bg-cyan-400/5 p-3"><div class="text-[10px] font-mono text-cyan-300">ILLUSTRATIVE MONTHLY ESTIMATE</div><div id="infra-cost-estimate" class="text-2xl font-bold text-white mt-1">—</div><p class="text-[10px] text-slate-500 mt-1">Indicative model only. Not a live provider quote; excludes taxes, discounts, and some provider-specific charges.</p></div>
+                <div id="infra-validation-output" class="text-xs text-slate-400 mt-4" aria-live="polite">Run a calculation or validation to review this configuration.</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
+              <div class="rounded-2xl border border-indigo-500/20 bg-slate-950/55 p-4"><div class="text-xs font-semibold text-white">Architecture overview</div><div id="infra-architecture-view" class="mt-3 text-xs text-slate-400 leading-6">Application core → regional workloads → availability zones → storage and network services.</div></div>
+              <div class="rounded-2xl border border-indigo-500/20 bg-slate-950/55 p-4"><div class="text-xs font-semibold text-white">Generate planning artifacts</div><p class="text-xs text-slate-400 mt-2">Generate starter files from the current configuration. Review and validate them against your provider and environment before execution.</p><div class="flex flex-wrap gap-2 mt-4"><button type="button" data-infra-export="json" class="infra-export">Download JSON</button><button type="button" data-infra-export="terraform" class="infra-export">Terraform</button><button type="button" data-infra-export="docker" class="infra-export">Docker</button><button type="button" data-infra-export="kubernetes" class="infra-export">Kubernetes</button></div><div class="text-[10px] text-amber-300 mt-3">Generated artifacts are templates, not verified production deployment packages.</div></div>
+            </div>
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" aria-label="Infrastructure planning capabilities">
+              <div class="infra-capability"><b>Blueprint selection</b><span>Select predefined cloud architecture patterns.</span></div><div class="infra-capability"><b>Infrastructure configuration</b><span>Configure compute, storage, networking, and services.</span></div><div class="infra-capability"><b>Region selection</b><span>Select regions and availability zones from predefined options.</span></div><div class="infra-capability"><b>Resource planning</b><span>Calculate and organize infrastructure requirements.</span></div><div class="infra-capability"><b>Cost estimation</b><span>Estimate costs using local model assumptions.</span></div><div class="infra-capability"><b>Architecture visualization</b><span>Review a generated infrastructure overview.</span></div><div class="infra-capability"><b>Deployment simulation</b><span>Simulate deployment stages and configuration outcomes.</span></div><div class="infra-capability"><b>Security checks</b><span>Identify configuration weaknesses and missing controls.</span></div><div class="infra-capability"><b>Terraform / OpenTofu</b><span>Generate starter infrastructure-as-code files.</span></div><div class="infra-capability"><b>Docker / Kubernetes</b><span>Generate container and orchestration templates.</span></div><div class="infra-capability"><b>Blueprint downloads</b><span>Export configuration files and planning reports.</span></div>
+            </div>
+          </div>
+
           <!-- Interactive Stack Provisioning Simulator (web/client/web.js) -->
           <div class="cyber-panel rounded-3xl p-6 sm:p-8" id="instant-stack-provisioning">
             <div
@@ -338,11 +592,10 @@
               <div class="max-w-2xl">
                 <div
                   class="inline-flex items-center gap-2 rounded-full bg-cyan-500/10 border border-cyan-400/20 px-3 py-1 text-[10px] font-mono tracking-wider text-cyan-300">
-                  <i class="fa-solid fa-cubes-stacked"></i> INTERACTIVE DEPLOYMENT LAB <span class="text-slate-500">·
+                  <i class="fa-solid fa-cubes-stacked"></i> DEPLOYMENT SIMULATION <span class="text-slate-500">·
                     PREVIEW</span></div>
-                <h3 class="text-xl sm:text-2xl font-bold text-white mt-3">Instant Stack Provisioning</h3>
-                <p class="text-sm text-slate-400 mt-2">Configure a deployment blueprint, execute the build sequence, and
-                  review the projected infrastructure rollout.</p>
+                <h3 class="text-xl sm:text-2xl font-bold text-white mt-3">Deployment Preview Simulator</h3>
+                <p class="text-sm text-slate-400 mt-3">Design cloud architectures, configure infrastructure resources, estimate deployment costs, validate configurations, and generate implementation-ready deployment blueprints.</p>
               </div>
               <div class="flex flex-col sm:flex-row gap-2.5 xl:min-w-[560px]">
                 <label class="sr-only" for="deploy-stack-select">Choose deployment blueprint</label>
@@ -479,156 +732,8 @@
             </div>
           </div>
         </section>
-        <!-- PAGE 2: WEB ENGINEERING (web/client/) -->
-        <section class="page-section space-y-8" id="page-web">
-          <div class="cyber-panel rounded-3xl p-6 sm:p-9 relative overflow-hidden">
-            <div class="absolute -top-24 -right-24 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none">
-            </div>
-            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div class="lg:col-span-8 space-y-5">
-                <div
-                  class="inline-flex items-center gap-2 rounded-full bg-cyan-500/10 border border-cyan-400/30 px-3.5 py-1.5 text-xs font-mono text-cyan-300">
-                  <i class="fa-solid fa-globe"></i><span>WEB-ASSETS / WEB ENGINEERING</span>
-                </div>
-                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">Web Engineering
-                  <span class="brand-gradient-text">Workspace</span></h1>
-                <p class="text-slate-300 leading-relaxed max-w-2xl">Plan, inspect, and optimize the web experience with
-                  a unified workspace for website intelligence, performance, accessibility, and edge deployment.</p>
-                <!-- Hero action buttons removed; tool access is provided by the workspace cards below. -->
-              </div>
-              <div class="lg:col-span-4 cyber-panel rounded-2xl p-5">
-                <div class="flex items-center justify-between text-xs font-mono text-slate-400"><span>WEB
-                    RUNTIME</span><span class="web-runtime-ready text-emerald-400"><i class="web-runtime-ready-dot"
-                      aria-hidden="true"></i> READY</span></div>
-                <div class="mt-5 flex items-end gap-2"><span
-                    class="text-4xl font-extrabold text-cyan-300 font-mono">42</span><span
-                    class="text-xs text-slate-400 mb-1.5">edge locations configured</span></div>
-                <div class="web-runtime-progress-track h-2 rounded-full bg-slate-800 overflow-hidden mt-4"
-                  role="progressbar" aria-label="Edge network configuration indicator" aria-valuemin="0"
-                  aria-valuemax="100" aria-valuenow="92">
-                  <div class="web-runtime-progress-fill web-runtime-progress-full h-full w-[92%] rounded-full"></div>
-                </div>
-                <div class="flex justify-between mt-2 text-[10px] font-mono text-slate-500"><span>EDGE
-                    NETWORK</span><span>CONFIGURED</span></div>
-              </div>
-            </div>
-          </div>
-          
-          <section aria-label="Website Intelligence tools" class="relative">
-            <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-4" id="web-tool-grid" aria-label="Eight Web Engineering analysis tools">
-              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="website" onclick="selectWebTool('website')"><span class="text-[10px] font-mono tracking-wider text-cyan-400">WEBSITE INTELLIGENCE</span><span class="block text-xl sm:text-2xl font-bold text-white mt-2">Website Analyzer</span><span class="block text-xs text-slate-400 mt-2">Document structure · Technical signals · Resource inventory</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
-              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="performance" onclick="selectWebTool('performance')"><span class="text-[10px] font-mono tracking-wider text-cyan-400">RUNTIME EFFICIENCY</span><span class="block text-xl sm:text-2xl font-bold text-white mt-2">Performance Analyzer</span><span class="block text-xs text-slate-400 mt-2">Asset footprint · Render-blocking signals · Image hints</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
-              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="seo" onclick="selectWebTool('seo')"><span class="text-[10px] font-mono tracking-wider text-cyan-400">SEARCH VISIBILITY</span><span class="block text-xl sm:text-2xl font-bold text-cyan-300 mt-2">SEO Analyzer</span><span class="block text-xs text-slate-400 mt-2">Indexing signals · Canonical · Headings · Links</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
-              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="meta" onclick="selectWebTool('meta')"><span class="text-[10px] font-mono tracking-wider text-cyan-400">PAGE METADATA</span><span class="block text-xl sm:text-2xl font-bold text-white mt-2">Meta Tag Analyzer</span><span class="block text-xs text-slate-400 mt-2">Title · Description · Open Graph · Twitter Cards</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
-              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="schema" onclick="selectWebTool('schema')"><span class="text-[10px] font-mono tracking-wider text-indigo-300">STRUCTURED DATA</span><span class="block text-xl sm:text-2xl font-bold text-indigo-300 mt-2">Schema Markup Validator</span><span class="block text-xs text-slate-400 mt-2">JSON-LD parsing · Context · Type and graph review</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open validator</span></button>
-              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="sitemap" onclick="selectWebTool('sitemap')"><span class="text-[10px] font-mono tracking-wider text-fuchsia-300">CRAWL DISCOVERY</span><span class="block text-xl sm:text-2xl font-bold text-fuchsia-300 mt-2">Sitemap Analyzer</span><span class="block text-xs text-slate-400 mt-2">XML structure · URL entries · Sitemap indexes</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
-              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="robots" onclick="selectWebTool('robots')"><span class="text-[10px] font-mono tracking-wider text-fuchsia-300">CRAWL DIRECTIVES</span><span class="block text-xl sm:text-2xl font-bold text-white mt-2">Robots.txt Analyzer</span><span class="block text-xs text-slate-400 mt-2">User-agent groups · Allow / Disallow · Sitemap hints</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
-              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="accessibility" onclick="selectWebTool('accessibility')"><span class="text-[10px] font-mono tracking-wider text-emerald-300">INCLUSIVE EXPERIENCE</span><span class="block text-xl sm:text-2xl font-bold text-emerald-300 mt-2">Accessibility Checker</span><span class="block text-xs text-slate-400 mt-2">Image alternatives · Labels · Landmarks · Names</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open checker</span></button>
-            </div>
-            <section id="web-tool-workspace" class="web-tool-workspace relative z-10 mt-6 rounded-2xl border border-indigo-500/20 bg-slate-950/75 p-4 sm:p-6" aria-labelledby="web-tool-workspace-title" hidden>
-              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5"><div><div class="text-[10px] font-mono uppercase tracking-[0.2em] text-cyan-400" id="web-tool-kicker">WEB ENGINEERING TOOL</div><h3 id="web-tool-workspace-title" class="text-xl sm:text-2xl font-bold text-white mt-1">Website Analyzer</h3><p id="web-tool-description" class="text-sm text-slate-400 mt-2 max-w-3xl"></p></div><button type="button" class="web-tool-close ac-gradient-stroke-white-hover" onclick="closeWebToolWorkspace()" aria-label="Back To Web"><i class="fa-solid fa-arrow-left"></i><span class="hidden sm:inline">Back To Web</span></button></div>
-              <div class="rounded-xl border border-cyan-500/15 bg-slate-900/50 p-4 mb-4">
-                <label for="web-tool-url" class="block text-xs font-semibold text-slate-200 mb-2">Website or resource URL</label>
-                <div class="flex flex-col sm:flex-row gap-2">
-                  <input id="web-tool-url" type="url" inputmode="url" autocomplete="url" spellcheck="false" class="web-tool-url min-w-0 flex-1 rounded-xl border border-indigo-500/25 bg-[#050811] px-3 py-3 text-sm text-slate-100" placeholder="https://example.com" />
-                  <button type="button" class="web-tool-secondary ac-gradient-stroke-white-hover shrink-0" id="web-tool-url-clear" onclick="clearWebToolUrl()"><i class="fa-solid fa-broom mr-1.5"></i>Clear</button>
-                  <button type="button" class="web-tool-primary ac-gradient-stroke-white-hover shrink-0" id="web-tool-url-analyze" onclick="runWebToolUrlAnalysis()"><i class="fa-solid fa-globe mr-1.5"></i>Analyze URL</button>
-                </div>
-                <p class="text-[10px] text-slate-500 mt-2" id="web-tool-input-note">Enter a public URL. The browser requests it directly; the target server must permit cross-origin access (CORS). No proxy or paid API is used.</p>
-                <div id="web-tool-url-error" class="hidden mt-3 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 text-xs leading-relaxed text-amber-200" role="status" aria-live="polite"></div>
-                <div id="web-tool-url-results" class="web-tool-results space-y-4 mt-4" aria-live="polite"><div class="rounded-xl border border-indigo-500/15 bg-slate-900/50 p-4 text-sm text-slate-400">URL analysis results will appear here after you analyze a URL.</div></div>
-                <details id="web-tool-source-fallback" class="web-tool-source-fallback mt-4" open>
-                  <summary>Alternative input · Paste source or load a local file</summary>
-                  <div class="pt-3">
-                    <label for="web-tool-source" class="block text-xs font-semibold text-slate-300 mb-2" id="web-tool-source-label">Optional pasted source</label>
-                    <textarea id="web-tool-source" rows="9" spellcheck="false" class="web-tool-source w-full rounded-xl border border-indigo-500/25 bg-[#050811] p-3 text-xs sm:text-sm text-slate-200 font-mono" placeholder="Use this fallback if the website blocks browser access, or paste source content directly."></textarea>
-                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-3">
-                      <div class="flex flex-wrap items-center gap-2">
-                        <label class="web-tool-file-label" for="web-tool-file"><i class="fa-solid fa-file-arrow-up mr-1.5"></i>Load local file</label>
-                        <input type="file" id="web-tool-file" class="sr-only" accept=".html,.htm,.xml,.txt,text/html,application/xml,text/plain" />
-                        <span id="web-tool-file-name" class="text-[10px] text-slate-500">HTML / XML / TXT · 5 MB max</span>
-                      </div>
-                      <div class="flex flex-wrap gap-2">
-                        <button type="button" class="web-tool-secondary ac-gradient-stroke-white-hover" onclick="clearWebToolInput()"><i class="fa-solid fa-rotate-left mr-1.5"></i>Clear source</button>
-                        <button type="button" class="web-tool-primary ac-gradient-stroke-white-hover" onclick="runWebToolAnalysis()"><i class="fa-solid fa-magnifying-glass-chart mr-1.5"></i>Analyze source</button>
-                      </div>
-                    </div>
-                    <div id="web-tool-source-results" class="web-tool-results space-y-4 mt-4" aria-live="polite"><div class="rounded-xl border border-indigo-500/15 bg-slate-900/50 p-4 text-sm text-slate-400">Source analysis results will appear here after you analyze pasted or uploaded content.</div></div>
-                  </div>
-                </details>
-              </div>
-              <section id="web-tool-ai" class="web-tool-ai mt-5 rounded-xl border border-cyan-500/20 bg-slate-900/55 p-4" aria-labelledby="web-tool-ai-title"><div class="flex items-center gap-2 mb-2"><i class="fa-solid fa-wand-magic-sparkles text-cyan-300"></i><h4 id="web-tool-ai-title" class="text-sm font-bold text-white">AI Assistant · Starter Instructions</h4><span class="text-[9px] font-mono text-slate-500 ml-auto">COPY · PASTE IN ASSISTANT</span></div><p class="text-xs text-slate-400 mb-3">Run an analysis, copy a starter instruction, and paste it into AutoCyber Assistant. It will prepare a detailed prompt for use with an external AI platform.</p><div id="web-tool-prompts" class="space-y-3"><p class="text-xs text-slate-500">Prompts will appear after an analysis is completed.</p></div></section>
-            </section>
-          </section>
         </section>
-        <!-- PAGE 3: CLOUD (cloud/client/) -->
-        <section class="page-section space-y-8" id="page-cloud">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Multi-Region Cloud Orchestrator</h1>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="cyber-panel rounded-2xl p-5">
-              <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
-                <span>Active vCPU Cores</span>
-                <i class="fa-solid fa-microchip text-cyan-400"></i>
-              </div>
-              <div class="text-2xl font-extrabold font-mono text-white" id="cloud-vcpu-count">128 vCPU</div>
-              <div class="w-full bg-slate-900 h-2 rounded-full mt-3 overflow-hidden">
-                <div
-                  class="bg-gradient-to-r from-cyan-400 to-indigo-500 h-full rounded-full transition-all duration-500"
-                  id="cloud-cpu-bar" style="width: 42%"></div>
-              </div>
-              <div class="text-[11px] text-slate-400 mt-1.5">42% utilization • Auto-scale armed</div>
-            </div>
-            <div class="cyber-panel rounded-2xl p-5">
-              <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
-                <span>NVMe Mesh Storage</span>
-                <i class="fa-solid fa-hard-drive text-indigo-400"></i>
-              </div>
-              <div class="text-2xl font-extrabold font-mono text-white">18.4 TB</div>
-              <div class="w-full bg-slate-900 h-2 rounded-full mt-3 overflow-hidden">
-                <div class="bg-gradient-to-r from-indigo-500 to-fuchsia-500 h-full rounded-full" style="width: 64%">
-                </div>
-              </div>
-              <div class="text-[11px] text-slate-400 mt-1.5">3x cross-region replication</div>
-            </div>
-            <div class="cyber-panel rounded-2xl p-5">
-              <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
-                <span>Global Throughput</span>
-                <i class="fa-solid fa-network-wired text-fuchsia-400"></i>
-              </div>
-              <div class="text-2xl font-extrabold font-mono text-white" id="cloud-throughput">48.6 Gbps</div>
-              <div class="text-[11px] text-emerald-400 mt-3 flex items-center gap-1.5">
-                <i class="fa-solid fa-arrow-trend-up"></i> +12.4% efficiency vs baseline
-              </div>
-            </div>
-            <div class="cyber-panel rounded-2xl p-5">
-              <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
-                <span>Autonomous Failover</span>
-                <i class="fa-solid fa-rotate text-orange-400"></i>
-              </div>
-              <div class="flex items-center justify-between mt-2">
-                <span class="text-lg font-bold text-emerald-400" id="autoscale-status-text">ENABLED</span>
-                <button aria-label="Toggle Auto-Scaling"
-                  class="w-12 h-6 rounded-full bg-cyan-500/30 border border-cyan-400 p-0.5 transition relative"
-                  id="autoscale-toggle" onclick="toggleAutoScale()">
-                  <span class="block w-4 h-4 rounded-full bg-cyan-400 translate-x-6 transition-transform"
-                    id="autoscale-knob"></span>
-                </button>
-              </div>
-              <div class="text-[11px] text-slate-400 mt-2.5">Self-healing pod recovery &lt; 400ms</div>
-            </div>
-          </div>
-          <div class="cyber-panel rounded-3xl p-6">
-            <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2.5">
-              <i class="fa-solid fa-server text-indigo-400"></i>
-              <span>Active Regional Clusters</span>
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="cloud-cluster-list"></div>
-          </div>
-        </section>
+
         <!-- PAGE 4: SECURITY (security/client/) -->
         <section class="page-section space-y-8" id="page-security">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -799,134 +904,123 @@
             </div>
           </div>
         </section>
-        <!-- PAGE 5: ABOUT (main/client/ & autocyber-images/) -->
+        <!-- PAGE 5: ABOUT -->
         <section class="page-section space-y-8" id="page-about">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Onsite &amp; Remote Cyber Collaboration</h1>
-          </div>
+          <header class="max-w-4xl">
+            <p class="text-xs font-bold tracking-[0.22em] uppercase text-cyan-400 mb-3">About the platform</p>
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight">Making AI and Technology More Effective, Accessible, and Purposeful</h1>
+            <p class="text-sm sm:text-base text-slate-300 mt-5 leading-relaxed">
+              AutoCyber is a workflow-oriented technology platform designed to help individuals, professionals, and businesses make more effective use of AI and technology. It brings together task-focused tools, technology guidance, structured analysis, and workflow support across web, cloud, security, and marketing.
+            </p>
+            <p class="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
+              Our approach is built around a simple principle: use the right capabilities for the task. Some objectives require dedicated tools for inspection, measurement, validation, or repeatable operations. Others benefit from AI-assisted reasoning, interpretation, and guidance. AutoCyber helps users bring these capabilities together when useful, without making either tools or AI mandatory for every workflow.
+            </p>
+          </header>
+
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Card 1: autocyber-readme-main-banner.png Showcase -->
-            <div class="cyber-panel rounded-3xl p-6 flex flex-col justify-between">
-              <div>
-                <div class="rounded-2xl overflow-hidden border border-indigo-500/25 mb-4">
-                  <img alt="AutoCyber Main Banner" class="w-full h-36 object-cover"
-                    src="main/client/autocyber-images/autocyber-readme-main-banner.png" />
-                </div>
-                <div
-                  class="rounded-2xl bg-[#040711] border border-indigo-500/25 p-5 flex flex-col sm:flex-row items-center gap-4">
-                  <img alt="AutoCyber logo" class="w-20 h-20 shrink-0" role="img"
-                    src="main/client/autocyber-images/autocyber-logo.svg" />
-                  <div>
-                    <h3 class="text-lg font-extrabold text-white">AutoCyber Core Architecture</h3>
-                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">
-                      Unified digital infrastructure bridging high-velocity web apps, resilient cloud fabrics,
-                      zero-trust security, and data-driven growth.
-                    </p>
-                  </div>
-                </div>
+            <article class="cyber-panel rounded-3xl p-6 sm:p-7">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center"><i class="fa-solid fa-wand-magic-sparkles text-cyan-400"></i></span>
+                <h2 class="text-lg sm:text-xl font-bold text-white">Helping People Use AI More Effectively</h2>
               </div>
-            </div>
-            <!-- Card 2: autocyber-collaboration-onsite-remote.png Showcase -->
-            <div class="cyber-panel rounded-3xl p-6 flex flex-col justify-between">
-              <div>
-                <div class="rounded-2xl overflow-hidden border border-indigo-500/25 mb-4">
-                  <img alt="AutoCyber Onsite and Remote Collaboration" class="w-full h-36 object-cover"
-                    src="main/client/autocyber-images/autocyber-collaboration-onsite-remote.png" />
-                </div>
-                <div class="rounded-2xl bg-[#040711] border border-indigo-500/25 p-5">
-                  <div class="grid grid-cols-3 items-center text-center gap-2">
-                    <div class="p-3 rounded-xl bg-slate-900/90 border border-cyan-500/25">
-                      <i class="fa-solid fa-building-shield text-xl text-cyan-400 mb-1.5"></i>
-                      <div class="text-xs font-bold text-white">Onsite Command</div>
-                      <div class="text-[10px] text-slate-400 mt-0.5">Air-Gapped Labs</div>
-                    </div>
-                    <div class="flex flex-col items-center justify-center">
-                      <div class="w-full h-0.5 bg-gradient-to-r from-cyan-400 via-fuchsia-500 to-orange-400 relative">
-                        <span
-                          class="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-slate-950 border border-indigo-500/40 text-[9px] font-mono text-cyan-300">E2EE</span>
-                      </div>
-                      <span class="text-[10px] font-mono text-slate-400 mt-3">Zero-Latency Sync</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-900/90 border border-fuchsia-500/25">
-                      <i class="fa-solid fa-laptop-code text-xl text-fuchsia-400 mb-1.5"></i>
-                      <div class="text-xs font-bold text-white">Remote Pods</div>
-                      <div class="text-[10px] text-slate-400 mt-0.5">24/7 Global Follow-Sun</div>
-                    </div>
-                  </div>
-                </div>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Using AI effectively involves more than simply asking questions. The quality of an AI interaction depends on how clearly objectives are communicated, how relevant context and resources are provided, and how instructions and expected outcomes are defined.
+              </p>
+              <p class="text-sm text-slate-300 leading-relaxed mt-3">
+                AutoCyber helps users structure their requirements, develop effective contextual prompts, identify relevant information and resources, and communicate more clearly with leading AI platforms, including OpenAI ChatGPT, Google Gemini, Anthropic Claude, and other relevant AI services.
+              </p>
+              <p class="text-sm text-slate-300 leading-relaxed mt-3">
+                It also aims to help users refine instructions, understand AI-generated responses, evaluate results, and recognize potential limitations. This makes AI more approachable and helps users get greater value from the capabilities available to them.
+              </p>
+            </article>
+
+            <article class="cyber-panel rounded-3xl p-6 sm:p-7">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="w-10 h-10 rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/25 flex items-center justify-center"><i class="fa-solid fa-chart-column text-fuchsia-400"></i></span>
+                <h2 class="text-lg sm:text-xl font-bold text-white">Purpose-built Tools, Structured Results, and Deeper Analysis</h2>
               </div>
-              <p class="mt-4 text-xs text-slate-400 leading-relaxed">
-                Our hybrid engineering teams operate seamlessly across onsite security operations centers and
-                distributed global cloud pods.
+              <p class="text-sm text-slate-300 leading-relaxed">
+                AutoCyber provides task-focused tools designed to support specific and repeatable technology workflows. These capabilities help users inspect, measure, validate, and retrieve information, producing structured findings and reports where appropriate.
               </p>
-            </div>
-          </div>
-          <!-- Interactive Enterprise Consultation Form -->
-          <div class="cyber-panel rounded-3xl p-6 sm:p-8" id="consultation-form">
-            <div class="max-w-3xl">
-              <h3 class="text-xl font-bold text-white flex items-center gap-2.5">
-                <i class="fa-solid fa-paper-plane text-cyan-400"></i>
-                <span>Initialize an AutoCyber Architecture Briefing</span>
-              </h3>
-              <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                Connect with our Web, Cloud, Security, and Growth architects for a tailored deployment blueprint.
+              <p class="text-sm text-slate-300 leading-relaxed mt-3">
+                The resulting information can serve as a foundation for further analysis. Users can work with tool-generated reports independently or use their findings to create contextual prompts for leading AI platforms. This supports deeper interpretation, technical explanations, issue prioritization, recommendations, and remediation guidance.
               </p>
-              <form class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6" onsubmit="handleConsultationSubmit(event)">
-                <div>
-                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Full Name</label>
-                  <input
-                    class="w-full rounded-xl bg-slate-950 border border-indigo-500/30 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400"
-                    placeholder="Alex Mercer" required="" type="text" />
-                </div>
-                <div>
-                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Work Email</label>
-                  <input
-                    class="w-full rounded-xl bg-slate-950 border border-indigo-500/30 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400"
-                    placeholder="alex@enterprise.io" required="" type="email" />
-                </div>
-                <div>
-                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Primary Division</label>
-                  <select
-                    class="w-full rounded-xl bg-slate-950 border border-indigo-500/30 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
-                    <option>Full-Stack Web &amp; Cloud Mesh</option>
-                    <option>Zero-Trust Security &amp; SOC</option>
-                    <option>Algorithmic Growth &amp; Marketing</option>
-                    <option>Onsite &amp; Remote Dedicated Pod</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Deployment Model</label>
-                  <select
-                    class="w-full rounded-xl bg-slate-950 border border-indigo-500/30 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
-                    <option>Hybrid (Onsite + Remote)</option>
-                    <option>100% Cloud-Native Remote</option>
-                    <option>On-Premise Air-Gapped</option>
-                  </select>
-                </div>
-                <div class="sm:col-span-2">
-                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Project Scope &amp; Objectives</label>
-                  <textarea
-                    class="w-full rounded-xl bg-slate-950 border border-indigo-500/30 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400"
-                    placeholder="Describe your target infrastructure, security compliance requirements, or growth goals..."
-                    required="" rows="3"></textarea>
-                </div>
-                <div class="sm:col-span-2 flex items-center justify-between gap-4 pt-2">
-                  <span class="text-xs text-slate-400"><i class="fa-solid fa-lock text-emerald-400 mr-1.5"></i>Encrypted
-                    end-to-end transmission</span>
-                  <button
-                    class="web-tool-secondary ac-gradient-stroke-white-hover px-6 py-3 rounded-xl text-sm font-semibold text-white flex items-center gap-2"
-                    type="submit">
-                    <i class="fa-solid fa-check-circle"></i>
-                    <span>Request Briefing</span>
-                  </button>
-                </div>
-              </form>
-            </div>
+              <p class="text-sm text-slate-300 leading-relaxed mt-3">
+                By connecting structured tool results with AI-assisted analysis, AutoCyber helps users move from identifying an issue or gathering information to understanding the findings and exploring appropriate next steps.
+              </p>
+            </article>
+
+            <article class="cyber-panel rounded-3xl p-6 sm:p-7 lg:col-span-2">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center"><i class="fa-solid fa-network-wired text-emerald-400"></i></span>
+                <h2 class="text-lg sm:text-xl font-bold text-white">Supporting an Integrated Technology Ecosystem</h2>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                AutoCyber is designed to complement—not replace—established AI platforms and specialized technology services. Its focus is on connecting user objectives with suitable workflows, supporting capabilities, and external AI services.
+              </p>
+              <p class="text-sm text-slate-300 leading-relaxed mt-3">
+                A provider-independent approach allows AutoCyber to support different AI platforms and authorized external integrations as technology and user requirements evolve. Its web-first direction also aims to provide a consistent experience across Windows, macOS, and Linux, subject to the technical capabilities and permissions of each environment.
+              </p>
+            </article>
           </div>
+
+          <div class="cyber-panel rounded-3xl p-6 sm:p-8 text-center">
+            <p class="text-xs font-bold tracking-[0.22em] uppercase text-cyan-400 mb-3">Our guiding principle</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Tools if required, alongside AI.</h2>
+            <p class="max-w-3xl mx-auto text-sm sm:text-base text-slate-300 leading-relaxed mt-4">
+              We believe technology should adapt to the task rather than force users into a fixed process. Some workflows benefit from dedicated tools, others from AI, and many from a combination of both.
+            </p>
+            <p class="max-w-3xl mx-auto text-sm sm:text-base text-slate-300 leading-relaxed mt-3">
+              AutoCyber aims to make technology workflows easier to approach, provide useful and structured results, and help people make more informed and effective use of AI.
+            </p>
+          </div>
+
+          <!-- About: feedback and contact -->
+          <section class="cyber-panel rounded-3xl p-6 sm:p-8" aria-labelledby="about-contact-title">
+            <div class="max-w-3xl mb-7">
+              <p class="text-xs font-bold tracking-[0.22em] uppercase text-cyan-400 mb-3">Feedback &amp; contact</p>
+              <h2 id="about-contact-title" class="text-2xl sm:text-3xl font-extrabold text-white">Connect With AutoCyber</h2>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mt-3">Have feedback, an idea, or a question? Share a suggestion, report an issue, or contact our team. Your input helps us improve the AutoCyber platform.</p>
+            </div>
+            <form id="about-contact-form" class="grid grid-cols-1 sm:grid-cols-2 gap-5" novalidate>
+              <div class="sm:col-span-2">
+                <label for="ac-contact-type" class="block text-sm font-semibold text-slate-200 mb-2">Message category</label>
+                <select id="ac-contact-type" name="category" required class="w-full rounded-xl border border-slate-600 bg-slate-900/80 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                  <option value="Feedback">Feedback</option><option value="Suggestion or feature request">Suggestion or feature request</option><option value="Issue report">Report an issue</option><option value="General inquiry">General inquiry</option><option value="Business or partnership inquiry">Business or partnership inquiry</option>
+                </select>
+              </div>
+              <div>
+                <label for="ac-contact-name" class="block text-sm font-semibold text-slate-200 mb-2">Your name</label>
+                <input id="ac-contact-name" name="name" autocomplete="name" maxlength="100" required class="w-full rounded-xl border border-slate-600 bg-slate-900/80 text-white px-4 py-3 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400" placeholder="Enter your name">
+              </div>
+              <div>
+                <label for="ac-contact-email" class="block text-sm font-semibold text-slate-200 mb-2">Email address</label>
+                <input id="ac-contact-email" name="email" type="email" autocomplete="email" maxlength="254" required class="w-full rounded-xl border border-slate-600 bg-slate-900/80 text-white px-4 py-3 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400" placeholder="you@example.com">
+              </div>
+              <div class="sm:col-span-2">
+                <label for="ac-contact-whatsapp" class="block text-sm font-semibold text-slate-200 mb-2">WhatsApp number <span class="text-slate-400 font-normal">(optional, include country code)</span></label>
+                <input id="ac-contact-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" class="w-full rounded-xl border border-slate-600 bg-slate-900/80 text-white px-4 py-3 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400" placeholder="e.g. +880 1XXXXXXXXX">
+                <p class="text-xs text-slate-400 mt-2">Providing a number does not verify ownership. WhatsApp verification can be added later through an approved WhatsApp Business or OTP provider.</p>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="ac-contact-subject" class="block text-sm font-semibold text-slate-200 mb-2">Subject</label>
+                <input id="ac-contact-subject" name="subject" maxlength="160" required class="w-full rounded-xl border border-slate-600 bg-slate-900/80 text-white px-4 py-3 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400" placeholder="What is your message about?">
+              </div>
+              <div class="sm:col-span-2">
+                <label for="ac-contact-message" class="block text-sm font-semibold text-slate-200 mb-2">Your message</label>
+                <textarea id="ac-contact-message" name="message" rows="5" maxlength="5000" required class="w-full rounded-xl border border-slate-600 bg-slate-900/80 text-white px-4 py-3 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400" placeholder="Write your feedback, suggestion, or inquiry..."></textarea>
+              </div>
+              <div class="hidden" aria-hidden="true"><label for="ac-contact-website">Leave this field empty</label><input id="ac-contact-website" name="website" tabindex="-1" autocomplete="off"></div>
+              <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center gap-4">
+                <button id="ac-contact-submit" type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-semibold text-slate-950 bg-cyan-400 hover:bg-cyan-300 transition focus:outline-none focus:ring-2 focus:ring-cyan-200"><i class="fa-solid fa-paper-plane"></i> Send message</button>
+                <p id="ac-contact-status" class="text-sm text-slate-300" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </section>
         </section>
       </main>
       <!-- Footer -->
-      <footer class="border-t border-indigo-500/20 bg-[#050811]/95 px-4 sm:px-6 lg:px-10 py-8 mt-12">
+      <footer class="border-t border-indigo-500/20 bg-[#050811]/95 px-4 sm:px-6 lg:px-10 py-8 mt-0">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div class="flex items-center gap-3.5">
             <img alt="AutoCyber logo" class="w-[50px] h-[50px] shrink-0" role="img"
@@ -1005,9 +1099,40 @@
   <script src="web/client/accessibility-checker/accessibility-checker.js" defer></script>
   <script src="web/client/web-tools.js" defer></script>
   <script src="web/client/website-analyzer/website-analyzer.js" defer></script>
+  <script src="cloud/client/infrastructure-planning/blueprint-engine.js"></script>
+  <script src="cloud/client/infrastructure-planning/configuration-engine.js"></script>
+  <script src="cloud/client/infrastructure-planning/resource-planner.js"></script>
+  <script src="cloud/client/infrastructure-planning/cost-estimator.js"></script>
+  <script src="cloud/client/infrastructure-planning/architecture-visualizer.js"></script>
+  <script src="cloud/client/infrastructure-planning/deployment-simulator.js"></script>
+  <script src="cloud/client/infrastructure-planning/security-validator.js"></script>
+  <script src="cloud/client/infrastructure-planning/blueprint-generator.js"></script>
   <script src="cloud/client/cloud.js"></script>
   <script src="security/client/security.js"></script>
   <script src="marketing/client/marketing.js"></script>
+  <script>
+    (() => {
+      const form = document.getElementById('about-contact-form');
+      if (!form) return;
+      const status = document.getElementById('ac-contact-status');
+      const button = document.getElementById('ac-contact-submit');
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        button.disabled = true;
+        status.textContent = 'Sending your message…';
+        try {
+          const response = await fetch('main/server/contact/submit.php', { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' }, credentials: 'same-origin' });
+          const result = await response.json();
+          if (!response.ok || !result.success) throw new Error(result.message || 'Your message could not be sent. Please try again.');
+          form.reset();
+          status.textContent = result.message || 'Thank you. Your message has been sent.';
+        } catch (error) {
+          status.textContent = error.message || 'Unable to send your message. Please try again later.';
+        } finally { button.disabled = false; }
+      });
+    })();
+  </script>
 </body>
 
 </html>
