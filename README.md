@@ -495,78 +495,160 @@ AutoCyber/
 AutoCyber/
 │
 ├── index.html
+├── README.md
 │
-├── main/
-│   └── client/
-│       ├── autocyber-images/
-│       │   ├── ai-assistant-logo.svg
-│       │   ├── autocyber-collaboration-onsite-remote.png
-│       │   ├── autocyber-logo.svg
-│       │   └── autocyber-readme-main-banner.png
-│       │
-│       ├── ai.css
-│       ├── ai.js
-│       ├── main.css
-│       ├── main.js
-│       └── tailwind-config.js
-│
-├── web/
-│   ├── README.md
-│   └── client/
 │
 ├── cloud/
+│   │
 │   ├── client/
+│   │   │
+│   │   ├── infrastructure-planning/
+│   │   │   ├── architecture-visualizer.js
+│   │   │   ├── blueprint-engine.js
+│   │   │   ├── blueprint-generator.js
+│   │   │   ├── configuration-engine.js
+│   │   │   ├── cost-estimator.js
+│   │   │   ├── deployment-simulator.js
+│   │   │   ├── resource-planner.js
+│   │   │   └── security-validator.js
+│   │   │
 │   │   ├── cloud.css
 │   │   └── cloud.js
 │   │
-│   ├── server/
-│   └── README.md
+│   └── server/
+│       └── README.md
 │
-├── security/
-│   ├── client/
-│   │   ├── security.css
-│   │   └── security.js
+│
+├── main/
 │   │
-│   ├── server/
-│   └── README.md
+│   ├── client/
+│   │   │
+│   │   ├── autocyber-images/
+│   │   │   ├── ai-assistant-logo.svg
+│   │   │   ├── autocyber-collaboration-onsite-remote.png
+│   │   │   ├── autocyber-logo.svg
+│   │   │   └── autocyber-readme-main-banner.png
+│   │   │
+│   │   ├── ai.css
+│   │   ├── ai.js
+│   │   ├── main.css
+│   │   ├── main.js
+│   │   └── tailwind-config.js
+│   │
+│   ├── server-infrastructure/
+│   │   │
+│   │   ├── deployment/
+│   │   │   └── .gitkeep
+│   │   │
+│   │   ├── gateway/
+│   │   │   └── .gitkeep
+│   │   │
+│   │   ├── monitoring/
+│   │   │   └── .gitkeep
+│   │   │
+│   │   ├── queues/
+│   │   │   └── .gitkeep
+│   │   │
+│   │   └── README.md
+│   │
+│   └── server-shared/
+│       │
+│       ├── authentication/
+│       │   └── .gitkeep
+│       │
+│       ├── contact/
+│       │   ├── README.md
+│       │   ├── config.php
+│       │   └── submit.php
+│       │
+│       ├── logging/
+│       │   └── .gitkeep
+│       │
+│       ├── utilities/
+│       │   └── .gitkeep
+│       │
+│       ├── validation/
+│       │   └── .gitkeep
+│       │
+│       └── README.md
+│
 │
 ├── marketing/
+│   │
 │   ├── client/
 │   │   ├── marketing.css
 │   │   └── marketing.js
 │   │
-│   ├── server/
-│   └── README.md
+│   └── server/
+│       └── README.md
 │
-├── server-shared/
-│   ├── authentication/
-│   │   └── .gitkeep
-│   │
-│   ├── logging/
-│   │   └── .gitkeep
-│   │
-│   ├── utilities/
-│   │   └── .gitkeep
-│   │
-│   ├── validation/
-│   │   └── .gitkeep
-│   │
-│   └── README.md
 │
-└── server-infrastructure/
-    ├── deployment/
-    │   └── .gitkeep
+├── security/
+│   │
+│   ├── client/
+│   │   ├── security.css
+│   │   └── security.js
+│   │
+│   └── server/
+│       └── README.md
+│
+│
+└── web/
     │
-    ├── gateway/
-    │   └── .gitkeep
+    ├── client/
+    │   │
+    │   ├── accessibility-checker/
+    │   │   ├── README.md
+    │   │   ├── accessibility-checker.css
+    │   │   └── accessibility-checker.js
+    │   │
+    │   ├── meta-tag-analyzer/
+    │   │   ├── README.md
+    │   │   ├── meta-tag-analyzer.css
+    │   │   └── meta-tag-analyzer.js
+    │   │
+    │   ├── performance-analyzer/
+    │   │   ├── README.md
+    │   │   ├── performance-analyzer.css
+    │   │   └── performance-analyzer.js
+    │   │
+    │   ├── robots-analyzer/
+    │   │   ├── README.md
+    │   │   ├── robots-analyzer.css
+    │   │   └── robots-analyzer.js
+    │   │
+    │   ├── schema-validator/
+    │   │   ├── README.md
+    │   │   ├── schema-validator.css
+    │   │   └── schema-validator.js
+    │   │
+    │   ├── seo-analyzer/
+    │   │   ├── README.md
+    │   │   ├── seo-analyzer.css
+    │   │   └── seo-analyzer.js
+    │   │
+    │   ├── sitemap-analyzer/
+    │   │   ├── README.md
+    │   │   ├── sitemap-analyzer.css
+    │   │   └── sitemap-analyzer.js
+    │   │
+    │   ├── website-analyzer/
+    │   │   ├── README.md
+    │   │   ├── website-analyzer-engine.css
+    │   │   ├── website-analyzer-engine.js
+    │   │   ├── website-analyzer.css
+    │   │   └── website-analyzer.js
+    │   │
+    │   ├── web-tools.css
+    │   ├── web-tools.js
+    │   ├── web.css
+    │   └── web.js
     │
-    ├── monitoring/
-    │   └── .gitkeep
-    │
-    ├── queues/
-    │   └── .gitkeep
-    │
-    └── README.md
+    └── server/
+        │
+        └── services/
+            └── website-analyzer/
+                └── README.md
 ```
 
 **Architecture Note:** This is a proposed development structure, not a representation of fully implemented modules. Actual implementation and architectural decisions will evolve with the project.
