@@ -8,3 +8,5 @@ Reusable server-side modules used across AutoCyber domains.
 - `utilities/` — non-domain-specific helpers
 
 Keep domain-specific business logic inside the owning domain's `server/services/`.
+
+- `contact/` — shared public contact-form endpoint and its mail configuration.

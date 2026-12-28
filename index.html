@@ -1122,7 +1122,7 @@
         button.disabled = true;
         status.textContent = 'Sending your message…';
         try {
-          const endpoint = new URL('main/server/contact/submit.php', window.location.href);
+          const endpoint = new URL('main/main/main/server-shared/contact/submit.php', window.location.href);
           endpoint.hash = '';
           const response = await fetch(endpoint.href, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' }, credentials: 'same-origin' });
           const responseText = await response.text();
@@ -1132,7 +1132,7 @@
           } catch (_) {
             const looksLikeHtml = /<!doctype\s+html|<html[\s>]/i.test(responseText);
             if (looksLikeHtml) {
-              throw new Error('The server returned an HTML page instead of the expected JSON response. Check that PHP is enabled and that main/server/contact/submit.php is deployed at the correct path.');
+              throw new Error('The server returned an HTML page instead of the expected JSON response. Check that PHP is enabled and that main/main/main/server-shared/contact/submit.php is deployed at the correct path.');
             }
             throw new Error('The server returned an invalid response. Please check the PHP endpoint and server error log.');
           }
