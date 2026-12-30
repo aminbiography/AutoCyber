@@ -29,7 +29,7 @@ function navigateTo(route, closeMobile = false) {
 
   // Update sidebar & mobile drawer active buttons
   document.querySelectorAll('.nav-item').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.route === route);
+    btn.classList.toggle('active', btn.dataset.route === (route === 'cloud-planning' ? 'cloud' : route));
   });
 // Update top quick pills
   document.querySelectorAll('.top-pill').forEach(pill => {
