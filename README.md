@@ -1,6 +1,6 @@
 <p align="center">
   <img src="https://img.shields.io/badge/aminbiography%20%7C%20Repository-38-skyblue?style=for-the-badge&labelColor=green" alt="aminbiography | Repository No. 38">
-  <img src="https://img.shields.io/static/v1?label=Project&amp;message=AI-Automation-Cloud-Sec-Mar-Tech&amp;color=purple&amp;style=for-the-badge&amp;labelColor=green" alt="Project - AI, Automation, Cloud, Security & Marketing Technology">
+  <img src="https://img.shields.io/static/v1?label=Project&amp;message=AI-Autonomous-Cloud-Sec-Mar-Tech&amp;color=purple&amp;style=for-the-badge&amp;labelColor=green" alt="Project - AI, Autonomous, Cloud, Security & Marketing Technology">
 </p>
 
 ---
