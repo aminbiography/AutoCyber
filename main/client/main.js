@@ -5,46 +5,79 @@
  */
 /* --- [main/client/main.js] --- */
 const ROUTE_META = {
-  home: { asset: 'main/client/', title: 'AutoCyber Home' },
-  web: { asset: 'web/client/', title: 'Web Engineering' },
-  cloud: { asset: 'cloud/client/', title: 'Cloud Infrastructure' },
-  'cloud-planning': { asset: 'cloud/client/infrastructure-planning/', title: 'Local Infrastructure Planning' },
-  security: { asset: 'security/client/', title: 'Zero-Trust Security' },
-  marketing: { asset: 'marketing/client/', title: 'Growth & Marketing' },
-  about: { asset: 'main/client/', title: 'About AutoCyber' }
+  home: { asset: 'main/client/', title: 'AutoCyber Home', hash: '#home' },
+  web: { asset: 'web/client/', title: 'Web Engineering', hash: '#web' },
+  cloud: { asset: 'cloud/client/', title: 'Cloud Tools Workspace', hash: '#cloud' },
+  'cloud-planning': { asset: 'cloud/client/infrastructure-planning/', title: 'Local Infrastructure Planning', hash: '#cloud/local-planning' },
+  security: { asset: 'security/client/', title: 'Zero-Trust Security', hash: '#security' },
+  marketing: { asset: 'marketing/client/', title: 'Growth & Marketing', hash: '#marketing' },
+  about: { asset: 'main/client/', title: 'About AutoCyber', hash: '#about' }
 };
 
-function navigateTo(route, closeMobile = false) {
-  if (!ROUTE_META[route]) return;
-  // Any primary navigation action exits an open Web analyzer workspace,
-  // including clicking Web again to return to the Web Engineering tool index.
-  if (typeof window.closeWebToolWorkspace === 'function') {
-    window.closeWebToolWorkspace();
-  }
+function routeKeyFromHash(hash = window.location.hash) {
+  const normalized = (hash || '').replace(/^#/, '').replace(/\/+$/, '');
+  if (!normalized || normalized === 'home') return 'home';
+  if (normalized === 'web') return 'web';
+  if (normalized.startsWith('web/')) return null; // Web tool workspace is handled by web-tools.js.
+  if (normalized === 'cloud' || normalized === 'cloud/tools' || normalized === 'cloud/tools/workspace') return 'cloud';
+  if (normalized === 'cloud/local-planning' || normalized === 'cloud-planning') return 'cloud-planning';
+  if (normalized === 'security') return 'security';
+  if (normalized === 'marketing') return 'marketing';
+  if (normalized === 'about') return 'about';
+  // Backward compatibility for previously shared Website Analyzer links.
+  if (normalized.startsWith('web-tool/')) return null;
+  return null;
+}
 
-  // Switch active page section
+function renderPrimaryRoute(route, closeMobile = false) {
+  if (!ROUTE_META[route]) return;
+
   document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
   const targetSec = document.getElementById(`page-${route}`);
   if (targetSec) targetSec.classList.add('active');
 
-  // Update sidebar & mobile drawer active buttons
   document.querySelectorAll('.nav-item').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.route === (route === 'cloud-planning' ? 'cloud' : route));
   });
-// Update top quick pills
+
   document.querySelectorAll('.top-pill').forEach(pill => {
-    const isActive = pill.dataset.route === route;
+    const isActive = pill.dataset.route === route ||
+      (route === 'cloud-planning' && pill.dataset.route === 'cloud');
     pill.className = isActive
       ? 'top-pill px-3.5 py-1.5 rounded-xl text-xs font-medium text-white bg-indigo-600/30 border border-cyan-400/30 transition'
       : 'top-pill px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white transition';
   });
 
-  // Update top header breadcrumb
   const headerAsset = document.getElementById('header-active-asset');
   if (headerAsset) headerAsset.textContent = ROUTE_META[route].asset;
 
   if (closeMobile) toggleMobileNav(false);
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function navigateTo(route, closeMobile = false) {
+  if (!ROUTE_META[route]) return;
+
+  // Do not clear or rewrite the URL here; the selected page owns its canonical hash.
+  const targetHash = ROUTE_META[route].hash;
+  if (window.location.hash !== targetHash) {
+    if (targetHash) window.location.hash = targetHash;
+    else history.pushState(null, '', window.location.pathname + window.location.search);
+  }
+
+  renderPrimaryRoute(route, closeMobile);
+}
+
+function syncPrimaryRouteFromHash() {
+  const route = routeKeyFromHash();
+  if (route) renderPrimaryRoute(route);
+}
+
+window.addEventListener('hashchange', syncPrimaryRouteFromHash);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', syncPrimaryRouteFromHash, { once: true });
+} else {
+  syncPrimaryRouteFromHash();
 }
 
 // Desktop Collapsible Sidebar Handler

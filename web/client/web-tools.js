@@ -375,34 +375,37 @@
     document.querySelectorAll('[data-web-tool]').forEach(card => card.classList.remove('is-selected'));
   }
 
+  const toolRouteSlugs = {
+    website: 'website-analyzer',
+    performance: 'performance-analyzer',
+    seo: 'seo-analyzer',
+    meta: 'meta-tag-analyzer',
+    schema: 'schema-markup-validator',
+    sitemap: 'sitemap-analyzer',
+    robots: 'robots-txt-analyzer',
+    accessibility: 'accessibility-checker'
+  };
+  const toolIdFromRoute = Object.fromEntries(
+    Object.entries(toolRouteSlugs).map(([id, slug]) => [slug, id])
+  );
+
   window.selectWebTool = function (toolId) {
     if (!tools[toolId]) return;
-    const route = `#web-tool/${toolId}`;
+    const route = `#web/${toolRouteSlugs[toolId] || toolId}`;
     if (window.location.hash === route) showToolPage(toolId, true);
     else window.location.hash = route;
   };
 
   window.closeWebToolWorkspace = function () {
-    if (window.location.hash.startsWith('#web-tool/')) {
-      history.pushState(null, '', window.location.pathname + window.location.search);
-    }
     $('web-tool-workspace').hidden = true;
     document.body.classList.remove('web-tool-route-active');
-    const webPage = $('page-web');
-    if (webPage?.classList.contains('active')) {
-      window.scrollTo({ top: webPage.offsetTop, behavior: 'smooth' });
-    }
   };
 
   function activateWebPageForToolRoute() {
-    // A direct URL such as index.html#web-tool/website can be opened while
-    // the Home page is the default active section. Reveal the parent Web page
-    // before displaying its nested analyzer workspace.
     document.querySelectorAll('.page-section').forEach(section => {
       section.classList.toggle('active', section.id === 'page-web');
     });
 
-    // Keep both desktop and mobile navigation state in sync with the route.
     document.querySelectorAll('.nav-item').forEach(item => {
       item.classList.toggle('active', item.dataset.route === 'web');
     });
@@ -412,10 +415,19 @@
   }
 
   function syncToolRoute() {
-    const match = window.location.hash.match(/^#web-tool\/([a-z-]+)$/);
-    if (match && tools[match[1]]) {
+    const hash = window.location.hash;
+    const hierarchicalMatch = hash.match(/^#web\/([a-z0-9-]+)$/);
+    const legacyMatch = hash.match(/^#web-tool\/([a-z-]+)$/);
+    const toolId = hierarchicalMatch
+      ? (toolIdFromRoute[hierarchicalMatch[1]] || (tools[hierarchicalMatch[1]] ? hierarchicalMatch[1] : null))
+      : (legacyMatch ? legacyMatch[1] : null);
+
+    if (toolId && tools[toolId]) {
+      if (legacyMatch) {
+        history.replaceState(null, '', window.location.pathname + window.location.search + `#web/${toolRouteSlugs[toolId] || toolId}`);
+      }
       activateWebPageForToolRoute();
-      showToolPage(match[1], activeTool !== match[1]);
+      showToolPage(toolId, activeTool !== toolId);
     } else {
       $('web-tool-workspace').hidden = true;
       document.body.classList.remove('web-tool-route-active');
