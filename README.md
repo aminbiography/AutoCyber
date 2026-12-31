@@ -57,17 +57,18 @@ The architecture and directory structure may evolve as development progresses, t
 
 ### Planned Technology Stack
 
-| Component | Technology |
-|---|---|
-| Frontend Framework | Next.js |
-| Programming Language | JavaScript |
-| Styling | CSS |
-| UI Component Library | shadcn/ui |
-| Backend Framework | Python + FastAPI |
-| API Architecture | RESTful APIs |
-| Application Architecture | Modular Monolith |
+| **Component**               | **Technology**                                              |
+| --------------------------- | ----------------------------------------------------------- |
+| Frontend Framework          | Next.js                                                     |
+| Programming Language        | JavaScript                                                  |
+| Styling                     | CSS                                                         |
+| UI Component Library        | shadcn/ui                                                   |
+| Backend Framework           | Python + FastAPI                                            |
+| API Architecture            | RESTful APIs                                                |
+| Application Architecture    | Modular Monolith                                            |
 | AI & Automation Integration | AI APIs, automation tools, and intelligent workflow systems |
-| Version Control | Git + GitHub |
+| Server-Side Scripting       | PHP                                                         |
+| Version Control             | Git + GitHub                                                |
 
 ## **Planned Directory Structure**
 
