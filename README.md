@@ -9,7 +9,7 @@
 
 [![AutoCyber Main Banner](main/client/autocyber-images/autocyber-readme-main-banner.png)](https://aminbiography.github.io/AutoCyber/)
 
-### Integrated AI, Autonomous Systems & SaaS Technology Platform
+### AI & Automation Technology Platform
 
 **Integrating AI & Automation to Streamline Cloud Technology, Cybersecurity & Marketing Solutions.**
 
