@@ -355,6 +355,13 @@
     $('web-tool-kicker').textContent = cfg.kicker;
     $('web-tool-workspace-title').textContent = cfg.title;
     $('web-tool-description').textContent = cfg.description;
+    const backButton = $('web-tool-workspace').querySelector('.web-tool-close');
+    if (backButton) {
+      const backLabel = toolId === 'seo' ? 'Back To Marketing' : 'Back To Web';
+      backButton.setAttribute('aria-label', backLabel);
+      const labelNode = backButton.querySelector('span');
+      if (labelNode) labelNode.textContent = backLabel;
+    }
     $('web-tool-source-label').textContent = cfg.label;
     $('web-tool-source').placeholder = cfg.placeholder;
     $('web-tool-file').accept = cfg.accept;
@@ -417,6 +424,11 @@
   };
 
   window.closeWebToolWorkspace = function () {
+    if (activeTool === 'seo') {
+      if (typeof window.navigateTo === 'function') window.navigateTo('marketing');
+      else window.location.hash = '#marketing';
+      return;
+    }
     $('web-tool-workspace').hidden = true;
     document.body.classList.remove('web-tool-route-active');
   };
