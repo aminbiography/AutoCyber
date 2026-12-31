@@ -1,0 +1,72 @@
+
+/* WHOIS & DNS Analyzer — comprehensive domain intelligence workspace */
+.ac-whois-summary,.ac-whois-panel,.ac-whois-module{min-width:0;border:1px solid rgba(99,102,241,.2);border-radius:1rem;background:rgba(15,23,42,.55);padding:1rem}
+.ac-whois-summary{background:radial-gradient(ellipse at 0 0,rgba(139,92,246,.12),transparent 48%),rgba(8,15,32,.8);border-color:rgba(139,92,246,.25)}
+.ac-whois-eyebrow{font:700 .62rem/1.4 ui-monospace,monospace;letter-spacing:.16em;color:#c4b5fd}
+.ac-whois-domain-title{font-size:1.3rem;font-weight:800;color:#f8fafc;margin-top:.35rem;overflow-wrap:anywhere}
+.ac-whois-muted{font-size:.7rem;line-height:1.55;color:#94a3b8;overflow-wrap:anywhere}
+.ac-whois-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin-top:1rem}
+.ac-whois-metric{min-width:0;border:1px solid rgba(100,116,139,.2);border-radius:.7rem;padding:.7rem;background:rgba(15,23,42,.7);display:flex;flex-direction:column;gap:.25rem}
+.ac-whois-metric strong{font-size:.78rem;color:#e2e8f0;overflow-wrap:anywhere}
+.ac-whois-data-label{font-size:.58rem;text-transform:uppercase;letter-spacing:.1em;color:#64748b}
+.ac-whois-modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:.85rem}
+.ac-whois-module{padding:.9rem}
+.ac-whois-module-toolbar,.ac-whois-panel-head,.ac-whois-record-head{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+.ac-whois-module-title,.ac-whois-panel-title{font-size:.82rem;font-weight:750;color:#f1f5f9}
+.ac-whois-module-actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.ac-whois-action{border:1px solid rgba(99,102,241,.35);border-radius:.55rem;padding:.42rem .65rem;background:rgba(30,41,59,.85);color:#cbd5e1;font-size:.64rem;font-weight:650;cursor:pointer;transition:border-color .2s ease,color .2s ease,background .2s ease}
+.ac-whois-action:hover,.ac-whois-action:focus-visible{border-color:#22d3ee;color:#fff;background:rgba(8,145,178,.12);outline:2px solid rgba(34,211,238,.2);outline-offset:2px}
+.ac-whois-action.is-primary{border-color:rgba(34,211,238,.5);color:#a5f3fc;background:rgba(8,145,178,.13)}
+.ac-whois-action:disabled{opacity:.5;cursor:wait}
+.ac-whois-status{display:inline-flex;border:1px solid rgba(100,116,139,.25);border-radius:999px;padding:.2rem .48rem;font-size:.56rem;font-weight:700;color:#94a3b8;white-space:nowrap}
+.ac-whois-status.is-good{color:#6ee7b7;border-color:rgba(16,185,129,.3);background:rgba(16,185,129,.08)}
+.ac-whois-status.is-warn{color:#fcd34d;border-color:rgba(245,158,11,.3)}
+.ac-whois-status.is-bad{color:#fca5a5;border-color:rgba(239,68,68,.3)}
+.ac-whois-status.is-running{color:#67e8f9;border-color:rgba(34,211,238,.3)}
+.ac-whois-module-content{margin-top:.8rem}
+.ac-whois-panel{padding:.75rem;background:rgba(2,6,23,.2)}
+.ac-whois-panel-head{margin-bottom:.7rem}
+.ac-whois-data-list{display:grid;gap:.5rem}
+.ac-whois-data-row{display:flex;flex-direction:column;gap:.18rem;border-bottom:1px solid rgba(71,85,105,.35);padding-bottom:.45rem;min-width:0}
+.ac-whois-data-row:last-child{border-bottom:0;padding-bottom:0}
+.ac-whois-data-value{font-size:.7rem;color:#e2e8f0;overflow-wrap:anywhere;line-height:1.5}
+.ac-whois-record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.ac-whois-record{min-width:0;border:1px solid rgba(71,85,105,.3);border-radius:.65rem;padding:.55rem;background:rgba(15,23,42,.5)}
+.ac-whois-record-head strong{font:700 .65rem ui-monospace,monospace;color:#67e8f9}
+.ac-whois-record-value{font: .64rem/1.5 ui-monospace,monospace;color:#cbd5e1;overflow-wrap:anywhere;margin-top:.35rem}
+.ac-whois-warning{font-size:.68rem;color:#fcd34d;line-height:1.5;overflow-wrap:anywhere}
+.ac-whois-findings-counts{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
+.ac-whois-count{font-size:.62rem;color:#cbd5e1;border:1px solid rgba(100,116,139,.3);border-radius:999px;padding:.25rem .5rem}
+.ac-whois-finding{border:1px solid rgba(100,116,139,.22);border-left:3px solid #64748b;border-radius:.55rem;padding:.6rem;margin-top:.5rem}
+.ac-whois-finding.is-warning{border-left-color:#f59e0b}
+.ac-whois-finding.is-info{border-left-color:#38bdf8}
+.ac-whois-finding strong{font-size:.7rem;color:#e2e8f0}
+.ac-whois-finding-action{font-size:.66rem;line-height:1.5;color:#cbd5e1;margin-top:.35rem}
+.ac-whois-note{margin-top:.65rem}
+.ac-whois-export-bar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;border:1px solid rgba(99,102,241,.2);border-radius:.8rem;padding:.8rem;margin-top:.85rem;background:rgba(15,23,42,.45)}
+.ac-whois-limitations{font-size:.62rem;line-height:1.6;color:#64748b;margin-top:.7rem}
+.ac-whois-loading,.ac-whois-error{padding:1rem;border-radius:.8rem;font-size:.75rem;line-height:1.5}
+.ac-whois-loading{border:1px solid rgba(34,211,238,.2);background:rgba(6,182,212,.06);color:#a5f3fc}
+.ac-whois-error{border:1px solid rgba(245,158,11,.25);background:rgba(245,158,11,.06);color:#fcd34d}
+@media(max-width:767px){.ac-whois-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ac-whois-modules{grid-template-columns:1fr}}
+@media(max-width:420px){.ac-whois-record-grid{grid-template-columns:1fr}.ac-whois-export-bar{align-items:stretch}.ac-whois-export-bar .ac-whois-action{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){.ac-whois-action{transition:none}}
+
+/* Domain analysis controls */
+.ac-domain-settings{margin-top:.85rem;padding:1rem;border:1px solid rgba(34,211,238,.2);border-radius:1rem;background:linear-gradient(135deg,rgba(8,47,73,.28),rgba(15,23,42,.72))}
+.ac-domain-settings[hidden]{display:none}
+.ac-domain-settings-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:.8rem}
+.ac-domain-eyebrow{font:700 .58rem/1.4 ui-monospace,monospace;letter-spacing:.16em;color:#67e8f9}
+.ac-domain-settings-head h3{font-size:.82rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#f8fafc;margin-top:.15rem}
+.ac-domain-default{font:700 .55rem ui-monospace,monospace;letter-spacing:.08em;color:#6ee7b7;border:1px solid rgba(16,185,129,.28);border-radius:999px;padding:.28rem .55rem;background:rgba(16,185,129,.07)}
+.ac-domain-mode{display:flex;align-items:flex-start;gap:.65rem;padding:.75rem;border:1px solid rgba(34,211,238,.22);border-radius:.7rem;background:rgba(8,145,178,.07);cursor:pointer}
+.ac-domain-mode input,.ac-domain-module-options input{accent-color:#22d3ee;margin-top:.15rem;flex:0 0 auto}
+.ac-domain-mode strong{display:block;font-size:.73rem;color:#e2e8f0}
+.ac-domain-mode small{display:block;margin-top:.2rem;font-size:.64rem;line-height:1.5;color:#94a3b8}
+.ac-domain-module-heading{margin:.85rem 0 .5rem;font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8}
+.ac-domain-module-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+.ac-domain-module-options label{display:flex;align-items:flex-start;gap:.45rem;min-width:0;padding:.55rem;border:1px solid rgba(100,116,139,.2);border-radius:.55rem;background:rgba(2,6,23,.28);font-size:.62rem;line-height:1.4;color:#cbd5e1;cursor:pointer}
+.ac-domain-module-options label:has(input:not(:checked)){color:#64748b}
+.ac-domain-settings-note{margin-top:.65rem;font-size:.59rem;line-height:1.5;color:#64748b}
+@media(max-width:767px){.ac-domain-module-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.ac-domain-module-options{grid-template-columns:1fr}}

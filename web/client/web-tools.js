@@ -1,7 +1,7 @@
 /**
  * Author: Mohammad Aminul Islam
  * File: web-tools.js
- * Purpose: Eight local, evidence-based Web Engineering analyzers and result-aware prompt builder.
+ * Purpose: Nine Web Engineering tools, including domain intelligence and eight evidence-based analyzers and result-aware prompt builder.
  * Hosting: Static HTML/CSS/JavaScript; no paid APIs or server dependency.
  */
 (() => {
@@ -13,6 +13,7 @@
   let lastReport = null;
 
   const tools = {
+    'whois-dns': { title: 'WHOIS & DNS Analyzer', kicker: 'DOMAIN INTELLIGENCE', description: 'Inspect public domain registration data through RDAP and query common DNS record types through a public DNS-over-HTTPS resolver. Results depend on registry and resolver availability.', label: 'Domain name', placeholder: 'example.com', accept: '', mode: 'domain' },
     website: { title: 'Website Analyzer', kicker: 'WEBSITE INTELLIGENCE', description: 'Inspect supplied HTML for document structure, technical metadata, links, images, scripts, duplicate IDs and embedded structured data.', label: 'Optional pasted HTML source', placeholder: 'Use this fallback if direct URL access is blocked…', accept: '.html,.htm,text/html', mode: 'html' },
     performance: { title: 'Performance Analyzer', kicker: 'RUNTIME EFFICIENCY', description: 'Review source-level performance indicators including image dimensions and loading hints, script execution attributes, stylesheet footprint and resource hints.', label: 'Optional pasted HTML source', placeholder: 'Use this fallback if direct URL access is blocked…', accept: '.html,.htm,text/html', mode: 'html' },
     seo: { title: 'SEO Analyzer', kicker: 'SEARCH VISIBILITY', description: 'Review on-page search signals: title, description, canonical URL, index directives, language, heading structure and link references.', label: 'Optional pasted HTML source', placeholder: 'Use this fallback if direct URL access is blocked…', accept: '.html,.htm,text/html', mode: 'html' },
@@ -357,25 +358,44 @@
     $('web-tool-source-label').textContent = cfg.label;
     $('web-tool-source').placeholder = cfg.placeholder;
     $('web-tool-file').accept = cfg.accept;
+    const domainMode = cfg.mode === 'domain';
+    const urlInput = $('web-tool-url');
+    const urlLabel = document.querySelector('label[for="web-tool-url"]');
+    const urlButton = $('web-tool-url-analyze');
+    const inputNote = $('web-tool-input-note');
+    if (urlLabel) urlLabel.textContent = domainMode ? 'Domain name' : 'Website or resource URL';
+    if (urlInput) {
+      urlInput.type = domainMode ? 'text' : 'url';
+      urlInput.inputMode = domainMode ? 'url' : 'url';
+      urlInput.autocomplete = domainMode ? 'off' : 'url';
+      urlInput.placeholder = domainMode ? 'example.com' : (cfg.mode === 'xml' ? 'https://example.com/sitemap.xml or https://example.com' : cfg.mode === 'text' ? 'https://example.com/robots.txt or https://example.com' : 'https://example.com/page');
+    }
+    if (urlButton) urlButton.innerHTML = domainMode ? '<i class="fa-solid fa-magnifying-glass mr-1.5"></i>Analyze Domain' : '<i class="fa-solid fa-globe mr-1.5"></i>Analyze URL';
+    if (inputNote) inputNote.textContent = domainMode
+      ? 'Uses public RDAP registration data and Cloudflare DNS-over-HTTPS. No account or API key is required. Public data may be redacted or unavailable.'
+      : 'Enter a public URL. The browser requests it directly; the target server must permit cross-origin access (CORS). No proxy or paid API is used.';
     const fallback = $('web-tool-source-fallback');
+    const aiPanel = $('web-tool-ai');
+    if (aiPanel) aiPanel.hidden = domainMode;
+    const domainSettings = $('ac-domain-settings');
+    if (domainSettings) domainSettings.hidden = !domainMode;
     const urlError = $('web-tool-url-error');
     if (urlError) {
       urlError.textContent = '';
       urlError.classList.add('hidden');
     }
     if (fallback) {
-      // Keep the source-input section visible and expanded for every tool.
-      fallback.classList.remove('hidden');
-      fallback.open = true;
+      // Domain lookups do not accept pasted HTML; keep the shared source workflow hidden.
+      fallback.classList.toggle('hidden', domainMode);
+      fallback.open = !domainMode;
     }
-    $('web-tool-file-name').textContent = cfg.accept.replaceAll(',', ' · ') + ' · 5 MB max';
-    $('web-tool-url').placeholder = cfg.mode === 'xml' ? 'https://example.com/sitemap.xml or https://example.com' :
-      cfg.mode === 'text' ? 'https://example.com/robots.txt or https://example.com' : 'https://example.com/page';
+    $('web-tool-file-name').textContent = cfg.accept ? cfg.accept.replaceAll(',', ' · ') + ' · 5 MB max' : 'Not used for domain lookups';
     document.body.classList.add('web-tool-route-active');
     document.querySelectorAll('[data-web-tool]').forEach(card => card.classList.remove('is-selected'));
   }
 
   const toolRouteSlugs = {
+    'whois-dns': 'whois-dns-analyzer',
     website: 'website-analyzer',
     performance: 'performance-analyzer',
     seo: 'seo-analyzer',
@@ -401,17 +421,22 @@
     document.body.classList.remove('web-tool-route-active');
   };
 
-  function activateWebPageForToolRoute() {
+  function activateWebPageForToolRoute(toolId) {
+    const isMarketingTool = toolId === 'seo';
+    const workspace = $('web-tool-workspace');
+    const destination = $(isMarketingTool ? 'page-marketing' : 'page-web');
+    if (workspace && destination) destination.appendChild(workspace);
+
     document.querySelectorAll('.page-section').forEach(section => {
-      section.classList.toggle('active', section.id === 'page-web');
+      section.classList.toggle('active', section.id === (isMarketingTool ? 'page-marketing' : 'page-web'));
     });
 
     document.querySelectorAll('.nav-item').forEach(item => {
-      item.classList.toggle('active', item.dataset.route === 'web');
+      item.classList.toggle('active', item.dataset.route === (isMarketingTool ? 'marketing' : 'web'));
     });
 
     const headerAsset = $('header-active-asset');
-    if (headerAsset) headerAsset.textContent = 'web/client/';
+    if (headerAsset) headerAsset.textContent = isMarketingTool ? 'marketing/client/' : 'web/client/';
   }
 
   function syncToolRoute() {
@@ -426,7 +451,7 @@
       if (legacyMatch) {
         history.replaceState(null, '', window.location.pathname + window.location.search + `#web/${toolRouteSlugs[toolId] || toolId}`);
       }
-      activateWebPageForToolRoute();
+      activateWebPageForToolRoute(toolId);
       showToolPage(toolId, activeTool !== toolId);
     } else {
       $('web-tool-workspace').hidden = true;
@@ -472,6 +497,13 @@
   };
 
   window.runWebToolUrlAnalysis = async function () {
+    if (activeTool === 'whois-dns') {
+      if (!window.AutoCyberWhoisDnsAnalyzer) {
+        $('web-tool-url-results').textContent = 'WHOIS & DNS Analyzer module did not load. Refresh the page and try again.';
+        return;
+      }
+      return window.AutoCyberWhoisDnsAnalyzer.run($('web-tool-url'), $('web-tool-url-analyze'), $('web-tool-url-results'));
+    }
     const input = $('web-tool-url');
     const button = $('web-tool-url-analyze');
     const raw = input.value.trim();

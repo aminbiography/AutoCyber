@@ -28,6 +28,7 @@
   <link href="main/client/ai.css" rel="stylesheet" />
   <link href="web/client/web.css" rel="stylesheet" />
   <link href="web/client/web-tools.css" rel="stylesheet" />
+  <link href="web/client/whois-dns-analyzer/whois-dns-analyzer.css" rel="stylesheet" />
   <link href="web/client/website-analyzer/website-analyzer-engine.css" rel="stylesheet" />
   <link href="web/client/performance-analyzer/performance-analyzer.css" rel="stylesheet" />
   <link href="web/client/seo-analyzer/seo-analyzer.css" rel="stylesheet" />
@@ -336,11 +337,11 @@
 
         <!-- PAGE 2: WEB ENGINEERING (web/client/) -->
         <section class="page-section space-y-8" id="page-web">
-          <div class="cyber-panel rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+          <div class="cyber-panel rounded-3xl p-5 sm:p-6 relative overflow-hidden">
             <div class="absolute -top-24 -right-24 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none">
             </div>
-            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div class="lg:col-span-8 space-y-5">
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+              <div class="lg:col-span-8 space-y-3">
                 <div
                   class="inline-flex items-center gap-2 rounded-full bg-cyan-500/10 border border-cyan-400/30 px-3.5 py-1.5 text-xs font-mono text-cyan-300">
                   <i class="fa-solid fa-globe"></i><span>WEB-ASSETS / WEB ENGINEERING</span>
@@ -351,34 +352,30 @@
                   a unified workspace for website intelligence, performance, accessibility, and edge deployment.</p>
                 <!-- Hero action buttons removed; tool access is provided by the workspace cards below. -->
               </div>
-              <div class="lg:col-span-4 cyber-panel rounded-2xl p-5">
-                <div class="flex items-center justify-between text-xs font-mono text-slate-400"><span>WEB
-                    RUNTIME</span><span class="web-runtime-ready text-emerald-400"><i class="web-runtime-ready-dot"
-                      aria-hidden="true"></i> READY</span></div>
-                <div class="mt-5 flex items-end gap-2"><span
-                    class="text-4xl font-extrabold text-cyan-300 font-mono">42</span><span
-                    class="text-xs text-slate-400 mb-1.5">edge locations configured</span></div>
-                <div class="web-runtime-progress-track h-2 rounded-full bg-slate-800 overflow-hidden mt-4"
-                  role="progressbar" aria-label="Edge network configuration indicator" aria-valuemin="0"
-                  aria-valuemax="100" aria-valuenow="92">
-                  <div class="web-runtime-progress-fill web-runtime-progress-full h-full w-[92%] rounded-full"></div>
+              <div class="lg:col-span-4 cyber-panel rounded-2xl p-4 flex flex-col web-hero-tool-shortcut" aria-label="Website Analyzer shortcut">
+                <div class="flex items-center justify-end text-xs font-mono text-slate-400">
+                  <span class="web-runtime-ready text-emerald-400" aria-label="Live test status: READY"><i class="web-runtime-ready-dot"
+                    aria-hidden="true"></i> READY</span>
                 </div>
-                <div class="flex justify-between mt-2 text-[10px] font-mono text-slate-500"><span>EDGE
-                    NETWORK</span><span>CONFIGURED</span></div>
+                <div class="mt-3">
+                  <div class="text-[10px] font-mono tracking-wider text-cyan-400">WEBSITE INTELLIGENCE</div>
+                  <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">Website Analyzer</h2>
+                  <p class="text-xs text-slate-400 mt-1">Document structure · Technical signals · Resource inventory</p>
+                </div>
+                <button type="button" class="web-tool-card-action mt-auto self-start" onclick="selectWebTool('website')" aria-label="Open Website Analyzer"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Open analyzer</button>
               </div>
             </div>
           </div>
           
           <section aria-label="Website Intelligence tools" class="relative">
             <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-4" id="web-tool-grid" aria-label="Eight Web Engineering analysis tools">
-              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="website" onclick="selectWebTool('website')"><span class="text-[10px] font-mono tracking-wider text-cyan-400">WEBSITE INTELLIGENCE</span><span class="block text-xl sm:text-2xl font-bold text-white mt-2">Website Analyzer</span><span class="block text-xs text-slate-400 mt-2">Document structure · Technical signals · Resource inventory</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="whois-dns" onclick="selectWebTool('whois-dns')"><span class="text-[10px] font-mono tracking-wider text-violet-300">DOMAIN INTELLIGENCE</span><span class="block text-xl sm:text-2xl font-bold text-violet-200 mt-2">WHOIS &amp; DNS Analyzer</span><span class="block text-xs text-slate-400 mt-2">Registration data · DNS records · Nameservers · IP resolution</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="accessibility" onclick="selectWebTool('accessibility')"><span class="text-[10px] font-mono tracking-wider text-emerald-300">INCLUSIVE EXPERIENCE</span><span class="block text-xl sm:text-2xl font-bold text-emerald-300 mt-2">Accessibility Checker</span><span class="block text-xs text-slate-400 mt-2">Image alternatives · Labels · Landmarks · Names</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open checker</span></button>
               <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="performance" onclick="selectWebTool('performance')"><span class="text-[10px] font-mono tracking-wider text-cyan-400">RUNTIME EFFICIENCY</span><span class="block text-xl sm:text-2xl font-bold text-white mt-2">Performance Analyzer</span><span class="block text-xs text-slate-400 mt-2">Asset footprint · Render-blocking signals · Image hints</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
-              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="seo" onclick="selectWebTool('seo')"><span class="text-[10px] font-mono tracking-wider text-cyan-400">SEARCH VISIBILITY</span><span class="block text-xl sm:text-2xl font-bold text-cyan-300 mt-2">SEO Analyzer</span><span class="block text-xs text-slate-400 mt-2">Indexing signals · Canonical · Headings · Links</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
-              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="meta" onclick="selectWebTool('meta')"><span class="text-[10px] font-mono tracking-wider text-cyan-400">PAGE METADATA</span><span class="block text-xl sm:text-2xl font-bold text-white mt-2">Meta Tag Analyzer</span><span class="block text-xs text-slate-400 mt-2">Title · Description · Open Graph · Twitter Cards</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
-              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="schema" onclick="selectWebTool('schema')"><span class="text-[10px] font-mono tracking-wider text-indigo-300">STRUCTURED DATA</span><span class="block text-xl sm:text-2xl font-bold text-indigo-300 mt-2">Schema Markup Validator</span><span class="block text-xs text-slate-400 mt-2">JSON-LD parsing · Context · Type and graph review</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open validator</span></button>
               <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="sitemap" onclick="selectWebTool('sitemap')"><span class="text-[10px] font-mono tracking-wider text-fuchsia-300">CRAWL DISCOVERY</span><span class="block text-xl sm:text-2xl font-bold text-fuchsia-300 mt-2">Sitemap Analyzer</span><span class="block text-xs text-slate-400 mt-2">XML structure · URL entries · Sitemap indexes</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
               <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="robots" onclick="selectWebTool('robots')"><span class="text-[10px] font-mono tracking-wider text-fuchsia-300">CRAWL DIRECTIVES</span><span class="block text-xl sm:text-2xl font-bold text-white mt-2">Robots.txt Analyzer</span><span class="block text-xs text-slate-400 mt-2">User-agent groups · Allow / Disallow · Sitemap hints</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
-              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="accessibility" onclick="selectWebTool('accessibility')"><span class="text-[10px] font-mono tracking-wider text-emerald-300">INCLUSIVE EXPERIENCE</span><span class="block text-xl sm:text-2xl font-bold text-emerald-300 mt-2">Accessibility Checker</span><span class="block text-xs text-slate-400 mt-2">Image alternatives · Labels · Landmarks · Names</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open checker</span></button>
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="schema" onclick="selectWebTool('schema')"><span class="text-[10px] font-mono tracking-wider text-indigo-300">STRUCTURED DATA</span><span class="block text-xl sm:text-2xl font-bold text-indigo-300 mt-2">Schema Markup Validator</span><span class="block text-xs text-slate-400 mt-2">JSON-LD parsing · Context · Type and graph review</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open validator</span></button>
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="meta" onclick="selectWebTool('meta')"><span class="text-[10px] font-mono tracking-wider text-cyan-400">PAGE METADATA</span><span class="block text-xl sm:text-2xl font-bold text-white mt-2">Meta Tag Analyzer</span><span class="block text-xs text-slate-400 mt-2">Title · Description · Open Graph · Twitter Cards</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
             </div>
             <section id="web-tool-workspace" class="web-tool-workspace relative z-10 mt-6 rounded-2xl border border-indigo-500/20 bg-slate-950/75 p-4 sm:p-6" aria-labelledby="web-tool-workspace-title" hidden>
               <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5"><div><div class="text-[10px] font-mono uppercase tracking-[0.2em] text-cyan-400" id="web-tool-kicker">WEB ENGINEERING TOOL</div><h3 id="web-tool-workspace-title" class="text-xl sm:text-2xl font-bold text-white mt-1">Website Analyzer</h3><p id="web-tool-description" class="text-sm text-slate-400 mt-2 max-w-3xl"></p></div><button type="button" class="web-tool-close ac-gradient-stroke-white-hover" onclick="closeWebToolWorkspace()" aria-label="Back To Web"><i class="fa-solid fa-arrow-left"></i><span class="hidden sm:inline">Back To Web</span></button></div>
@@ -391,6 +388,20 @@
                 </div>
                 <p class="text-[10px] text-slate-500 mt-2" id="web-tool-input-note">Enter a public URL. The browser requests it directly; the target server must permit cross-origin access (CORS). No proxy or paid API is used.</p>
                 <div id="web-tool-url-error" class="hidden mt-3 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 text-xs leading-relaxed text-amber-200" role="status" aria-live="polite"></div>
+                <section id="ac-domain-settings" class="ac-domain-settings" hidden aria-labelledby="ac-domain-settings-title">
+                  <div class="ac-domain-settings-head"><div><p class="ac-domain-eyebrow">DOMAIN INTELLIGENCE</p><h3 id="ac-domain-settings-title">Domain Analysis Settings</h3></div><span class="ac-domain-default">DEFAULT · ENABLED</span></div>
+                  <label class="ac-domain-mode"><input id="ac-domain-comprehensive" type="checkbox" checked /><span><strong>Comprehensive Analysis</strong><small>Automatically execute all six analysis modules when Analyze Domain is clicked.</small></span></label>
+                  <div class="ac-domain-module-heading">Analysis modules</div>
+                  <div class="ac-domain-module-options">
+                    <label><input type="checkbox" data-domain-module="registration" checked />Registration Intelligence</label>
+                    <label><input type="checkbox" data-domain-module="dns" checked />DNS Configuration</label>
+                    <label><input type="checkbox" data-domain-module="lifecycle" checked />Domain Lifecycle</label>
+                    <label><input type="checkbox" data-domain-module="email" checked />Email Security</label>
+                    <label><input type="checkbox" data-domain-module="infrastructure" checked />Infrastructure Mapping</label>
+                    <label><input type="checkbox" data-domain-module="findings" checked />Findings &amp; Recommendations</label>
+                  </div>
+                  <p class="ac-domain-settings-note">Turn off Comprehensive Analysis to select the modules to run. DNS-dependent modules automatically request the DNS data they need.</p>
+                </section>
                 <div id="web-tool-url-results" class="web-tool-results space-y-4 mt-4" aria-live="polite"><div class="rounded-xl border border-indigo-500/15 bg-slate-900/50 p-4 text-sm text-slate-400">URL analysis results will appear here after you analyze a URL.</div></div>
                 <details id="web-tool-source-fallback" class="web-tool-source-fallback mt-4" open>
                   <summary>Alternative input · Paste source or load a local file</summary>
@@ -418,12 +429,90 @@
         </section>
         <!-- PAGE 3: CLOUD (cloud/client/) -->
         <section class="page-section space-y-8" id="page-cloud">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Multi-Region Cloud Orchestrator</h1>
+          <div class="cyber-panel rounded-3xl p-5 sm:p-6 relative overflow-hidden section-workspace-hero">
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+              <div class="lg:col-span-8 space-y-3">
+                <div class="inline-flex items-center gap-2 rounded-full bg-cyan-500/10 border border-cyan-400/30 px-3.5 py-1.5 text-xs font-mono text-cyan-300">
+                  <i class="fa-solid fa-cloud"></i><span>CLOUD-ASSETS / INFRASTRUCTURE ENGINEERING</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">Cloud Infrastructure <span class="brand-gradient-text">Workspace</span></h1>
+                <p class="text-slate-300 leading-relaxed max-w-2xl">Design, simulate, and validate cloud deployments with infrastructure planning, configuration controls, and deployment workflow tools.</p>
+              </div>
+              <div class="lg:col-span-4 cyber-panel rounded-2xl p-4 flex flex-col section-hero-tool-shortcut" aria-label="Cloud Deployment Simulator shortcut">
+                <div class="flex items-center justify-end text-xs font-mono text-slate-400">
+                  <span class="web-runtime-ready text-emerald-400" aria-label="Live test status: READY"><i class="web-runtime-ready-dot" aria-hidden="true"></i> READY</span>
+                </div>
+                <div class="mt-3">
+                  <div class="text-[10px] font-mono tracking-wider text-cyan-400">DEPLOYMENT SIMULATION</div>
+                  <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">Cloud Deployment Simulator</h2>
+                  <p class="text-xs text-slate-400 mt-1">Blueprints · Configuration · Deployment validation</p>
+                </div>
+                <button type="button" class="web-tool-card-action mt-auto self-start" onclick="navigateTo('cloud-simulator')" aria-label="Open Cloud Deployment Simulator"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Open simulator</button>
+              </div>
             </div>
           </div>
           <!-- Deployment Preview Simulator promoted to the Cloud hero area. -->
+          
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" aria-label="Cloud infrastructure overview">
+            <button type="button" onclick="navigateTo('cloud-planning')" class="web-tool-card rounded-2xl p-5 text-left">
+              <span class="block text-[10px] font-mono tracking-wider text-cyan-400">INFRASTRUCTURE DESIGN</span>
+              <span class="block text-xl sm:text-2xl font-bold text-white mt-2">Infrastructure Planning Lab</span>
+              <span class="block text-xs text-slate-400 mt-2">Plan cloud resources, estimate costs, validate configurations, and generate templates.</span>
+              <span class="web-tool-card-action">
+                <i class="fa-solid fa-arrow-right"></i> Start Local Planning
+              </span>
+            </button>
+
+            <div class="web-tool-card rounded-2xl p-5 text-left">
+              <span class="block text-[10px] font-mono tracking-wider text-indigo-300">STORAGE CAPACITY</span>
+              <span class="block text-xl sm:text-2xl font-bold text-white mt-2">NVMe Mesh Storage</span>
+              <span class="block text-xs text-slate-400 mt-2">18.4 TB capacity · 3x cross-region replication.</span>
+              <div class="w-full bg-slate-900 h-2 rounded-full mt-auto overflow-hidden">
+                <div class="bg-gradient-to-r from-indigo-500 to-fuchsia-500 h-full rounded-full" style="width: 64%"></div>
+              </div>
+            </div>
+
+            <div class="web-tool-card rounded-2xl p-5 text-left">
+              <span class="block text-[10px] font-mono tracking-wider text-fuchsia-300">NETWORK PERFORMANCE</span>
+              <span class="block text-xl sm:text-2xl font-bold text-white mt-2">Global Throughput</span>
+              <span class="block text-xs text-slate-400 mt-2">48.6 Gbps capacity · +12.4% efficiency vs. baseline.</span>
+              <span class="web-tool-card-action"><i class="fa-solid fa-arrow-trend-up"></i> Throughput efficiency</span>
+            </div>
+
+            <div class="web-tool-card rounded-2xl p-5 text-left">
+              <span class="block text-[10px] font-mono tracking-wider text-emerald-300">AUTONOMOUS RECOVERY</span>
+              <span class="block text-xl sm:text-2xl font-bold text-white mt-2">Autonomous Failover</span>
+              <span class="block text-xs text-slate-400 mt-2">Self-healing pod recovery under 400 ms.</span>
+              <div class="mt-auto pt-4 flex items-center justify-between gap-3">
+                <span class="text-sm font-bold text-emerald-400" id="autoscale-status-text">ENABLED</span>
+                <button aria-label="Toggle Auto-Scaling"
+                  class="w-12 h-6 rounded-full bg-cyan-500/30 border border-cyan-400 p-0.5 transition relative"
+                  id="autoscale-toggle" onclick="toggleAutoScale()">
+                  <span class="block w-4 h-4 rounded-full bg-cyan-400 translate-x-6 transition-transform"
+                    id="autoscale-knob"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Cloud workspace tool cards -->
+            <!-- Interactive Stack Provisioning Simulator (web/client/web.js) -->
+          
+        </section>
+        <!-- Dedicated Cloud Deployment Simulator page -->
+        <section class="page-section space-y-6" id="page-cloud-simulator">
+          <div class="cyber-panel rounded-3xl p-5 sm:p-6 relative overflow-hidden section-workspace-hero">
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div>
+                <div class="inline-flex items-center gap-2 rounded-full bg-cyan-500/10 border border-cyan-400/30 px-3.5 py-1.5 text-xs font-mono text-cyan-300"><i class="fa-solid fa-cloud"></i><span>CLOUD-ASSETS / DEPLOYMENT SIMULATION</span></div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight mt-3">Cloud Deployment <span class="brand-gradient-text">Simulator</span></h1>
+                <p class="text-slate-300 leading-relaxed max-w-3xl mt-2">Select deployment blueprints, simulate infrastructure rollout workflows, validate configurations, and review deployment results before provisioning.</p>
+              </div>
+              <button type="button" onclick="navigateTo('cloud')" class="web-tool-secondary ac-gradient-stroke-white-hover self-start sm:self-center"><i class="fa-solid fa-arrow-left"></i> Back to Cloud</button>
+            </div>
+          </div>
           <div class="cyber-panel rounded-3xl p-4 sm:p-5" id="instant-stack-provisioning">
             <div
               class="flex flex-col items-start gap-3 pb-4 border-b border-indigo-500/20">
@@ -575,52 +664,8 @@
               </div>
             </div>
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" aria-label="Cloud infrastructure overview">
-            <button type="button" onclick="navigateTo('cloud-planning')" class="web-tool-card rounded-2xl p-5 text-left">
-              <span class="block text-[10px] font-mono tracking-wider text-cyan-400">INFRASTRUCTURE DESIGN</span>
-              <span class="block text-xl sm:text-2xl font-bold text-white mt-2">Infrastructure Planning Lab</span>
-              <span class="block text-xs text-slate-400 mt-2">Plan cloud resources, estimate costs, validate configurations, and generate templates.</span>
-              <span class="web-tool-card-action">
-                <i class="fa-solid fa-arrow-right"></i> Start Local Planning
-              </span>
-            </button>
-
-            <div class="web-tool-card rounded-2xl p-5 text-left">
-              <span class="block text-[10px] font-mono tracking-wider text-indigo-300">STORAGE CAPACITY</span>
-              <span class="block text-xl sm:text-2xl font-bold text-white mt-2">NVMe Mesh Storage</span>
-              <span class="block text-xs text-slate-400 mt-2">18.4 TB capacity · 3x cross-region replication.</span>
-              <div class="w-full bg-slate-900 h-2 rounded-full mt-auto overflow-hidden">
-                <div class="bg-gradient-to-r from-indigo-500 to-fuchsia-500 h-full rounded-full" style="width: 64%"></div>
-              </div>
-            </div>
-
-            <div class="web-tool-card rounded-2xl p-5 text-left">
-              <span class="block text-[10px] font-mono tracking-wider text-fuchsia-300">NETWORK PERFORMANCE</span>
-              <span class="block text-xl sm:text-2xl font-bold text-white mt-2">Global Throughput</span>
-              <span class="block text-xs text-slate-400 mt-2">48.6 Gbps capacity · +12.4% efficiency vs. baseline.</span>
-              <span class="web-tool-card-action"><i class="fa-solid fa-arrow-trend-up"></i> Throughput efficiency</span>
-            </div>
-
-            <div class="web-tool-card rounded-2xl p-5 text-left">
-              <span class="block text-[10px] font-mono tracking-wider text-emerald-300">AUTONOMOUS RECOVERY</span>
-              <span class="block text-xl sm:text-2xl font-bold text-white mt-2">Autonomous Failover</span>
-              <span class="block text-xs text-slate-400 mt-2">Self-healing pod recovery under 400 ms.</span>
-              <div class="mt-auto pt-4 flex items-center justify-between gap-3">
-                <span class="text-sm font-bold text-emerald-400" id="autoscale-status-text">ENABLED</span>
-                <button aria-label="Toggle Auto-Scaling"
-                  class="w-12 h-6 rounded-full bg-cyan-500/30 border border-cyan-400 p-0.5 transition relative"
-                  id="autoscale-toggle" onclick="toggleAutoScale()">
-                  <span class="block w-4 h-4 rounded-full bg-cyan-400 translate-x-6 transition-transform"
-                    id="autoscale-knob"></span>
-                </button>
-              </div>
-            </div>
-          </div>
-          <!-- Cloud workspace tool cards -->
-            <!-- Interactive Stack Provisioning Simulator (web/client/web.js) -->
-          
         </section>
+
         </section>
 
         <!-- Dedicated local infrastructure planning workspace -->
@@ -710,16 +755,111 @@
 
         <!-- PAGE 4: SECURITY (security/client/) -->
         <section class="page-section space-y-8" id="page-security">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Zero-Trust Autonomous SOC</h1>
-              <p class="text-xs text-slate-400 mt-1">Security posture, autonomous protection, and mitigated activity.</p>
+          <div class="cyber-panel rounded-3xl p-5 sm:p-6 relative overflow-hidden section-workspace-hero">
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-fuchsia-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+              <div class="lg:col-span-8 space-y-3">
+                <div class="inline-flex items-center gap-2 rounded-full bg-fuchsia-500/10 border border-fuchsia-400/30 px-3.5 py-1.5 text-xs font-mono text-fuchsia-300">
+                  <i class="fa-solid fa-shield-halved"></i><span>SECURITY-ASSETS / CYBER DEFENSE</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">Security Operations <span class="brand-gradient-text">Workspace</span></h1>
+                <p class="text-slate-300 leading-relaxed max-w-2xl">Monitor security posture, review autonomous defense capabilities, and inspect simulated threat activity across the security operations workspace.</p>
+                <span class="security-demo-badge self-start"><i class="fa-solid fa-flask mr-1.5"></i>SIMULATION MODE · DEMONSTRATION DATA</span>
+              </div>
+              <div class="lg:col-span-4 cyber-panel rounded-2xl p-4 flex flex-col section-hero-tool-shortcut" aria-label="Autonomous Defense Modules shortcut">
+                <div class="flex items-center justify-end text-xs font-mono text-slate-400"><span class="web-runtime-ready text-emerald-400" aria-label="Live test status: READY"><i class="web-runtime-ready-dot" aria-hidden="true"></i> READY</span></div>
+                <div class="mt-3">
+                  <div class="text-[10px] font-mono tracking-wider text-fuchsia-300">AUTONOMOUS PROTECTION</div>
+                  <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">Autonomous Defense Modules</h2>
+                  <p class="text-xs text-slate-400 mt-1">Threat controls · Protection status · Response activity</p>
+                </div>
+                <button type="button" class="web-tool-card-action mt-auto self-start" onclick="navigateTo('security-modules')" aria-label="Open Autonomous Defense Modules"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Open modules</button>
+              </div>
             </div>
-            <span class="security-demo-badge self-start sm:self-auto">
-              <i class="fa-solid fa-flask mr-1.5"></i>SIMULATION MODE · DEMONSTRATION DATA
-            </span>
           </div>
 
+          <section aria-label="Security intelligence tools" class="relative">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" onclick="navigateTo('security-whois-dns')">
+                <span class="text-[10px] font-mono tracking-wider text-violet-300">DOMAIN INTELLIGENCE</span>
+                <span class="block text-xl sm:text-2xl font-bold text-violet-200 mt-2">WHOIS &amp; DNS Intelligence</span>
+                <span class="block text-xs text-slate-400 mt-2">DNS records · RDAP registration · Nameservers · Infrastructure signals</span>
+                <span class="web-tool-card-action"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Open tool</span>
+              </button>
+            </div>
+          </section>
+        </section>
+
+
+        <!-- PAGE: SECURITY WHOIS & DNS INTELLIGENCE -->
+        <section class="page-section space-y-6" id="page-security-whois-dns">
+          <header class="cyber-panel rounded-3xl p-5 sm:p-6 relative overflow-hidden section-workspace-hero">
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div>
+                <p class="text-[10px] font-mono tracking-wider text-violet-300">SECURITY-ASSETS / DOMAIN INTELLIGENCE</p>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mt-2">WHOIS &amp; DNS Intelligence</h1>
+                <p class="text-sm text-slate-300 mt-2 max-w-3xl">Collect public DNS records and domain registration data to support domain and infrastructure investigations.</p>
+                <p class="text-[11px] text-emerald-300 font-mono mt-3">FREE BROWSER-BASED TOOL · NO ACCOUNT REQUIRED</p>
+              </div>
+              <button type="button" onclick="navigateTo('security')" class="web-tool-secondary ac-gradient-stroke-white-hover self-start sm:self-center" aria-label="Back to Security"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Security</button>
+            </div>
+          </header>
+
+          <section class="cyber-panel rounded-3xl p-5 sm:p-6 space-y-5" id="whois-dns-workspace">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div><h2 class="text-lg font-bold text-white">Export security report</h2><p class="text-xs text-slate-400 mt-1">Download the current tool results for documentation and review.</p></div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="web-tool-secondary ac-gradient-stroke-white-hover" onclick="exportWhoisDns('pdf')">Download PDF</button>
+                <button type="button" class="web-tool-secondary ac-gradient-stroke-white-hover" onclick="exportWhoisDns('json')">Export JSON</button>
+                <button type="button" class="web-tool-secondary ac-gradient-stroke-white-hover" onclick="exportWhoisDns('csv')">Export CSV</button>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500">Exports include the selected tool's current results. Sensitive source text is summarized where appropriate.</p>
+            <div class="rounded-2xl border border-violet-500/20 bg-slate-950/65 p-4 space-y-3">
+              <label for="whois-dns-domain" class="block text-xs font-semibold text-slate-200">Domain or hostname</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="whois-dns-domain" type="text" inputmode="url" autocomplete="off" spellcheck="false" class="web-tool-url min-w-0 flex-1 rounded-xl border border-indigo-500/25 bg-[#050811] px-3 py-3 text-sm text-slate-100" placeholder="example.com" />
+                <button type="button" class="web-tool-card-action justify-center" onclick="runWhoisDnsCollection()"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i> Run Collection</button>
+                <button type="button" class="web-tool-secondary ac-gradient-stroke-white-hover" onclick="clearWhoisDns()">Clear</button>
+                <button type="button" class="web-tool-secondary ac-gradient-stroke-white-hover" onclick="copyWhoisDns()">Copy JSON</button>
+                <button type="button" class="web-tool-secondary ac-gradient-stroke-white-hover" onclick="exportWhoisDns('json')">Download JSON</button>
+              </div>
+              <p id="whois-dns-status" class="text-xs font-mono text-slate-400" role="status">Idle.</p>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-white mb-3">Quick summary</h3>
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="whois-dns-summary">
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-indigo-500/20"><div class="text-[10px] text-slate-400">Normalized</div><div class="text-sm text-white mt-1">—</div></div>
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-indigo-500/20"><div class="text-[10px] text-slate-400">Registrable</div><div class="text-sm text-white mt-1">—</div></div>
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-indigo-500/20"><div class="text-[10px] text-slate-400">RDAP server</div><div class="text-sm text-white mt-1">—</div></div>
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-indigo-500/20"><div class="text-[10px] text-slate-400">Nameservers</div><div class="text-sm text-white mt-1">—</div></div>
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-indigo-500/20"><div class="text-[10px] text-slate-400">A / AAAA</div><div class="text-sm text-white mt-1">—</div></div>
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-indigo-500/20"><div class="text-[10px] text-slate-400">MX</div><div class="text-sm text-white mt-1">—</div></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <article class="rounded-2xl border border-cyan-500/20 bg-slate-950/65 p-4"><h3 class="text-sm font-bold text-cyan-300">DNS Intelligence (DoH)</h3><p class="text-xs text-slate-400 mt-1">Records &amp; resolvers</p><p class="text-xs text-slate-300 mt-3">Uses Google DNS-over-HTTPS JSON API.</p><pre id="whois-dns-dns-output" class="text-xs text-slate-300 whitespace-pre-wrap break-words mt-3">No DNS results collected.</pre></article>
+              <article class="rounded-2xl border border-fuchsia-500/20 bg-slate-950/65 p-4"><h3 class="text-sm font-bold text-fuchsia-300">RDAP Registration Data</h3><p class="text-xs text-slate-400 mt-1">WHOIS-equivalent</p><p class="text-xs text-slate-300 mt-3">RDAP is the web-friendly successor to traditional WHOIS.</p><pre id="whois-dns-rdap-output" class="text-xs text-slate-300 whitespace-pre-wrap break-words mt-3">No registration results collected.</pre></article>
+            </div>
+            <article class="rounded-2xl border border-indigo-500/20 bg-slate-950/65 p-4"><h3 class="text-sm font-bold text-white">Unified Output</h3><p class="text-xs text-slate-400 mt-1">Collector JSON</p><p class="text-xs text-slate-300 mt-3">This is the JSON you can copy or download.</p><pre id="whois-dns-json-output" class="text-xs text-cyan-200 whitespace-pre-wrap break-words mt-3 max-h-96 overflow-auto">{}</pre></article>
+            <p class="text-[11px] text-slate-500">Notes: Some TLDs may return limited RDAP data; DNS answers depend on resolver behavior and caching.</p>
+          </section>
+        </section>
+
+
+        <!-- PAGE: SECURITY DEFENSE MODULES -->
+        <section class="page-section space-y-6" id="page-security-modules">
+          <div class="cyber-panel rounded-3xl p-5 sm:p-6 relative overflow-hidden section-workspace-hero">
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-fuchsia-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div class="space-y-2">
+                <div class="text-xs font-mono tracking-wider text-fuchsia-300">SECURITY-ASSETS / AUTONOMOUS PROTECTION</div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Autonomous Defense Modules</h1>
+                <p class="text-slate-300 leading-relaxed">Review threat posture, protection status, autonomous defense controls, and mitigated security activity.</p>
+              </div>
+              <button type="button" onclick="navigateTo('security')" class="web-tool-secondary ac-gradient-stroke-white-hover self-start sm:self-center" aria-label="Back to Security"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Security</button>
+            </div>
+          </div>
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 security-dashboard-grid">
             <!-- Card 1: Security posture overview -->
             <div class="cyber-panel rounded-3xl p-6 flex flex-col items-center justify-between text-center security-posture-card">
@@ -771,12 +911,50 @@
             </div>
           </div>
         </section>
+
         <!-- PAGE 5: MARKETING (marketing/client/) -->
         <section class="page-section space-y-8" id="page-marketing">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h1 class="marketing-hero-title text-xl sm:text-2xl font-extrabold text-white">Growth &amp; Attribution Command</h1>
-            <span class="inline-flex items-center self-start rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3 py-1.5 text-[10px] font-mono font-bold tracking-wider text-cyan-300">SIMULATION MODE · DEMONSTRATION DATA</span>
+          <div class="cyber-panel rounded-3xl p-5 sm:p-6 relative overflow-hidden section-workspace-hero">
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+              <div class="lg:col-span-8 space-y-3">
+                <div class="inline-flex items-center gap-2 rounded-full bg-cyan-500/10 border border-cyan-400/30 px-3.5 py-1.5 text-xs font-mono text-cyan-300">
+                  <i class="fa-solid fa-chart-line"></i><span>MARKETING-ASSETS / GROWTH &amp; ATTRIBUTION</span>
+                </div>
+                <h1 class="marketing-hero-title text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">Marketing Growth <span class="brand-gradient-text">Workspace</span></h1>
+                <p class="text-slate-300 leading-relaxed max-w-2xl">Model growth performance, evaluate acquisition and conversion signals, and improve organic search visibility with focused marketing tools.</p>
+                <span class="inline-flex items-center self-start rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3 py-1.5 text-[10px] font-mono font-bold tracking-wider text-cyan-300">SIMULATION MODE · DEMONSTRATION DATA</span>
+              </div>
+              <div class="lg:col-span-4 cyber-panel rounded-2xl p-4 flex flex-col section-hero-tool-shortcut" aria-label="Growth and ROI Simulator shortcut">
+                <div class="flex items-center justify-end text-xs font-mono text-slate-400"><span class="web-runtime-ready text-emerald-400" aria-label="Live test status: READY"><i class="web-runtime-ready-dot" aria-hidden="true"></i> READY</span></div>
+                <div class="mt-3">
+                  <div class="text-[10px] font-mono tracking-wider text-cyan-400">GROWTH PERFORMANCE</div>
+                  <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">Growth &amp; ROI Simulator</h2>
+                  <p class="text-xs text-slate-400 mt-1">Acquisition spend · Conversion uplift · Funnel performance</p>
+                </div>
+                <button type="button" class="web-tool-card-action mt-auto self-start" onclick="navigateTo('marketing-simulators')" aria-label="Open Growth and ROI Simulator"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Open simulator</button>
+              </div>
+            </div>
           </div>
+          
+          <section aria-label="Marketing analysis tools" class="relative">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="seo" onclick="window.location.href='index.html#web/seo-analyzer'"><span class="text-[10px] font-mono tracking-wider text-cyan-400">SEARCH VISIBILITY</span><span class="block text-xl sm:text-2xl font-bold text-cyan-300 mt-2">SEO Analyzer</span><span class="block text-xs text-slate-400 mt-2">Indexing signals · Canonical · Headings · Links</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
+            </div>
+          </section>
+        </section>
+        <!-- MARKETING GROWTH & ROI SIMULATORS -->
+        <section class="page-section space-y-6" id="page-marketing-simulators">
+          <header class="cyber-panel rounded-3xl p-5 sm:p-6 relative overflow-hidden section-workspace-hero">
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div>
+                <p class="text-[10px] font-mono tracking-wider text-cyan-400">MARKETING-ASSETS / GROWTH &amp; ATTRIBUTION</p>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mt-2">Growth &amp; ROI Simulators</h1>
+                <p class="text-sm text-slate-300 mt-2 max-w-3xl">Model acquisition investment, evaluate AI-driven conversion uplift, and review the simulated progression from audience reach to enterprise contracts.</p>
+              </div>
+              <button type="button" onclick="navigateTo('marketing')" class="web-tool-secondary ac-gradient-stroke-white-hover self-start sm:self-center" aria-label="Back to Marketing"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Marketing</button>
+            </div>
+          </header>
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div class="marketing-hero-card marketing-roi-card lg:col-span-6 cyber-panel rounded-3xl p-6 sm:p-8 space-y-6">
               <div>
@@ -847,7 +1025,7 @@
                     <span class="font-mono text-indigo-400">312,400 (22.0%)</span>
                   </div>
                   <div class="marketing-funnel-progress-track w-full h-3 rounded-full bg-slate-950 overflow-hidden" role="progressbar" aria-label="Engaged Technical Visitors" aria-valuemin="0" aria-valuemax="100" aria-valuenow="22">
-                    <div class="marketing-funnel-progress-fill h-full rounded-full" style="width:22%"></div>
+                    <div class="marketing-funnel-progress-fill h-full rounded-full" style="width:65%"></div>
                   </div>
                 </div>
                 <div>
@@ -856,7 +1034,7 @@
                     <span class="font-mono text-fuchsia-400">48,900 (3.44%)</span>
                   </div>
                   <div class="marketing-funnel-progress-track w-full h-3 rounded-full bg-slate-950 overflow-hidden" role="progressbar" aria-label="Architecture Sandbox Demos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="3.44">
-                    <div class="marketing-funnel-progress-fill h-full rounded-full" style="width:3.44%"></div>
+                    <div class="marketing-funnel-progress-fill h-full rounded-full" style="width:42%"></div>
                   </div>
                 </div>
                 <div>
@@ -865,7 +1043,7 @@
                     <span class="font-mono text-amber-400">6,840 (0.48%)</span>
                   </div>
                   <div class="marketing-funnel-progress-track w-full h-3 rounded-full bg-slate-950 overflow-hidden" role="progressbar" aria-label="Enterprise Contracts Closed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0.48">
-                    <div class="marketing-funnel-progress-fill h-full rounded-full" style="width:0.48%"></div>
+                    <div class="marketing-funnel-progress-fill h-full rounded-full" style="width:25%"></div>
                   </div>
                 </div>
               </div>
@@ -878,6 +1056,7 @@
             </div>
           </div>
         </section>
+
         <!-- PAGE 5: ABOUT -->
         <section class="page-section space-y-8" id="page-about">
           <header class="max-w-4xl">
@@ -1072,6 +1251,7 @@
   <script src="web/client/sitemap-analyzer/sitemap-analyzer.js" defer></script>
   <script src="web/client/robots-analyzer/robots-analyzer.js" defer></script>
   <script src="web/client/accessibility-checker/accessibility-checker.js" defer></script>
+  <script src="web/client/whois-dns-analyzer/whois-dns-analyzer.js" defer></script>
   <script src="web/client/web-tools.js" defer></script>
   <script src="web/client/website-analyzer/website-analyzer.js" defer></script>
   <script src="cloud/client/infrastructure-planning/blueprint-engine.js"></script>
