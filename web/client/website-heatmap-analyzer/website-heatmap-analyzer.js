@@ -86,6 +86,21 @@
     const ctx = canvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, rect.width, rect.height);
+    if (activeLayer === 'elements' && screenshotImage) {
+      const imageRatio = screenshotImage.width / screenshotImage.height;
+      const canvasRatio = rect.width / Math.max(1, rect.height);
+      let drawWidth = rect.width, drawHeight = rect.height, offsetX = 0, offsetY = 0;
+      if (imageRatio > canvasRatio) { drawHeight = rect.width / imageRatio; offsetY = (rect.height - drawHeight) / 2; }
+      else { drawWidth = rect.height * imageRatio; offsetX = (rect.width - drawWidth) / 2; }
+      ctx.drawImage(screenshotImage, offsetX, offsetY, drawWidth, drawHeight);
+      screenshotMarks.forEach(mark => heatColor(ctx, offsetX + mark.x * drawWidth, offsetY + mark.y * drawHeight, 34, .76));
+      if (!screenshotMarks.length) {
+        ctx.fillStyle = 'rgba(15,23,42,.82)'; ctx.fillRect(8, 8, Math.min(rect.width - 16, 290), 28);
+        ctx.fillStyle = '#fff'; ctx.font = '11px system-ui'; ctx.textAlign = 'left';
+        ctx.fillText('Select visible interactive areas on the screenshot', 16, 27);
+      }
+      return;
+    }
     const clicks = events.filter(e => e.type === 'click');
     const pointers = events.filter(e => e.type === 'pointer');
     const data = activeLayer === 'pointer' ? pointers : clicks;
@@ -106,6 +121,8 @@
   }
   let activeLayer = 'elements';
   let interactiveElements = [];
+  let screenshotImage = null;
+  let screenshotMarks = [];
   function collectInteractiveElements() {
     const frame = $('ac-hm-frame');
     if (!frame) return;
@@ -131,9 +148,104 @@
       render();
     } catch (error) {
       interactiveElements = [];
-      setStatus('DOM ACCESS RESTRICTED', 'The browser cannot inspect this cross-origin page. Use a same-origin page or a permitted source-analysis method. Visitor tracking still requires instrumentation.');
+      setStatus('DOM ACCESS RESTRICTED', 'The browser cannot inspect this cross-origin page. Upload a screenshot below to manually mark visible interactive areas. Visitor tracking still requires instrumentation.');
       render();
     }
+  }
+  function updateMarkCount() {
+    const node = $('ac-hm-mark-count');
+    if (node) node.textContent = `${screenshotMarks.length} area${screenshotMarks.length === 1 ? '' : 's'} marked`;
+  }
+  async function loadScreenshot() {
+    const file = $('ac-hm-screenshot-file').files?.[0];
+    if (!file) return;
+    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) { setStatus('UNSUPPORTED IMAGE', 'Upload a PNG, JPEG or WebP screenshot.'); return; }
+    try {
+      const image = new Image();
+      const objectUrl = URL.createObjectURL(file);
+      await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = reject; image.src = objectUrl; });
+      screenshotImage = image;
+      screenshotMarks = [];
+      URL.revokeObjectURL(objectUrl);
+      activeLayer = 'elements';
+      document.querySelectorAll('[data-hm-layer]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.hmLayer === 'elements')));
+      const note = $('ac-hm-layer-note');
+      if (note) note.textContent = 'Screenshot fallback: click the centers of visible interactive elements to mark their approximate positions. Marks are manual, not automatically detected.';
+      updateMarkCount();
+      setStatus('SCREENSHOT LOADED', 'Click the screenshot at the center of each visible button, link, navigation item or form control.');
+      render();
+    } catch { setStatus('SCREENSHOT FAILED', 'The selected image could not be opened. Try another PNG, JPEG or WebP screenshot.'); }
+    $('ac-hm-screenshot-file').value = '';
+  }
+
+  async function captureWebsiteScreenshot() {
+    if (!navigator.mediaDevices || typeof navigator.mediaDevices.getDisplayMedia !== 'function') {
+      setStatus('SCREEN CAPTURE UNAVAILABLE', 'This browser or context does not support screen capture. Use the screenshot upload fallback instead.');
+      return;
+    }
+    let stream;
+    try {
+      setStatus('SCREEN CAPTURE PERMISSION', 'Choose the browser tab or window showing the target website. AutoCyber only captures after you approve the browser permission prompt.');
+      stream = await navigator.mediaDevices.getDisplayMedia({
+        video: { frameRate: { ideal: 1, max: 5 } },
+        audio: false
+      });
+      const video = document.createElement('video');
+      video.muted = true;
+      video.playsInline = true;
+      video.srcObject = stream;
+      await new Promise((resolve, reject) => {
+        video.onloadedmetadata = resolve;
+        video.onerror = reject;
+      });
+      await video.play();
+      // Wait briefly for a drawable frame from the selected tab/window.
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const width = video.videoWidth;
+      const height = video.videoHeight;
+      if (!width || !height) throw new Error('The selected screen source did not provide a usable video frame.');
+      const captureCanvas = document.createElement('canvas');
+      captureCanvas.width = width;
+      captureCanvas.height = height;
+      captureCanvas.getContext('2d').drawImage(video, 0, 0, width, height);
+      const image = new Image();
+      image.src = captureCanvas.toDataURL('image/png');
+      await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = reject; });
+      screenshotImage = image;
+      screenshotMarks = [];
+      activeLayer = 'elements';
+      document.querySelectorAll('[data-hm-layer]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.hmLayer === 'elements')));
+      const note = $('ac-hm-layer-note');
+      if (note) note.textContent = 'Captured screenshot: click the centers of visible interactive elements to mark their approximate positions. Marks are manual, not automatically detected.';
+      updateMarkCount();
+      setStatus('SCREENSHOT CAPTURED', `Captured ${width} × ${height} pixels from the screen source you selected. Click visible interactive areas on the heatmap to mark them.`);
+      render();
+    } catch (error) {
+      if (error && error.name === 'NotAllowedError') {
+        setStatus('SCREEN CAPTURE CANCELLED', 'Screen capture was not approved. Choose a tab or window and allow sharing, or use the screenshot upload fallback.');
+      } else {
+        setStatus('SCREEN CAPTURE FAILED', error?.message || 'The selected screen source could not be captured. Try again or use screenshot upload.');
+      }
+    } finally {
+      if (stream) stream.getTracks().forEach(track => track.stop());
+    }
+  }
+
+  function markScreenshotArea(event) {
+    if (activeLayer !== 'elements' || !screenshotImage) return;
+    const canvas = $('ac-hm-canvas');
+    const rect = canvas.getBoundingClientRect();
+    const imageRatio = screenshotImage.width / screenshotImage.height;
+    const canvasRatio = rect.width / Math.max(1, rect.height);
+    let drawWidth = rect.width, drawHeight = rect.height, offsetX = 0, offsetY = 0;
+    if (imageRatio > canvasRatio) { drawHeight = rect.width / imageRatio; offsetY = (rect.height - drawHeight) / 2; }
+    else { drawWidth = rect.height * imageRatio; offsetX = (rect.width - drawWidth) / 2; }
+    const x = event.clientX - rect.left - offsetX;
+    const y = event.clientY - rect.top - offsetY;
+    if (x < 0 || y < 0 || x > drawWidth || y > drawHeight) return;
+    screenshotMarks.push({ x: x / drawWidth, y: y / drawHeight });
+    updateMarkCount();
+    render();
   }
   function render() {
     const clicks = events.filter(e => e.type === 'click').length;
@@ -175,8 +287,10 @@
         <div class="ac-hm-stat"><span>Recorded events</span><strong id="ac-hm-events">0</strong></div>
       </div>
       <div class="rounded-xl border border-indigo-500/20 bg-slate-950/60 p-4 space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"><div><h4 class="text-sm font-bold text-white">Interaction heatmap</h4><p id="ac-hm-layer-note" class="text-xs text-slate-400">Interactive element distribution is derived from the accessible page DOM. Clicks and pointer modes show measured events only.</p></div><div class="flex flex-wrap gap-2"><button type="button" class="web-tool-secondary" data-hm-layer="elements" aria-pressed="true">Interactive Elements</button><button type="button" class="web-tool-secondary" data-hm-layer="click" aria-pressed="false">Check Clicks</button><button type="button" class="web-tool-secondary" data-hm-layer="pointer" aria-pressed="false">Check Pointer</button></div></div>
-        <canvas id="ac-hm-canvas" class="ac-hm-canvas" aria-label="Measured interaction density heatmap"></canvas>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"><div><h4 class="text-sm font-bold text-white">Interaction heatmap</h4><p id="ac-hm-layer-note" class="text-xs text-slate-400">DOM analysis is preferred when accessible. If blocked, upload a screenshot and mark visible interactive areas manually.</p></div><div class="flex flex-wrap gap-2"><button type="button" class="web-tool-secondary" data-hm-layer="elements" aria-pressed="true">Interactive Elements</button><button type="button" class="web-tool-secondary" data-hm-layer="click" aria-pressed="false">Check Clicks</button><button type="button" class="web-tool-secondary" data-hm-layer="pointer" aria-pressed="false">Check Pointer</button></div></div>
+        <div id="ac-hm-screenshot-tools" class="flex flex-wrap items-center gap-2"><button id="ac-hm-capture" type="button" class="web-tool-primary">Capture Screenshot</button><label for="ac-hm-screenshot-file" class="web-tool-secondary cursor-pointer">Upload screenshot instead</label><input id="ac-hm-screenshot-file" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" /><button id="ac-hm-clear-marks" type="button" class="web-tool-secondary">Clear marked areas</button><span id="ac-hm-mark-count" class="text-xs text-slate-400">0 areas marked</span></div>
+        <p class="text-[11px] text-slate-400">Capture opens your browser's screen-sharing permission prompt. Select the tab or window displaying the target website and approve sharing. AutoCyber captures one still frame and immediately stops the screen stream. Then click the centers of visible interactive areas to mark them. This is manual visual annotation, not automatic detection or visitor activity.</p>
+        <canvas id="ac-hm-canvas" class="ac-hm-canvas" aria-label="Interactive element and measured interaction heatmap"></canvas>
         <div class="flex items-center gap-2 text-[10px] text-slate-400"><span>Lower activity</span><span class="ac-hm-legend"></span><span>Higher activity</span></div>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -196,6 +310,10 @@
     workspace.append(panel);
     $('ac-hm-load').addEventListener('click', loadTarget);
     $('ac-hm-frame').addEventListener('load', collectInteractiveElements);
+    $('ac-hm-screenshot-file').addEventListener('change', loadScreenshot);
+    $('ac-hm-capture').addEventListener('click', captureWebsiteScreenshot);
+    $('ac-hm-clear-marks').addEventListener('click', () => { screenshotMarks = []; updateMarkCount(); render(); });
+    $('ac-hm-canvas').addEventListener('click', markScreenshotArea);
     $('ac-hm-clear').addEventListener('click', () => { events = []; persist(); render(); setStatus('SESSION CLEARED', 'Local heatmap session data has been cleared.'); });
     $('ac-hm-copy').addEventListener('click', async () => {
       const value = $('ac-hm-snippet').textContent;
@@ -209,8 +327,10 @@
       activeLayer = button.dataset.hmLayer;
       document.querySelectorAll('[data-hm-layer]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
       const note = $('ac-hm-layer-note');
+      const screenshotTools = $('ac-hm-screenshot-tools');
+      if (screenshotTools) screenshotTools.hidden = activeLayer !== 'elements';
       if (note) note.textContent = activeLayer === 'elements'
-        ? 'Interactive element distribution is derived from the accessible page DOM; it does not represent visitor activity.'
+        ? (screenshotImage ? 'Screenshot fallback: click the centers of visible interactive elements to mark their approximate positions. Marks are manual, not automatically detected.' : 'Interactive element distribution uses the page DOM when accessible. If blocked, upload a screenshot and manually mark visible interactive areas.')
         : activeLayer === 'click'
           ? 'Click density represents actual click events received from an instrumented page in this browser session.'
           : 'Pointer density represents actual pointer samples received from an instrumented page in this browser session.';
@@ -226,6 +346,9 @@
       const frame = $('ac-hm-frame');
       frameOrigin = url.origin;
       interactiveElements = [];
+      screenshotImage = null;
+      screenshotMarks = [];
+      updateMarkCount();
       frame.src = url.href;
       $('ac-hm-snippet').textContent = createSnippet(frameOrigin);
       setStatus('PREVIEW REQUESTED', 'If the site permits embedding and has the snippet installed, interaction events can arrive here.');
@@ -251,6 +374,4 @@
   window.AutoCyberHeatmap = { loadTarget };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
-
-
 
