@@ -1,6 +1,6 @@
 # WHOIS & DNS Analyzer
 
-The WHOIS & DNS Analyzer is the first card in the Web Engineering workspace. It uses the shared Web tool workspace and route controller in `../web-tools.js`, with dedicated JavaScript and CSS assets.
+The WHOIS & DNS Analyzer is available from the Security Operations workspace. It uses the shared tool workspace and route controller in `../web-tools.js`, with dedicated JavaScript and CSS assets.
 
 ## Comprehensive analysis
 
@@ -36,4 +36,4 @@ Each rendered module has a **Rerun module** control. Rerunning DNS also refreshe
 
 ## Route
 
-`#web/whois-dns-analyzer`
+`#security/whois-dns-analyzer`

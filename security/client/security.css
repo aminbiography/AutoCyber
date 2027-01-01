@@ -131,12 +131,3 @@
     min-height: 0;
   }
 }
-
-/* WHOIS & DNS Intelligence workspace */
-#whois-dns-workspace pre {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  line-height: 1.55;
-}
-#whois-dns-workspace .web-tool-url {
-  min-height: 44px;
-}

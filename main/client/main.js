@@ -12,7 +12,6 @@ const ROUTE_META = {
   'cloud-planning': { asset: 'cloud/client/infrastructure-planning/', title: 'Local Infrastructure Planning', hash: '#cloud/local-planning' },
   security: { asset: 'security/client/', title: 'Zero-Trust Security', hash: '#security' },
   'security-modules': { asset: 'security/client/', title: 'Autonomous Defense Modules', hash: '#security/modules' },
-  'security-whois-dns': { asset: 'security/client/', title: 'WHOIS & DNS Intelligence', hash: '#security/whois-dns' },
   marketing: { asset: 'marketing/client/', title: 'Growth & Marketing', hash: '#marketing' },
   'marketing-simulators': { asset: 'marketing/client/', title: 'Growth & ROI Simulators', hash: '#marketing/simulators' },
   about: { asset: 'main/client/', title: 'About AutoCyber', hash: '#about' }
@@ -28,7 +27,7 @@ function routeKeyFromHash(hash = window.location.hash) {
   if (normalized === 'cloud/local-planning' || normalized === 'cloud-planning') return 'cloud-planning';
   if (normalized === 'security') return 'security';
   if (normalized === 'security/modules' || normalized === 'security-modules') return 'security-modules';
-  if (normalized === 'security/whois-dns' || normalized === 'security-whois-dns') return 'security-whois-dns';
+  if (normalized === 'security/whois-dns' || normalized === 'security-whois-dns' || normalized === 'security/whois-dns-analyzer') return null;
   if (normalized === 'marketing') return 'marketing';
   if (normalized === 'marketing/simulators' || normalized === 'marketing-simulators') return 'marketing-simulators';
   if (normalized === 'about') return 'about';
@@ -45,13 +44,13 @@ function renderPrimaryRoute(route, closeMobile = false) {
   if (targetSec) targetSec.classList.add('active');
 
   document.querySelectorAll('.nav-item').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.route === ((route === 'cloud-planning') ? 'cloud' : ((route === 'security-modules' || route === 'security-whois-dns') ? 'security' : route === 'marketing-simulators' ? 'marketing' : route)));
+    btn.classList.toggle('active', btn.dataset.route === ((route === 'cloud-planning') ? 'cloud' : (route === 'security-modules' ? 'security' : route === 'marketing-simulators' ? 'marketing' : route)));
   });
 
   document.querySelectorAll('.top-pill').forEach(pill => {
     const isActive = pill.dataset.route === route ||
       ((route === 'cloud-planning' || route === 'cloud-simulator') && pill.dataset.route === 'cloud') ||
-      ((route === 'security-modules' || route === 'security-whois-dns') && pill.dataset.route === 'security') ||
+      (route === 'security-modules' && pill.dataset.route === 'security') ||
       (route === 'marketing-simulators' && pill.dataset.route === 'marketing');
     pill.className = isActive
       ? 'top-pill px-3.5 py-1.5 rounded-xl text-xs font-medium text-white bg-indigo-600/30 border border-cyan-400/30 transition'

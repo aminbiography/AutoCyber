@@ -122,6 +122,10 @@ body.web-tool-route-active {
 body.web-tool-route-active #page-web > .cyber-panel:first-child {
   display: none !important;
 }
+body.web-tool-route-active #page-security > .cyber-panel:first-child,
+body.web-tool-route-active #page-security > section[aria-label="Security intelligence tools"] {
+  display: none !important;
+}
 body.web-tool-route-active #website-seo-analyzer-title,
 body.web-tool-route-active #web-tool-grid {
   display: none !important;

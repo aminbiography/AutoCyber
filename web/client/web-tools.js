@@ -418,7 +418,7 @@
 
   window.selectWebTool = function (toolId) {
     if (!tools[toolId]) return;
-    const route = `#web/${toolRouteSlugs[toolId] || toolId}`;
+    const route = toolId === 'whois-dns' ? '#security/whois-dns-analyzer' : `#web/${toolRouteSlugs[toolId] || toolId}`;
     if (window.location.hash === route) showToolPage(toolId, true);
     else window.location.hash = route;
   };
@@ -429,35 +429,42 @@
       else window.location.hash = '#marketing';
       return;
     }
+    if (activeTool === 'whois-dns') {
+      if (typeof window.navigateTo === 'function') window.navigateTo('security');
+      else window.location.hash = '#security';
+      return;
+    }
     $('web-tool-workspace').hidden = true;
     document.body.classList.remove('web-tool-route-active');
   };
 
   function activateWebPageForToolRoute(toolId) {
     const isMarketingTool = toolId === 'seo';
+    const isSecurityTool = toolId === 'whois-dns';
     const workspace = $('web-tool-workspace');
-    const destination = $(isMarketingTool ? 'page-marketing' : 'page-web');
+    const destination = $(isMarketingTool ? 'page-marketing' : (isSecurityTool ? 'page-security' : 'page-web'));
     if (workspace && destination) destination.appendChild(workspace);
 
     document.querySelectorAll('.page-section').forEach(section => {
-      section.classList.toggle('active', section.id === (isMarketingTool ? 'page-marketing' : 'page-web'));
+      section.classList.toggle('active', section.id === (isMarketingTool ? 'page-marketing' : (isSecurityTool ? 'page-security' : 'page-web')));
     });
 
     document.querySelectorAll('.nav-item').forEach(item => {
-      item.classList.toggle('active', item.dataset.route === (isMarketingTool ? 'marketing' : 'web'));
+      item.classList.toggle('active', item.dataset.route === (isMarketingTool ? 'marketing' : (isSecurityTool ? 'security' : 'web')));
     });
 
     const headerAsset = $('header-active-asset');
-    if (headerAsset) headerAsset.textContent = isMarketingTool ? 'marketing/client/' : 'web/client/';
+    if (headerAsset) headerAsset.textContent = isMarketingTool ? 'marketing/client/' : (isSecurityTool ? 'security/client/' : 'web/client/');
   }
 
   function syncToolRoute() {
     const hash = window.location.hash;
     const hierarchicalMatch = hash.match(/^#web\/([a-z0-9-]+)$/);
+    const securityToolMatch = hash.match(/^#security\/whois-dns-analyzer$/);
     const legacyMatch = hash.match(/^#web-tool\/([a-z-]+)$/);
-    const toolId = hierarchicalMatch
+    const toolId = securityToolMatch ? 'whois-dns' : (hierarchicalMatch
       ? (toolIdFromRoute[hierarchicalMatch[1]] || (tools[hierarchicalMatch[1]] ? hierarchicalMatch[1] : null))
-      : (legacyMatch ? legacyMatch[1] : null);
+      : (legacyMatch ? legacyMatch[1] : null));
 
     if (toolId && tools[toolId]) {
       if (legacyMatch) {
