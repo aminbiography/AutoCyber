@@ -1,7 +1,7 @@
 /**
  * Author: Mohammad Aminul Islam
  * File: web-tools.js
- * Purpose: Nine Web Engineering tools, including domain intelligence and eight evidence-based analyzers and result-aware prompt builder.
+ * Purpose: Web Engineering tools, including domain intelligence and evidence-based analyzers and result-aware prompt builder.
  * Hosting: Static HTML/CSS/JavaScript; no paid APIs or server dependency.
  */
 (() => {
@@ -21,6 +21,7 @@
     schema: { title: 'Schema Markup Validator', kicker: 'STRUCTURED DATA', description: 'Parse embedded JSON-LD blocks and inspect their JSON structure, context, type declarations and graph usage. This is a syntax and structure check, not a full Schema.org validator.', label: 'Optional pasted HTML or JSON-LD source', placeholder: 'Use this fallback if direct URL access is blocked…', accept: '.html,.htm,.json,application/json,text/html', mode: 'schema' },
     sitemap: { title: 'Sitemap Analyzer', kicker: 'CRAWL DISCOVERY', description: 'Parse an XML sitemap or sitemap index and inspect root structure, location entries, absolute URLs, duplicate locations and last-modified values.', label: 'Optional pasted sitemap XML', placeholder: 'Use this fallback if direct URL access is blocked…', accept: '.xml,application/xml,text/xml', mode: 'xml' },
     robots: { title: 'Robots.txt Analyzer', kicker: 'CRAWL DIRECTIVES', description: 'Read robots.txt directives, identify user-agent groups, Allow / Disallow rules, Sitemap declarations and directives that are not part of the core robots.txt convention.', label: 'Optional pasted robots.txt content', placeholder: 'Use this fallback if direct URL access is blocked…', accept: '.txt,text/plain', mode: 'text' },
+    'technology-stack': { title: 'Website Technology Stack Inspector', kicker: 'PLATFORM & TECHNOLOGY INTELLIGENCE', description: 'Identify recognizable website platforms and public technology fingerprints from accessible HTML, script references, stylesheet paths and metadata. Findings include evidence and confidence; unavailable technologies are not guessed.', label: 'Website URL', placeholder: 'https://example.com', accept: '.html,.htm,text/html', mode: 'technology-stack' },
     broken: { title: 'Broken Link Checker', kicker: 'LINK VALIDATION INTELLIGENCE', description: 'Scan a page URL, extract its links, verify destinations where browser access permits, and report exact broken URLs with source-page context. CORS-restricted checks are reported as unverified, not broken.', label: 'Website or page URL', placeholder: 'https://example.com/page', accept: '.html,.htm,text/html', mode: 'broken-links' },
     accessibility: { title: 'Accessibility Checker', kicker: 'INCLUSIVE EXPERIENCE', description: 'Run source-level checks for image alternatives, accessible names, form labels, heading order, document language and primary landmarks.', label: 'Optional pasted HTML source', placeholder: 'Use this fallback if direct URL access is blocked…', accept: '.html,.htm,text/html', mode: 'html' }
   };
@@ -371,17 +372,17 @@
     const urlLabel = document.querySelector('label[for="web-tool-url"]');
     const urlButton = $('web-tool-url-analyze');
     const inputNote = $('web-tool-input-note');
-    if (urlLabel) urlLabel.textContent = domainMode ? 'Domain name' : (cfg.mode === 'broken-links' ? 'Website or page URL' : 'Website or resource URL');
+    if (urlLabel) urlLabel.textContent = domainMode ? 'Domain name' : (cfg.mode === 'broken-links' ? 'Website or page URL' : (cfg.mode === 'technology-stack' ? 'Website URL' : 'Website or resource URL'));
     if (urlInput) {
       urlInput.type = domainMode ? 'text' : 'url';
       urlInput.inputMode = domainMode ? 'url' : 'url';
       urlInput.autocomplete = domainMode ? 'off' : 'url';
       urlInput.placeholder = domainMode ? 'example.com' : (cfg.mode === 'xml' ? 'https://example.com/sitemap.xml or https://example.com' : cfg.mode === 'text' ? 'https://example.com/robots.txt or https://example.com' : 'https://example.com/page');
     }
-    if (urlButton) urlButton.innerHTML = domainMode ? '<i class="fa-solid fa-magnifying-glass mr-1.5"></i>Analyze Domain' : (cfg.mode === 'broken-links' ? '<i class="fa-solid fa-link mr-1.5"></i>Scan Links' : '<i class="fa-solid fa-globe mr-1.5"></i>Analyze URL');
+    if (urlButton) urlButton.innerHTML = domainMode ? '<i class="fa-solid fa-magnifying-glass mr-1.5"></i>Analyze Domain' : (cfg.mode === 'broken-links' ? '<i class="fa-solid fa-link mr-1.5"></i>Scan Links' : (cfg.mode === 'technology-stack' ? '<i class="fa-solid fa-microchip mr-1.5"></i>Inspect Technology' : '<i class="fa-solid fa-globe mr-1.5"></i>Analyze URL'));
     if (inputNote) inputNote.textContent = domainMode
       ? 'Uses public RDAP registration data and Cloudflare DNS-over-HTTPS. No account or API key is required. Public data may be redacted or unavailable.'
-      : (cfg.mode === 'broken-links' ? 'Scans links found on the submitted page. Destination status checks require browser-readable responses (CORS); blocked checks are reported as unverified. This browser-only version scans one page at a time.' : 'Enter a public URL. The browser requests it directly; the target server must permit cross-origin access (CORS). No proxy or paid API is used.');
+      : (cfg.mode === 'broken-links' ? 'Scans links found on the submitted page. Destination status checks require browser-readable responses (CORS); blocked checks are reported as unverified. This browser-only version scans one page at a time.' : (cfg.mode === 'technology-stack' ? 'Inspects accessible HTML and public technology fingerprints. If CORS blocks the page, paste or upload its HTML source below. Platform and framework findings are evidence-based, not guesses.' : 'Enter a public URL. The browser requests it directly; the target server must permit cross-origin access (CORS). No proxy or paid API is used.'));
     const fallback = $('web-tool-source-fallback');
     const aiPanel = $('web-tool-ai');
     if (aiPanel) aiPanel.hidden = domainMode;
@@ -395,7 +396,7 @@
     if (fallback) {
       // Domain lookups do not accept pasted HTML; keep the shared source workflow hidden.
       fallback.classList.toggle('hidden', domainMode || cfg.mode === 'broken-links');
-      fallback.open = !domainMode && cfg.mode !== 'broken-links';
+      fallback.open = cfg.mode === 'technology-stack' || (!domainMode && cfg.mode !== 'broken-links');
     }
     $('web-tool-file-name').textContent = cfg.accept ? cfg.accept.replaceAll(',', ' · ') + ' · 5 MB max' : 'Not used for domain lookups';
     document.body.classList.add('web-tool-route-active');
@@ -412,7 +413,8 @@
     sitemap: 'sitemap-analyzer',
     robots: 'robots-txt-analyzer',
     accessibility: 'accessibility-checker',
-    broken: 'broken-link-checker'
+    broken: 'broken-link-checker',
+    'technology-stack': 'website-technology-stack-inspector'
   };
   const toolIdFromRoute = Object.fromEntries(
     Object.entries(toolRouteSlugs).map(([id, slug]) => [slug, id])
@@ -533,6 +535,9 @@
     if (activeTool === 'broken') {
       return window.AutoCyberBrokenLinkChecker?.run($('web-tool-url'), $('web-tool-url-analyze'), $('web-tool-url-results'));
     }
+    if (activeTool === 'technology-stack') {
+      return window.AutoCyberTechnologyStackInspector?.run($('web-tool-url'), $('web-tool-url-analyze'), $('web-tool-url-results'));
+    }
     const input = $('web-tool-url');
     const button = $('web-tool-url-analyze');
     const raw = input.value.trim();
@@ -599,6 +604,10 @@
 
   window.runWebToolAnalysis = function () {
     const source = $('web-tool-source').value;
+    if (activeTool === 'technology-stack') {
+      window.AutoCyberTechnologyStackInspector?.runSource(source, $('web-tool-source-results'));
+      return;
+    }
     if (!source.trim()) {
       $('web-tool-source-results').innerHTML = '<div class="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 text-sm text-amber-200">Paste or load source content before running this analysis.</div>';
       $('web-tool-source').focus(); return;

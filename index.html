@@ -369,7 +369,8 @@
           </div>
           
           <section aria-label="Website Intelligence tools" class="relative">
-            <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-4" id="web-tool-grid" aria-label="Nine Web Engineering analysis tools">
+            <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-4" id="web-tool-grid" aria-label="Eight Web Engineering analysis tools">
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="technology-stack" onclick="selectWebTool('technology-stack')"><span class="text-[10px] font-mono tracking-wider text-cyan-300">PLATFORM &amp; TECHNOLOGY INTELLIGENCE</span><span class="block text-xl sm:text-2xl font-bold text-cyan-200 mt-2">Website Technology Stack Inspector</span><span class="block text-xs text-slate-400 mt-2">CMS · Frameworks · Libraries · Platform fingerprints</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Inspect technology</span></button>
               <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="accessibility" onclick="selectWebTool('accessibility')"><span class="text-[10px] font-mono tracking-wider text-emerald-300">INCLUSIVE EXPERIENCE</span><span class="block text-xl sm:text-2xl font-bold text-emerald-300 mt-2">Accessibility Checker</span><span class="block text-xs text-slate-400 mt-2">Image alternatives · Labels · Landmarks · Names</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open checker</span></button>
               <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="performance" onclick="selectWebTool('performance')"><span class="text-[10px] font-mono tracking-wider text-cyan-400">RUNTIME EFFICIENCY</span><span class="block text-xl sm:text-2xl font-bold text-white mt-2">Performance Analyzer</span><span class="block text-xs text-slate-400 mt-2">Asset footprint · Render-blocking signals · Image hints</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
               <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="sitemap" onclick="selectWebTool('sitemap')"><span class="text-[10px] font-mono tracking-wider text-fuchsia-300">CRAWL DISCOVERY</span><span class="block text-xl sm:text-2xl font-bold text-fuchsia-300 mt-2">Sitemap Analyzer</span><span class="block text-xs text-slate-400 mt-2">XML structure · URL entries · Sitemap indexes</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
@@ -1197,6 +1198,7 @@
   <script src="web/client/robots-analyzer/robots-analyzer.js" defer></script>
   <script src="web/client/accessibility-checker/accessibility-checker.js" defer></script>
   <script src="security/client/whois-dns-analyzer/whois-dns-analyzer.js" defer></script>
+  <script src="web/client/technology-stack-inspector/technology-stack-inspector.js" defer></script>
   <script src="web/client/web-tools.js" defer></script>
   <script src="web/client/broken-link-checker/broken-link-checker.js" defer></script>
   <script src="web/client/website-analyzer/website-analyzer.js" defer></script>
