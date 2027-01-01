@@ -21,6 +21,7 @@
     schema: { title: 'Schema Markup Validator', kicker: 'STRUCTURED DATA', description: 'Parse embedded JSON-LD blocks and inspect their JSON structure, context, type declarations and graph usage. This is a syntax and structure check, not a full Schema.org validator.', label: 'Optional pasted HTML or JSON-LD source', placeholder: 'Use this fallback if direct URL access is blocked…', accept: '.html,.htm,.json,application/json,text/html', mode: 'schema' },
     sitemap: { title: 'Sitemap Analyzer', kicker: 'CRAWL DISCOVERY', description: 'Parse an XML sitemap or sitemap index and inspect root structure, location entries, absolute URLs, duplicate locations and last-modified values.', label: 'Optional pasted sitemap XML', placeholder: 'Use this fallback if direct URL access is blocked…', accept: '.xml,application/xml,text/xml', mode: 'xml' },
     robots: { title: 'Robots.txt Analyzer', kicker: 'CRAWL DIRECTIVES', description: 'Read robots.txt directives, identify user-agent groups, Allow / Disallow rules, Sitemap declarations and directives that are not part of the core robots.txt convention.', label: 'Optional pasted robots.txt content', placeholder: 'Use this fallback if direct URL access is blocked…', accept: '.txt,text/plain', mode: 'text' },
+    heatmap: { title: 'Website Heatmap Analyzer', kicker: 'USER ENGAGEMENT INTELLIGENCE', description: 'Collect real interaction events from an instrumented website, visualize click density and scroll engagement, and retain this browser session locally. Cross-visitor analytics require a later shared backend.', label: 'Website URL', placeholder: 'https://example.com', accept: '', mode: 'heatmap' },
     accessibility: { title: 'Accessibility Checker', kicker: 'INCLUSIVE EXPERIENCE', description: 'Run source-level checks for image alternatives, accessible names, form labels, heading order, document language and primary landmarks.', label: 'Optional pasted HTML source', placeholder: 'Use this fallback if direct URL access is blocked…', accept: '.html,.htm,text/html', mode: 'html' }
   };
 
@@ -410,7 +411,8 @@
     schema: 'schema-markup-validator',
     sitemap: 'sitemap-analyzer',
     robots: 'robots-txt-analyzer',
-    accessibility: 'accessibility-checker'
+    accessibility: 'accessibility-checker',
+    heatmap: 'website-heatmap-analyzer'
   };
   const toolIdFromRoute = Object.fromEntries(
     Object.entries(toolRouteSlugs).map(([id, slug]) => [slug, id])
@@ -429,6 +431,7 @@
       else window.location.hash = '#marketing';
       return;
     }
+    if (activeTool === 'heatmap') return window.AutoCyberHeatmap?.loadTarget();
     if (activeTool === 'whois-dns') {
       if (typeof window.navigateTo === 'function') window.navigateTo('security');
       else window.location.hash = '#security';
