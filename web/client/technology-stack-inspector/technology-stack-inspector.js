@@ -80,3 +80,5 @@
     runSource(source,target){if(!source.trim()){showError(target,'Paste or upload HTML source before inspecting.');return;}try{const report=detect(source,'');render(report,target);window.AutoCyberPromptContext={title:'Website Technology Stack Inspector',summary:`Platform: ${report.classification}\n${report.technologies.map(t=>`- ${t.name}: ${t.evidence}`).join('\n')}\n${report.note}`};}catch(error){showError(target,`Inspection failed: ${error.message}`);}}
   };
 })();
+
+
