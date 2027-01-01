@@ -38,7 +38,7 @@
   <link href="web/client/robots-analyzer/robots-analyzer.css" rel="stylesheet" />
   <link href="web/client/accessibility-checker/accessibility-checker.css" rel="stylesheet" />
   <link href="web/client/website-analyzer/website-analyzer.css" rel="stylesheet" />
-  <link href="web/client/website-heatmap-analyzer/website-heatmap-analyzer.css" rel="stylesheet" />
+  <link href="web/client/broken-link-checker/broken-link-checker.css" rel="stylesheet" />
   <link href="cloud/client/cloud.css" rel="stylesheet" />
   <link href="security/client/security.css" rel="stylesheet" />
   <link href="marketing/client/marketing.css" rel="stylesheet" />
@@ -376,7 +376,7 @@
               <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="robots" onclick="selectWebTool('robots')"><span class="text-[10px] font-mono tracking-wider text-fuchsia-300">CRAWL DIRECTIVES</span><span class="block text-xl sm:text-2xl font-bold text-white mt-2">Robots.txt Analyzer</span><span class="block text-xs text-slate-400 mt-2">User-agent groups · Allow / Disallow · Sitemap hints</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
               <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="schema" onclick="selectWebTool('schema')"><span class="text-[10px] font-mono tracking-wider text-indigo-300">STRUCTURED DATA</span><span class="block text-xl sm:text-2xl font-bold text-indigo-300 mt-2">Schema Markup Validator</span><span class="block text-xs text-slate-400 mt-2">JSON-LD parsing · Context · Type and graph review</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open validator</span></button>
               <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="meta" onclick="selectWebTool('meta')"><span class="text-[10px] font-mono tracking-wider text-cyan-400">PAGE METADATA</span><span class="block text-xl sm:text-2xl font-bold text-white mt-2">Meta Tag Analyzer</span><span class="block text-xs text-slate-400 mt-2">Title · Description · Open Graph · Twitter Cards</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
-              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="heatmap" onclick="selectWebTool('heatmap')"><span class="text-[10px] font-mono tracking-wider text-rose-300">USER ENGAGEMENT</span><span class="block text-xl sm:text-2xl font-bold text-rose-200 mt-2">Website Heatmap Analyzer</span><span class="block text-xs text-slate-400 mt-2">Actual clicks · Scroll depth · Engagement duration · Visual intensity</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open analyzer</span></button>
+              <button type="button" class="web-tool-card rounded-2xl p-5 text-left" data-web-tool="broken" onclick="selectWebTool('broken')"><span class="text-[10px] font-mono tracking-wider text-cyan-300">LINK VALIDATION</span><span class="block text-xl sm:text-2xl font-bold text-cyan-200 mt-2">Broken Link Checker</span><span class="block text-xs text-slate-400 mt-2">Broken URLs · HTTP status · Internal and external links</span><span class="web-tool-card-action"><i class="fa-solid fa-arrow-right"></i> Open checker</span></button>
             </div>
             <section id="web-tool-workspace" class="web-tool-workspace relative z-10 mt-6 rounded-2xl border border-indigo-500/20 bg-slate-950/75 p-4 sm:p-6" aria-labelledby="web-tool-workspace-title" hidden>
               <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5"><div><div class="text-[10px] font-mono uppercase tracking-[0.2em] text-cyan-400" id="web-tool-kicker">WEB ENGINEERING TOOL</div><h3 id="web-tool-workspace-title" class="text-xl sm:text-2xl font-bold text-white mt-1">Website Analyzer</h3><p id="web-tool-description" class="text-sm text-slate-400 mt-2 max-w-3xl"></p></div><button type="button" class="web-tool-close ac-gradient-stroke-white-hover" onclick="closeWebToolWorkspace()" aria-label="Back To Web"><i class="fa-solid fa-arrow-left"></i><span class="hidden sm:inline">Back To Web</span></button></div>
@@ -1198,7 +1198,7 @@
   <script src="web/client/accessibility-checker/accessibility-checker.js" defer></script>
   <script src="security/client/whois-dns-analyzer/whois-dns-analyzer.js" defer></script>
   <script src="web/client/web-tools.js" defer></script>
-  <script src="web/client/website-heatmap-analyzer/website-heatmap-analyzer.js" defer></script>
+  <script src="web/client/broken-link-checker/broken-link-checker.js" defer></script>
   <script src="web/client/website-analyzer/website-analyzer.js" defer></script>
   <script src="cloud/client/infrastructure-planning/blueprint-engine.js"></script>
   <script src="cloud/client/infrastructure-planning/configuration-engine.js"></script>
@@ -1215,6 +1215,4 @@
 </body>
 
 </html>
-
-
 

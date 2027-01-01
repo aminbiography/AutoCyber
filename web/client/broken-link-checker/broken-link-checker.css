@@ -1,0 +1,3 @@
+/* AutoCyber Broken Link Checker */
+#web-tool-url-results a { overflow-wrap:anywhere; }
+#web-tool-url-results button:focus-visible, #web-tool-url-results select:focus-visible, #web-tool-url-results a:focus-visible { outline:2px solid #00D9FF; outline-offset:2px; }
