@@ -89,20 +89,59 @@
     const clicks = events.filter(e => e.type === 'click');
     const pointers = events.filter(e => e.type === 'pointer');
     const data = activeLayer === 'pointer' ? pointers : clicks;
-    data.forEach(e => heatColor(ctx, e.x * rect.width, e.y * rect.height, activeLayer === 'pointer' ? 30 : 42, .72));
-    if (!data.length) {
+    if (activeLayer === 'elements') {
+      interactiveElements.forEach(item => {
+        const radius = Math.max(15, Math.min(38, 12 + Math.sqrt(item.width * item.height) * 70));
+        heatColor(ctx, item.x * rect.width, item.y * rect.height, radius, .68);
+      });
+    } else {
+      data.forEach(e => heatColor(ctx, e.x * rect.width, e.y * rect.height, activeLayer === 'pointer' ? 30 : 42, .72));
+    }
+    if (!(activeLayer === 'elements' ? interactiveElements.length : data.length)) {
       ctx.fillStyle = 'rgba(148,163,184,.8)';
       ctx.font = '12px system-ui';
       ctx.textAlign = 'center';
-      ctx.fillText('No measured interaction events yet', rect.width / 2, rect.height / 2);
+      ctx.fillText(activeLayer === 'elements' ? 'No accessible interactive elements found' : 'No measured interaction events yet', rect.width / 2, rect.height / 2);
     }
   }
-  let activeLayer = 'click';
+  let activeLayer = 'elements';
+  let interactiveElements = [];
+  function collectInteractiveElements() {
+    const frame = $('ac-hm-frame');
+    if (!frame) return;
+    try {
+      const doc = frame.contentDocument;
+      const win = frame.contentWindow;
+      if (!doc || !win) throw new Error('The browser did not expose the preview document.');
+      const selectors = 'a[href],button,input,select,textarea,[role="button"],[role="link"],summary,[onclick]';
+      interactiveElements = Array.from(doc.querySelectorAll(selectors)).flatMap(element => {
+        const rect = element.getBoundingClientRect();
+        const style = win.getComputedStyle(element);
+        if (!rect.width || !rect.height || style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) return [];
+        if (rect.bottom < 0 || rect.right < 0 || rect.top > win.innerHeight || rect.left > win.innerWidth) return [];
+        return [{
+          x: Math.max(0, Math.min(1, (rect.left + rect.width / 2) / Math.max(1, win.innerWidth))),
+          y: Math.max(0, Math.min(1, (rect.top + rect.height / 2) / Math.max(1, win.innerHeight))),
+          width: rect.width / Math.max(1, win.innerWidth),
+          height: rect.height / Math.max(1, win.innerHeight),
+          tag: element.tagName.toLowerCase()
+        }];
+      });
+      setStatus('INTERACTIVE ELEMENTS ANALYZED', `${interactiveElements.length} visible interactive elements found in the accessible page DOM. This is structural analysis, not visitor click data.`);
+      render();
+    } catch (error) {
+      interactiveElements = [];
+      setStatus('DOM ACCESS RESTRICTED', 'The browser cannot inspect this cross-origin page. Use a same-origin page or a permitted source-analysis method. Visitor tracking still requires instrumentation.');
+      render();
+    }
+  }
   function render() {
     const clicks = events.filter(e => e.type === 'click').length;
     const pointers = events.filter(e => e.type === 'pointer').length;
     const scrolls = events.filter(e => e.type === 'scroll');
     const duration = events.filter(e => e.type === 'duration').reduce((max, e) => Math.max(max, e.seconds), 0);
+    const elementStat = $('ac-hm-elements');
+    if (elementStat) elementStat.textContent = interactiveElements.length.toLocaleString();
     const depth = scrolls.reduce((max, e) => Math.max(max, e.depth), 0);
     if ($('ac-hm-clicks')) $('ac-hm-clicks').textContent = clicks.toLocaleString();
     if ($('ac-hm-pointers')) $('ac-hm-pointers').textContent = pointers.toLocaleString();
@@ -127,7 +166,8 @@
         </div>
         <div class="mt-3 flex flex-wrap items-center gap-2"><span id="ac-hm-status" class="text-[10px] font-mono rounded-lg border border-amber-500/20 bg-amber-500/5 px-3 py-2 text-amber-200">WAITING FOR TARGET</span><span class="text-xs text-slate-400" id="ac-hm-status-note">Load a site, then install the generated snippet on that site to collect real interactions.</span></div>
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+        <div class="ac-hm-stat"><span>Interactive elements</span><strong id="ac-hm-elements">0</strong></div>
         <div class="ac-hm-stat"><span>Clicks</span><strong id="ac-hm-clicks">0</strong></div>
         <div class="ac-hm-stat"><span>Pointer samples</span><strong id="ac-hm-pointers">0</strong></div>
         <div class="ac-hm-stat"><span>Maximum scroll</span><strong id="ac-hm-scroll">0%</strong></div>
@@ -135,7 +175,7 @@
         <div class="ac-hm-stat"><span>Recorded events</span><strong id="ac-hm-events">0</strong></div>
       </div>
       <div class="rounded-xl border border-indigo-500/20 bg-slate-950/60 p-4 space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"><div><h4 class="text-sm font-bold text-white">Interaction heatmap</h4><p class="text-xs text-slate-400">Color intensity represents measured events from this browser session, not estimated attention.</p></div><div class="flex gap-2"><button type="button" class="web-tool-secondary" data-hm-layer="click">Clicks</button><button type="button" class="web-tool-secondary" data-hm-layer="pointer">Pointer</button></div></div>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"><div><h4 class="text-sm font-bold text-white">Interaction heatmap</h4><p id="ac-hm-layer-note" class="text-xs text-slate-400">Interactive element distribution is derived from the accessible page DOM. Clicks and pointer modes show measured events only.</p></div><div class="flex flex-wrap gap-2"><button type="button" class="web-tool-secondary" data-hm-layer="elements" aria-pressed="true">Interactive Elements</button><button type="button" class="web-tool-secondary" data-hm-layer="click" aria-pressed="false">Check Clicks</button><button type="button" class="web-tool-secondary" data-hm-layer="pointer" aria-pressed="false">Check Pointer</button></div></div>
         <canvas id="ac-hm-canvas" class="ac-hm-canvas" aria-label="Measured interaction density heatmap"></canvas>
         <div class="flex items-center gap-2 text-[10px] text-slate-400"><span>Lower activity</span><span class="ac-hm-legend"></span><span>Higher activity</span></div>
       </div>
@@ -155,6 +195,7 @@
       </div>`;
     workspace.append(panel);
     $('ac-hm-load').addEventListener('click', loadTarget);
+    $('ac-hm-frame').addEventListener('load', collectInteractiveElements);
     $('ac-hm-clear').addEventListener('click', () => { events = []; persist(); render(); setStatus('SESSION CLEARED', 'Local heatmap session data has been cleared.'); });
     $('ac-hm-copy').addEventListener('click', async () => {
       const value = $('ac-hm-snippet').textContent;
@@ -164,7 +205,17 @@
     $('ac-hm-export').addEventListener('click', exportSession);
     $('ac-hm-import').addEventListener('click', () => $('ac-hm-file').click());
     $('ac-hm-file').addEventListener('change', importSession);
-    document.querySelectorAll('[data-hm-layer]').forEach(button => button.addEventListener('click', () => { activeLayer = button.dataset.hmLayer; render(); }));
+    document.querySelectorAll('[data-hm-layer]').forEach(button => button.addEventListener('click', () => {
+      activeLayer = button.dataset.hmLayer;
+      document.querySelectorAll('[data-hm-layer]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      const note = $('ac-hm-layer-note');
+      if (note) note.textContent = activeLayer === 'elements'
+        ? 'Interactive element distribution is derived from the accessible page DOM; it does not represent visitor activity.'
+        : activeLayer === 'click'
+          ? 'Click density represents actual click events received from an instrumented page in this browser session.'
+          : 'Pointer density represents actual pointer samples received from an instrumented page in this browser session.';
+      render();
+    }));
     window.addEventListener('message', onMessage);
     window.addEventListener('resize', drawHeatmap);
     render();
@@ -174,6 +225,7 @@
       const url = safeTargetUrl();
       const frame = $('ac-hm-frame');
       frameOrigin = url.origin;
+      interactiveElements = [];
       frame.src = url.href;
       $('ac-hm-snippet').textContent = createSnippet(frameOrigin);
       setStatus('PREVIEW REQUESTED', 'If the site permits embedding and has the snippet installed, interaction events can arrive here.');

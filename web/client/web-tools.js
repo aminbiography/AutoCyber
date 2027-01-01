@@ -431,7 +431,11 @@
       else window.location.hash = '#marketing';
       return;
     }
-    if (activeTool === 'heatmap') return window.AutoCyberHeatmap?.loadTarget();
+    if (activeTool === 'heatmap') {
+      if (typeof window.navigateTo === 'function') window.navigateTo('web');
+      else window.location.hash = '#web';
+      return;
+    }
     if (activeTool === 'whois-dns') {
       if (typeof window.navigateTo === 'function') window.navigateTo('security');
       else window.location.hash = '#security';
