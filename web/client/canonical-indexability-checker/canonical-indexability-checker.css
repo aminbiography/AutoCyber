@@ -1,0 +1,3 @@
+/* Canonical URL & Indexability Checker — tool-scoped styling hooks. */
+#web-tool-workspace[data-tool="canonical-indexability"] .web-tool-results { min-width: 0; }
+#web-tool-workspace[data-tool="canonical-indexability"] .web-tool-check-row { border-color: rgba(52, 211, 153, .14); }

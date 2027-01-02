@@ -16,6 +16,7 @@
     'whois-dns': { title: 'WHOIS & DNS Analyzer', kicker: 'DOMAIN INTELLIGENCE', description: 'Inspect public domain registration data through RDAP and query common DNS record types through a public DNS-over-HTTPS resolver. Results depend on registry and resolver availability.', label: 'Domain name', placeholder: 'example.com', accept: '', mode: 'domain' },
     website: { title: 'Website Analyzer', kicker: 'WEBSITE INTELLIGENCE', description: 'Inspect supplied HTML for document structure, technical metadata, links, images, scripts, duplicate IDs and embedded structured data.', label: 'Optional pasted HTML source', placeholder: 'Use this fallback if direct URL access is blocked…', accept: '.html,.htm,text/html', mode: 'html' },
     performance: { title: 'Performance Analyzer', kicker: 'RUNTIME EFFICIENCY', description: 'Review source-level performance indicators including image dimensions and loading hints, script execution attributes, stylesheet footprint and resource hints.', label: 'Optional pasted HTML source', placeholder: 'Use this fallback if direct URL access is blocked…', accept: '.html,.htm,text/html', mode: 'html' },
+    'canonical-indexability': { title: 'Canonical URL & Indexability Checker', kicker: 'CANONICAL & INDEX CONTROL', description: 'Inspect canonical link declarations, URL validity, duplicate canonical tags and page-level indexing directives. Review the signals visible in supplied HTML without claiming confirmed search-engine index status.', label: 'Optional pasted HTML source', placeholder: 'Paste the page HTML when direct URL access is blocked…', accept: '.html,.htm,text/html', mode: 'html' },
     seo: { title: 'SEO Analyzer', kicker: 'SEARCH VISIBILITY', description: 'Review on-page search signals: title, description, canonical URL, index directives, language, heading structure and link references.', label: 'Optional pasted HTML source', placeholder: 'Use this fallback if direct URL access is blocked…', accept: '.html,.htm,text/html', mode: 'html' },
     meta: { title: 'Meta Tag Analyzer', kicker: 'PAGE METADATA', description: 'Inventory title and meta declarations, inspect Open Graph and Twitter Card coverage, and flag duplicate or unusually sized metadata.', label: 'Optional pasted HTML source', placeholder: 'Use this fallback if direct URL access is blocked…', accept: '.html,.htm,text/html', mode: 'html' },
     schema: { title: 'Schema Markup Validator', kicker: 'STRUCTURED DATA', description: 'Parse embedded JSON-LD blocks and inspect their JSON structure, context, type declarations and graph usage. This is a syntax and structure check, not a full Schema.org validator.', label: 'Optional pasted HTML or JSON-LD source', placeholder: 'Use this fallback if direct URL access is blocked…', accept: '.html,.htm,.json,application/json,text/html', mode: 'schema' },
@@ -54,10 +55,10 @@
 
 
 
-  function analyze(source, toolId) {
+  function analyze(source, toolId, context = {}) {
     const analyzer = window.AutoCyberWebAnalyzers?.[toolId];
     if (typeof analyzer !== 'function') throw new Error(`Analyzer module not loaded: ${toolId}.`);
-    return analyzer(source);
+    return analyzer(source, context);
   }
 
   function addText(parent, tag, className, text) {
@@ -138,6 +139,7 @@
       schema: 'Checks JSON syntax and a limited structural subset. It does not validate every Schema.org property, Google rich-result eligibility or search appearance.',
       sitemap: 'Parses the supplied XML only. It does not fetch listed URLs, verify page status, confirm search-engine discovery or enforce all sitemap protocol size limits.',
       robots: 'Parses directive syntax and grouping in the supplied text. Robots.txt is a crawler request, not access control; crawler support for directives varies.',
+      'canonical-indexability': 'Checks canonical markup and indexing directives visible in supplied HTML. It cannot inspect non-exposed X-Robots-Tag response headers, robots.txt rules, authentication, crawler rendering or actual search-engine index status. A missing noindex directive does not prove that a page is indexed.',
       accessibility: 'Source-level automated checks are not a WCAG conformance audit. Keyboard operation, screen-reader behavior, contrast, focus order and dynamic states require manual and assistive-technology testing.'
     };
     addText(limitation, 'p', 'text-[11px] text-slate-400 leading-relaxed', notes[toolId]); target.append(limitation);
@@ -408,6 +410,7 @@
     website: 'website-analyzer',
     performance: 'performance-analyzer',
     seo: 'seo-analyzer',
+    'canonical-indexability': 'canonical-url-indexability-checker',
     meta: 'meta-tag-analyzer',
     schema: 'schema-markup-validator',
     sitemap: 'sitemap-analyzer',
@@ -564,7 +567,7 @@
       const source = await response.text();
       if (!source.trim()) throw new Error('The URL returned an empty response.');
       if (source.length > MAX_FILE_BYTES) throw new Error('The response exceeds the 5 MB analysis limit.');
-      const report = analyze(source, activeTool);
+      const report = analyze(source, activeTool, { pageUrl: response.url || target, xRobotsTag: response.headers.get('x-robots-tag') || '' });
       report.evidence = `Fetched URL: ${response.url || target}. HTTP status: ${response.status}. Response content type: ${response.headers.get('content-type') || 'not exposed'}. ${report.evidence}`;
       lastReport = report;
       renderReport(report, activeTool, 'web-tool-url-results');
@@ -616,7 +619,7 @@
       $('web-tool-source-results').innerHTML = '<div class="rounded-xl border border-rose-500/20 bg-rose-500/5 p-4 text-sm text-rose-200">Source exceeds the 5 MB analysis limit.</div>'; return;
     }
     try {
-      const report = analyze(source, activeTool);
+      const report = analyze(source, activeTool, { pageUrl: $('web-tool-url')?.value.trim() || '' });
       lastReport = report;
       renderReport(report, activeTool, 'web-tool-source-results');
       buildPrompts(report, activeTool);
